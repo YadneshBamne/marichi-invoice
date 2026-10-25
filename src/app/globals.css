@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 /*
-  Marichi design system. Calm, soft enterprise tone: layered rounded panels, generous radii, pill controls, restrained colour.
-  Tokens are the single source of truth. Brand colour (p-*) is re-pointed per account type below, so every
-  component re-themes without knowing the role: seller = green, buyer = indigo, staff = graphite, financier = plum.
+  MarichiInvoice design system, following the website template (8B): black, white and grey, one red accent, pill controls, Host Grotesk.
+  Tokens are the single source of truth. The same palette serves every account type; red (r-* and p-600) is the only accent, and the
+  green, amber and indigo shades below exist only to say good, warning and information.
 */
 @theme {
   /* Every colour that changes with the theme is written light-dark(light, dark). The browser picks by the colour-scheme in force:
      the device's by default, or the one the user chose (see :root below). */
-  --color-page: light-dark(#e6eae7, #0d1210);
-  --color-panel: light-dark(#f4f6f4, #151b18);
-  --color-card: light-dark(#fdfefd, #1a211e);
-  --color-hair: light-dark(#e1e6e2, #29322e);
-  --color-ink: light-dark(#14201a, #e8eeea);
-  --color-muted: light-dark(#5f6b64, #a4b0a9);
-  --color-faint: light-dark(#78847d, #86928b);
+  --color-page: light-dark(#f2f2f2, #0b0b0b);
+  --color-panel: light-dark(#f7f7f7, #141414);
+  --color-card: light-dark(#ffffff, #1a1a1a);
+  --color-hair: light-dark(#dadada, #2c2c2c);
+  --color-ink: light-dark(#0b0b0b, #f2f2f2);
+  --color-muted: light-dark(#6b6b6b, #a8a8a8);
+  --color-faint: light-dark(#767676, #8f8f8f);
 
-  --color-p-950: light-dark(#0e3b2e, #0a2a20);
-  --color-p-800: #14573f;
-  --color-p-700: light-dark(#1b6e50, #1f7a58);
-  --color-p-600: light-dark(#258763, #2c9873);
-  --color-p-400: #62bd97;
-  --color-p-200: light-dark(#b4e0cc, #a6d8c0);
-  --color-p-100: light-dark(#e4f3ec, #17302a);
+  /* The brand ramp is grey: p-950 and p-700 are the black of the template, p-600 is its red accent (button hover, focus, marks). */
+  --color-p-950: light-dark(#0b0b0b, #050505);
+  --color-p-800: light-dark(#1f1f1f, #2a2a2a);
+  --color-p-700: light-dark(#0b0b0b, #333333);
+  --color-p-600: #d12a1e;
+  --color-p-400: light-dark(#8f8f8f, #d6d6d6);
+  --color-p-200: light-dark(#dadada, #3a3a3a);
+  --color-p-100: light-dark(#e9e9e9, #242424);
   /* Light shades for text on a dark brand surface (hero, footer, sign-in panel). Unlike p-100/p-200 they stay light in dark mode. */
-  --color-lt-100: #e4f3ec;
-  --color-lt-200: #b4e0cc;
+  --color-lt-100: #f2f2f2;
+  --color-lt-200: #dadada;
 
   --color-s-600: #a85f0e;
   --color-s-500: #e39a35;
   --color-s-100: light-dark(#fbecd2, #33260f);
-  --color-r-600: #b3302f;
+  --color-r-600: #d12a1e;
   --color-r-100: light-dark(#fbe3e1, #36191a);
   --color-i-500: #4a5bc7;
   --color-i-100: light-dark(#e4e8fa, #1d2347);
@@ -58,23 +59,11 @@
 @keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes slide-in { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(227 154 53 / .55); } 80%, 100% { box-shadow: 0 0 0 10px rgb(227 154 53 / 0); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(209 42 30 / .45); } 80%, 100% { box-shadow: 0 0 0 10px rgb(209 42 30 / 0); } }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-/* Account-type themes. Only the brand ramp changes; neutrals, status colours and the saffron accent are shared. */
-[data-role="buyer"] {
-  --color-p-950: light-dark(#121c47, #0f1636); --color-p-800: #1c2d6e; --color-p-700: light-dark(#2a4096, #3249ad); --color-p-600: light-dark(#3a53b3, #4b63c9);
-  --color-p-400: light-dark(#7e92e2, #8a9cea); --color-p-200: #c5cef6; --color-p-100: light-dark(#e8ecfb, #1a2147); --color-lt-100: #e8ecfb; --color-lt-200: #c5cef6;
-}
-[data-role="ops"], [data-role="admin"], [data-role="compliance"] {
-  --color-p-950: light-dark(#141a22, #0b0f14); --color-p-800: #222b37; --color-p-700: light-dark(#2f3a49, #3a4757); --color-p-600: light-dark(#435063, #52627a);
-  --color-p-400: light-dark(#8a99ad, #9aa8bb); --color-p-200: #cbd3de; --color-p-100: light-dark(#e8ecf1, #1d242d); --color-lt-100: #e8ecf1; --color-lt-200: #cbd3de;
-}
-[data-role="financier"] {
-  --color-p-950: light-dark(#2a1233, #1d0b25); --color-p-800: #431a5a; --color-p-700: light-dark(#5a2477, #6a2d8c); --color-p-600: light-dark(#733394, #8441a8);
-  --color-p-400: light-dark(#b07fd0, #b88fd6); --color-p-200: #dcc4ec; --color-p-100: light-dark(#f1e7f8, #2b1737); --color-lt-100: #f1e7f8; --color-lt-200: #dcc4ec;
-}
+/* One palette for every account type: seller, buyer, financier and staff all share the template's black, white and grey. */
 
 /*
   Theme. Colours above are light-dark() pairs, so there is no second set of rules: the browser follows the device, and

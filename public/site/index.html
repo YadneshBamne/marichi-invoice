@@ -1,0 +1,1162 @@
+<!doctype html>
+<!--
+  Free website template by 8B: https://8b.com/templates/evenkeel/
+  Source: https://github.com/8bsite/accounting-firm-website-template
+  MIT License (code) https://8b.com/ · Photos: Unsplash License, see CREDITS.md · Fonts: Google Fonts (OFL)
+  One HTML file, no build step. Notes for people and AI agents: README.md and AGENTS.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarichiInvoice — Invoice financing for enterprises and their suppliers</title>
+<meta name="description" content="MarichiInvoice is an invoice-financing platform for enterprises and the suppliers who sell to them. Buyers confirm every invoice, financiers bid, and suppliers see every cost before they accept. India and Zambia are built; South Africa is next.">
+<meta name="generator" content="8B Templates">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MarichiInvoice — Invoice financing for enterprises and their suppliers">
+<meta property="og:description" content="MarichiInvoice is an invoice-financing platform for enterprises and the suppliers who sell to them. Buyers confirm every invoice, financiers bid, and suppliers see every cost before they accept. India and Zambia are built; South Africa is next.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b0b0b'%2F%3E%3Ctext%20x%3D'30'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EM%3C%2Ftext%3E%3Ccircle%20cx%3D'52'%20cy%3D'13'%20r%3D'5'%20fill%3D'%23d12a1e'%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* latin-ext */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZqljm0U0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style data-8b-part="layers">@layer tokens, base, atoms, layout, sections, scenes;</style>
+<style data-8b-part="tokens">
+@layer tokens {
+:root {
+  --color-1: #ffffff;
+  --color-2: #0b0b0b;
+  --color-3: #f2f2f2;
+  --color-4: #6b6b6b;
+  --color-5: #8f8f8f;
+  --color-6: #d12a1e;
+  --color-8: #dadada;
+  --font-1: "Host Grotesk", "Host Grotesk Fallback", Arial, sans-serif;
+  --radius-1: 999px;
+  --shadow-1: 0 0 0 1.5px var(--color-1);
+  --shadow-2: inset 0 0 0 1px var(--color-2);
+  --shadow-3: inset 0 0 0 1px var(--color-8);
+  --space-1: clamp(16px, 2.4vw, 32px);
+  --space-2: max(var(--space-1), 31vw - 110px);
+  --space-3: max(112px, 40vw - 40px);
+  --space-4: clamp(10px, 1.1vw, 16px);
+}
+}
+</style>
+<style data-8b-part="base">
+@layer base {
+/* fallback faces */
+@font-face { font-family: "Host Grotesk Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 101.7%; ascent-override: 100.3%; descent-override: 31.5%; line-gap-override: 0%; }
+@font-face { font-family: "Host Grotesk Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"); font-weight: 550 799; size-adjust: 96.5%; ascent-override: 105.7%; descent-override: 33.2%; line-gap-override: 0%; }
+/* end fallback faces */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+body { margin: 0; background: var(--color-1); color: var(--color-2); font-family: var(--font-1); font-size: 15px; font-weight: 400; line-height: 1.45; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--color-6); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+main { position: relative; z-index: 1; display: block; }
+}
+</style>
+<style data-8b-part="system">
+@layer atoms {
+.m-text { font-family: var(--font-1); font-size: 15px; font-weight: 400; line-height: 1.45; letter-spacing: -0.005em; text-transform: none; font-style: normal; }
+.m-text-2 { font-family: var(--font-1); font-size: clamp(34px, 6.25vw, 112px); font-weight: 500; line-height: 0.88; letter-spacing: -0.05em; text-transform: none; font-style: normal; }
+.m-text-3 { font-family: var(--font-1); font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-4 { font-family: var(--font-1); font-size: clamp(19px, 1.75vw, 28px); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; text-transform: none; font-style: normal; }
+.m-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: var(--radius-1); background: var(--color-2); color: var(--color-1); font-family: var(--font-1); font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; text-decoration: none; overflow: hidden; isolation: isolate; cursor: pointer; }
+.m-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-6); transform: scaleX(0); transform-origin: 37% 50%; transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
+.m-btn__label { position: relative; }
+@media (hover: hover) { .m-btn:hover::before { transform: scaleX(1); } }
+.m-btn-3 { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 16px; border: 0; border-radius: var(--radius-1); background: var(--color-2); color: var(--color-1); box-shadow: var(--shadow-1); font-family: var(--font-1); font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0; overflow: hidden; isolation: isolate; cursor: pointer; }
+.m-btn-3::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-6); transform: scaleX(0); transform-origin: 37% 50%; transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+.m-btn-3__label { position: relative; }
+@media (hover: hover) { .m-btn-3:hover::before { transform: scaleX(1); } }
+.m-link { color: var(--color-2); font-weight: 600; text-decoration: none; background-image: linear-gradient(var(--color-2), var(--color-2)), linear-gradient(var(--color-3), var(--color-3)); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 100% 1px, 100% 0%; padding: 0 1px 1px; transition: background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
+@media (hover: hover) { .m-link:hover { background-size: 100% 1px, 100% 100%; } }
+.m-link-2 { color: var(--color-1); font-weight: 600; text-decoration: none; background-image: linear-gradient(var(--color-1), var(--color-1)), linear-gradient(var(--color-6), var(--color-6)); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 100% 1px, 100% 0%; padding: 0 1px 1px; transition: background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
+@media (hover: hover) { .m-link-2:hover { background-size: 100% 1px, 100% 100%; } }
+.m-link-3 { color: var(--color-2); font-family: var(--font-1); font-size: clamp(34px, 5vw, 76px); font-weight: 500; line-height: 0.95; letter-spacing: -0.05em; text-transform: none; font-style: normal; text-decoration: none; background-image: linear-gradient(var(--color-2), var(--color-2)), linear-gradient(var(--color-3), var(--color-3)); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 100% 2px, 100% 0%; transition: background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
+@media (hover: hover) { .m-link-3:hover { background-size: 100% 2px, 100% 100%; } }
+.m-icon { position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--color-2); border-radius: var(--radius-1); background: var(--color-1); color: var(--color-2); overflow: hidden; isolation: isolate; cursor: pointer; padding: 0; }
+.m-icon::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-2); transform: scaleX(0); transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
+.m-icon__glyph { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: color 0.3s; }
+@media (hover: hover) { .m-icon:hover::before { transform: scaleX(1); } .m-icon:hover { color: var(--color-1); } }
+.m-surface { background: var(--color-3); color: var(--color-2); }
+.m-surface-2 { background: var(--color-1); color: var(--color-2); box-shadow: var(--shadow-2); }
+.m-surface-3 { background: var(--color-2); color: var(--color-1); }
+.m-photo { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); background: var(--color-3); }
+.m-field { display: grid; gap: 6px; }
+.m-field__label { font-family: var(--font-1); font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: 0; }
+.m-field__input { width: 100%; padding: 8px 0 9px; border: 0; border-bottom: 1px solid var(--color-2); border-radius: 0; background: transparent; color: var(--color-2); font-family: var(--font-1); font-size: 17px; font-weight: 400; line-height: 1.3; resize: vertical; }
+.m-field__input:focus-visible { outline: 2px solid var(--color-6); outline-offset: 2px; }
+}
+</style>
+<style data-8b-part="layout">
+@layer layout {
+.l-a, .l-b { display: block; }
+.l-a { margin-left: var(--space-2); }
+.l-b { margin-left: calc(var(--space-3) + var(--space-4)); }
+.l-left { display: inline-block; width: calc(var(--space-3) - var(--space-4)); margin-right: calc(var(--space-4) * 2); text-align: right; }
+.l-rule { position: absolute; top: 0; bottom: 0; left: var(--space-3); width: 1px; background: var(--color-2); }
+.l-ledger { display: grid; grid-template-columns: var(--space-2) calc(var(--space-3) - var(--space-2)) minmax(0, 1fr) minmax(120px, 15vw); padding-right: var(--space-1); }
+.l-ledger > :first-child { padding-left: var(--space-1); }
+}
+</style>
+<style data-8b-part="section:nav">
+@layer sections {
+#nav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 64px; pointer-events: none; transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+#nav.is-hidden { transform: translateY(-110%); }
+#nav .nav__logo { position: absolute; top: 14px; left: var(--space-2); display: block; width: 38px; height: 38px; pointer-events: auto; }
+#nav .nav__mark { position: absolute; inset: 0; border-radius: 50%; background: var(--color-2); box-shadow: var(--shadow-1); }
+#nav .nav__mark::before { content: ""; position: absolute; left: 22%; right: 22%; top: calc(50% - 1.5px); height: 3px; background: var(--color-1); }
+#nav .nav__mark::after { content: ""; position: absolute; left: calc(50% - 3.5px); top: calc(50% - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: var(--color-6); }
+#nav .nav__menu { position: absolute; top: 16px; right: var(--space-1); pointer-events: auto; }
+#nav .menu { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto 1fr auto; background: var(--color-1); pointer-events: auto; overflow-y: auto; padding: 18px var(--space-1) 24px 0; }
+#nav .menu[hidden] { display: none; }
+#nav .menu__rule { position: absolute; top: 0; bottom: 0; left: var(--space-3); width: 1px; background: var(--color-2); }
+#nav .menu__top { display: flex; justify-content: flex-end; }
+#nav .menu__list { align-self: center; display: grid; gap: clamp(6px, 1.4vh, 14px); padding: 32px 0; }
+#nav .menu__list li:nth-child(odd) { margin-left: var(--space-2); }
+#nav .menu__list li:nth-child(even) { margin-left: calc(var(--space-3) + var(--space-4)); }
+#nav .menu__list li:nth-child(odd) .m-link-3 { background-color: var(--color-1); }
+#nav .menu__foot { margin-left: calc(var(--space-3) + var(--space-4)); display: grid; gap: 4px; }
+#nav .nav__acts { position: absolute; top: 16px; right: calc(var(--space-1) + 82px); display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+#nav .nav__acts .m-btn-3 { text-decoration: none; }
+#nav .nav__login { background: var(--color-1); color: var(--color-2); box-shadow: var(--shadow-2), var(--shadow-1); }
+@media (max-width: 480px) { #nav .nav__acts { gap: 6px; right: calc(var(--space-1) + 70px); } #nav .nav__acts .m-btn-3 { padding: 0 11px; font-size: 12px; } #nav .nav__menu { padding: 0 12px; } }
+}
+</style>
+<style data-8b-part="section:opening">
+@layer sections {
+#opening { position: relative; overflow-x: clip; }
+#opening .op-one { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 20px var(--space-1) calc(clamp(44px, 6.25vw, 112px) * 0.9 + 34px) 0; }
+#opening .op-rule { transform-origin: 50% 0; }
+#opening .op-where { display: grid; gap: 2px; margin-top: 2px; }
+#opening .op-head { margin-top: auto; padding-top: 40px; }
+#opening .op-name { display: grid; grid-template-columns: var(--space-3) minmax(0, 1fr); align-items: end; }
+#opening .op-what { padding: 0 var(--space-4) 4px var(--space-2); }
+#opening .op-h1 { padding-left: var(--space-4); }
+#opening .ln { display: block; }
+#opening .ln__i { display: inline-block; position: relative; }
+#opening .op-sub { margin-top: 0.12em; }
+#opening .op-a .ln__i { background: var(--color-1); padding-right: 0.08em; }
+#opening .op-in { padding-left: 1.6em; }
+#opening .op-foot { display: grid; grid-template-columns: var(--space-3) minmax(0, 1fr); align-items: center; margin-top: clamp(22px, 4vh, 40px); }
+#opening .op-actions { margin-left: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+#opening .op-level { position: relative; margin: 0 var(--space-4) 0 var(--space-2); height: 26px; border: 1px solid var(--color-2); border-radius: var(--radius-1); --op-travel: max(18px, calc((var(--space-3) - var(--space-2) - var(--space-4)) / 2 - 22px)); }
+#opening .op-level::before, #opening .op-level::after { content: ""; position: absolute; top: 4px; bottom: 4px; width: 1px; background: var(--color-2); }
+#opening .op-level::before { left: calc(50% - 14px); }
+#opening .op-level::after { left: calc(50% + 14px); }
+#opening .op-level__bubble { position: absolute; top: 5px; left: calc(50% - 8px); width: 16px; height: 14px; border-radius: 50%; background: var(--color-6); }
+#opening .op-two { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(28px, 6vh, 64px); padding: clamp(72px, 13vh, 132px) var(--space-1) clamp(48px, 9vh, 96px) 0; color: var(--color-1); background: var(--color-2); clip-path: inset(0 0 0 0); --op-tile: clamp(112px, 13vw, 220px); }
+#opening .op-two > * { position: relative; }
+#opening .op-tiles { height: var(--op-tile); }
+#opening .op-tile { position: absolute; top: 0; width: var(--op-tile); height: var(--op-tile); overflow: hidden; }
+#opening .op-tile:nth-child(1) { left: var(--space-1); }
+#opening .op-tile:nth-child(2) { left: calc(var(--space-3) + var(--space-4)); }
+#opening .op-tile:nth-child(3) { left: calc(var(--space-3) + var(--space-4) + var(--op-tile) + 10px); }
+#opening .op-tile:nth-child(4) { right: 0; }
+#opening .op-para { max-width: 40ch; margin-right: var(--space-1); }
+#opening .op-para .m-link-2 { margin-left: 0.2em; }
+#opening .op-say { white-space: nowrap; }
+@media (max-width: 860px) { #opening .op-where { margin-top: 50px; } }
+@media (max-width: 700px) {
+  #opening .op-foot { grid-template-columns: var(--space-3) minmax(0, 1fr); align-items: start; }
+  #opening .op-level { margin-top: 11px; }
+  #opening .op-actions { flex-direction: column; align-items: flex-start; }
+  #opening .op-tiles { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-left: var(--space-1); }
+  #opening .op-tile { position: relative; left: auto; right: auto; width: auto; height: auto; aspect-ratio: 1; }
+  #opening .op-tile:nth-child(n) { left: auto; right: auto; }
+  #opening .op-para { margin-left: var(--space-1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #opening .op-rule { animation: op-draw 1s cubic-bezier(0.7, 0, 0.2, 1) backwards; }
+  #opening .op-one .ln { animation: op-from-rule-r 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  #opening .op-one .op-a { animation-name: op-from-rule-l; }
+  #opening .op-h1 .ln:nth-child(2) { animation-delay: 0.06s; }
+  #opening .op-sub .ln:nth-child(1) { animation-delay: 0.12s; }
+  #opening .op-sub .ln:nth-child(2) { animation-delay: 0.18s; }
+  #opening .op-sub .ln:nth-child(3) { animation-delay: 0.24s; }
+  #opening .op-sub .ln:nth-child(4) { animation-delay: 0.3s; }
+  #opening .op-foot { animation: op-rise 0.8s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  #opening .op-level__bubble { animation: op-level 5.4s ease-in-out infinite; }
+  #opening .op-level.is-paused .op-level__bubble { animation-play-state: paused; }
+}
+@keyframes op-draw { from { transform: scaleY(0); } }
+@keyframes op-from-rule-r { from { transform: translateX(-44px); } }
+@keyframes op-from-rule-l { from { transform: translateX(44px); } }
+@keyframes op-rise { from { transform: translateY(14px); } }
+@keyframes op-level {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(calc(var(--op-travel) * -1)); }
+  45% { transform: translateX(calc(var(--op-travel) * 0.75)); }
+  65% { transform: translateX(calc(var(--op-travel) * -0.35)); }
+  82% { transform: translateX(calc(var(--op-travel) * 0.12)); }
+}
+}
+</style>
+<style data-8b-part="section:services">
+@layer sections {
+#services { position: relative; overflow-x: clip; padding: clamp(110px, 18vh, 200px) 0 clamp(90px, 14vh, 160px); }
+#services .sv-h { margin-bottom: clamp(48px, 9vh, 96px); }
+#services .sv-in { padding-left: 1.4em; }
+#services .sv-ledger { position: relative; }
+#services .sv-rule { transform-origin: 50% 0; }
+#services .sv-head { color: var(--color-4); padding-bottom: 14px; }
+#services .sv-head span:nth-child(2) { text-align: right; padding-right: var(--space-4); }
+#services .sv-head span:nth-child(3) { padding-left: var(--space-4); }
+#services .sv-head span:nth-child(4) { text-align: right; }
+#services .sv-row { position: relative; padding-top: 22px; padding-bottom: 30px; }
+#services .sv-line { position: absolute; top: 0; left: var(--space-1); right: var(--space-1); height: 1px; background: var(--color-8); transform-origin: 0 50%; }
+#services .sv-name { padding-right: 18px; }
+#services .sv-send { text-align: right; padding-right: var(--space-4); }
+#services .sv-return { padding-left: var(--space-4); padding-right: 24px; max-width: 46ch; }
+#services .sv-often { text-align: right; padding-top: 4px; }
+@media (max-width: 700px) {
+  #services .sv-rule { left: 50%; }
+  #services .l-ledger { grid-template-columns: 1fr 1fr; }
+  #services .sv-head { display: none; }
+  #services .sv-name { grid-column: 1; padding-bottom: 10px; background: var(--color-1); justify-self: start; position: relative; padding-right: 8px; }
+  #services .sv-often { grid-column: 2; grid-row: 1; padding-left: var(--space-4); }
+  #services .sv-send { grid-column: 1; grid-row: 2; }
+  #services .sv-return { grid-column: 2; grid-row: 2; padding-right: 0; }
+}
+}
+</style>
+<style data-8b-part="section:month">
+@layer sections {
+#month { position: relative; height: 320vh; }
+#month .mo-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(32px, 7vh, 72px); padding: 64px var(--space-1) clamp(56px, 12vh, 120px) 0; }
+#month .mo-board { position: relative; margin-left: var(--space-2); }
+#month .mo-scale { position: relative; height: 34px; border-right: 1px solid var(--color-2); background:
+  linear-gradient(var(--color-2), var(--color-2)) 0 100% / 100% 1px no-repeat,
+  repeating-linear-gradient(to right, var(--color-2) 0 1px, transparent 1px calc(100% / 4)) 0 100% / 100% 30px no-repeat,
+  repeating-linear-gradient(to right, var(--color-2) 0 1px, transparent 1px calc(100% / 28)) 0 100% / 100% 12px no-repeat; }
+#month .mo-fill { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--color-6); transform-origin: 0 50%; }
+#month .mo-marker { position: absolute; top: -12px; bottom: 0; right: -1px; width: 2px; background: var(--color-6); }
+#month .mo-tasks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#month .mo-task { padding: 22px clamp(14px, 2vw, 32px) 0 0; display: grid; align-content: start; gap: 8px; transition: color 0.3s; }
+#month .mo-day { color: var(--color-6); transition: color 0.3s; }
+#month .mo-task .m-text { max-width: 30ch; }
+#month .mo-note { margin-top: -8px; }
+@media (max-width: 700px) {
+  #month { height: 300vh; }
+  #month .mo-stage { gap: 26px; padding-bottom: 76px; }
+  #month .mo-board { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; }
+  #month .mo-scale { height: auto; border-right: 0; border-bottom: 1px solid var(--color-2); background:
+    linear-gradient(var(--color-2), var(--color-2)) 0 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-2) 0 1px, transparent 1px calc(100% / 4)) 0 0 / 22px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-2) 0 1px, transparent 1px calc(100% / 28)) 0 0 / 9px 100% no-repeat; }
+  #month .mo-fill { top: 0; bottom: 0; left: -1px; right: auto; width: 3px; height: auto; transform-origin: 50% 0; }
+  #month .mo-marker { top: auto; left: -6px; right: 0; bottom: 0; width: auto; height: 2px; }
+  #month .mo-tasks { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+  #month .mo-task { padding: 0 0 16px; gap: 4px; }
+  #month .mo-task .m-text { font-size: 14px; line-height: 1.38; }
+}
+}
+</style>
+<style data-8b-part="section:clients">
+@layer sections {
+#clients { position: relative; height: 340vh; }
+#clients .cl-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1500px; }
+#clients .cl-title { position: absolute; left: 0; right: 0; top: 50%; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--space-1); transform: translateY(-50%); font-size: clamp(34px, 5vw, 88px); white-space: nowrap; pointer-events: none; }
+#clients .cl-half { display: inline-block; }
+#clients .cl-globe { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; --cl-r: clamp(150px, 19vw, 300px); --cl-w: clamp(70px, 9.6vw, 150px); --cl-h: calc(var(--cl-w) * 0.76); }
+#clients .cl-card { position: absolute; left: calc(var(--cl-w) / -2); top: calc(var(--cl-h) / -2); width: var(--cl-w); height: var(--cl-h); transform-style: preserve-3d; transform: rotateY(var(--lon)) rotateX(var(--lat)) translateZ(var(--cl-r)); }
+#clients .cl-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; }
+#clients .cl-face:has(img) { padding: 0; }
+#clients .cl-card::after { content: ""; position: absolute; inset: 0; background: var(--color-1); box-shadow: var(--shadow-3); transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; }
+#clients .cl-trade { color: var(--color-4); font-weight: 500; }
+#clients .cl-note { position: absolute; left: calc(var(--space-3) + var(--space-4)); bottom: clamp(64px, 12vh, 120px); }
+@media (max-width: 700px) {
+  #clients { height: 300vh; }
+  #clients .cl-title { top: 0; bottom: 0; transform: none; display: block; padding: 0; }
+  #clients .cl-half { position: absolute; }
+  #clients .cl-half--a { left: var(--space-1); top: 88px; }
+  #clients .cl-half--b { right: var(--space-1); bottom: 118px; }
+  #clients .cl-globe { --cl-r: 118px; --cl-w: 62px; }
+  #clients .cl-face { padding: 5px; }
+  #clients .cl-face .m-text-3 { font-size: 8px; }
+  #clients .cl-note { left: var(--space-1); right: var(--space-1); bottom: 84px; }
+}
+}
+</style>
+<style data-8b-part="section:prices">
+@layer sections {
+#prices { position: relative; overflow-x: clip; padding: clamp(110px, 18vh, 200px) 0 clamp(90px, 14vh, 160px); }
+#prices .pr-h { margin-bottom: clamp(48px, 9vh, 96px); }
+#prices .pr-cols { color: var(--color-4); padding-bottom: 12px; }
+#prices .pr-cols span:nth-child(3) { padding-left: var(--space-4); }
+#prices .pr-cols span:nth-child(4) { text-align: right; }
+#prices .pr-plan { position: relative; padding-top: 20px; padding-bottom: 34px; }
+#prices .pr-rule { position: absolute; top: 0; left: var(--space-1); right: var(--space-1); height: 1px; background: var(--color-2); transform-origin: 0 50%; }
+#prices .pr-for { padding-right: 20px; color: var(--color-4); }
+#prices .pr-items { padding-left: var(--space-4); padding-right: 24px; }
+#prices .pr-items li { padding: 3px 0 4px; border-bottom: 1px solid var(--color-8); }
+#prices .pr-fee { text-align: right; }
+#prices .pr-fee .m-text-3 { display: block; margin-top: 4px; color: var(--color-4); }
+#prices .pr-note { margin-top: 36px; max-width: 52ch; }
+@media (max-width: 700px) {
+  #prices .pr-cols { display: none; }
+  #prices .l-ledger { grid-template-columns: minmax(0, 1fr) auto; row-gap: 10px; padding-left: var(--space-1); }
+  #prices .l-ledger > :first-child { padding-left: 0; }
+  #prices .pr-for { grid-column: 1 / -1; grid-row: 2; }
+  #prices .pr-items { grid-column: 1 / -1; padding: 0; }
+  #prices .pr-fee { grid-column: 2; grid-row: 1; }
+  #prices .pr-note { margin-left: var(--space-1); margin-right: var(--space-1); }
+}
+}
+</style>
+<style data-8b-part="section:switch">
+@layer sections {
+#switch { position: relative; height: 260vh; }
+#switch .sw-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 7vh, 72px); padding: 64px var(--space-1) clamp(64px, 13vh, 130px) 0; }
+#switch .sw-body { position: relative; display: grid; grid-template-columns: var(--space-3) minmax(0, 1fr); }
+#switch .sw-rule { top: -24px; bottom: -24px; }
+#switch .sw-old { padding: 0 var(--space-4) 0 var(--space-2); text-align: right; display: grid; gap: 10px; align-content: start; }
+#switch .sw-old .m-text-3 { color: var(--color-4); }
+#switch .sw-tiles { display: flex; gap: 10px; padding-left: var(--space-4); }
+#switch .sw-tile { position: relative; width: clamp(170px, 17vw, 270px); aspect-ratio: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px; transition: background-color 0.35s, color 0.35s; }
+#switch .sw-ring { width: 40px; height: 40px; margin-bottom: auto; transform: rotate(-90deg); }
+#switch .sw-ring circle { fill: none; stroke-width: 2.5; }
+#switch .sw-ring__track { stroke: var(--color-5); }
+#switch .sw-ring__arc { stroke: var(--color-6); stroke-dasharray: 1; stroke-dashoffset: 0; }
+#switch .sw-text { opacity: 1; }
+@media (max-width: 900px) {
+  #switch .sw-body { grid-template-columns: 1fr; gap: 22px; }
+  #switch .sw-rule { display: none; }
+  #switch .sw-old { text-align: left; padding: 0 0 0 var(--space-1); }
+  #switch .sw-tiles { flex-direction: column; padding-left: var(--space-1); gap: 8px; }
+  #switch .sw-tile { width: auto; aspect-ratio: auto; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 12px 14px; }
+  #switch .sw-ring { grid-row: 1 / 3; margin: 0; }
+  #switch .sw-text { font-size: 14px; line-height: 1.35; }
+}
+}
+</style>
+<style data-8b-part="section:team">
+@layer sections {
+#team { position: relative; padding: clamp(110px, 18vh, 200px) 0 clamp(90px, 14vh, 160px); }
+#team .tm-h { margin-bottom: clamp(48px, 9vh, 96px); }
+#team .tm-row { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); margin: 0 var(--space-1) 0 var(--space-2); }
+#team .tm-card { display: grid; align-content: start; gap: 8px; background: var(--color-1); }
+#team .tm-photo { aspect-ratio: 3 / 4; overflow: hidden; margin-bottom: 8px; }
+#team .tm-role { color: var(--color-4); }
+#team .tm-card .m-text { max-width: 32ch; }
+@media (max-width: 700px) {
+  #team .tm-row { grid-template-columns: 1fr 1fr; row-gap: 32px; margin-left: var(--space-1); }
+  #team .tm-photo { aspect-ratio: 4 / 5; }
+  #team .tm-card .m-text { font-size: 14px; line-height: 1.38; }
+}
+#team .tm-note { margin: 28px var(--space-1) 0 var(--space-2); color: var(--color-4); }
+@media (max-width: 700px) { #team .tm-note { margin-left: var(--space-1); } }
+}
+</style>
+<style data-8b-part="section:principle">
+@layer sections {
+#principle { position: relative; padding: clamp(110px, 20vh, 220px) var(--space-1) clamp(110px, 20vh, 220px) 0; overflow-x: clip; }
+#principle .pc-cap { margin-bottom: 28px; color: var(--color-4); }
+#principle .pc-q { font-size: clamp(38px, 8.6vw, 156px); line-height: 0.9; }
+#principle .pc-l { white-space: nowrap; }
+#principle .pc-in { padding-left: 1.2em; }
+#principle .pc-dot { display: inline-block; color: var(--color-6); }
+#principle .pc-sub { margin-top: 28px; max-width: 46ch; color: var(--color-4); }
+}
+</style>
+<style data-8b-part="section:faq">
+@layer sections {
+#faq { position: relative; padding: clamp(110px, 18vh, 200px) 0 clamp(90px, 14vh, 160px); }
+#faq .fq-h { margin-bottom: clamp(48px, 9vh, 96px); }
+#faq .fq-list { margin: 0 var(--space-1) 0 calc(var(--space-3) + var(--space-4)); }
+#faq .fq-item { position: relative; }
+#faq .fq-line { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--color-2); transform-origin: 0 50%; }
+#faq .fq-q { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 20px 0 22px; cursor: pointer; list-style: none; }
+#faq .fq-q::-webkit-details-marker { display: none; }
+#faq .fq-icon { position: relative; flex: none; width: 18px; height: 18px; margin-top: 4px; }
+#faq .fq-icon::before, #faq .fq-icon::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: var(--color-2); transition: transform 0.35s cubic-bezier(0.7, 0, 0.2, 1); }
+#faq .fq-icon::after { transform: rotate(90deg); }
+#faq details[open] .fq-icon::after { transform: rotate(0deg); }
+#faq .fq-a { max-width: 58ch; padding: 0 0 26px; }
+@media (max-width: 700px) {
+  #faq .fq-list { margin-left: var(--space-1); }
+}
+}
+</style>
+<style data-8b-part="section:reviews">
+@layer sections {
+#reviews { position: relative; padding: clamp(110px, 18vh, 200px) 0 clamp(60px, 10vh, 120px); }
+#reviews .rv-h { margin-bottom: clamp(48px, 9vh, 96px); }
+#reviews .rv-stack { position: relative; margin: 0 var(--space-1) 0 var(--space-2); }
+#reviews .rv-sheet { position: sticky; top: calc(12vh + var(--i) * 16px); min-height: min(62vh, 560px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(22px, 3vw, 44px); margin-bottom: 18vh; }
+#reviews .rv-sheet:last-child { margin-bottom: 0; }
+#reviews .rv-quote { font-size: clamp(24px, 3.2vw, 50px); line-height: 1.05; letter-spacing: -0.035em; max-width: 22ch; }
+#reviews .rv-who { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+#reviews .rv-who span + span { color: var(--color-4); }
+@media (max-width: 700px) {
+  #reviews .rv-stack { margin-left: var(--space-1); }
+  #reviews .rv-sheet { top: calc(80px + var(--i) * 12px); min-height: 56vh; margin-bottom: 14vh; }
+}
+#reviews .rv-nums { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; max-width: 560px; margin-top: 22px; }
+#reviews .rv-nums dt, #reviews .rv-nums dd { margin: 0; padding: 5px 0 6px; border-top: 1px solid var(--color-8); }
+#reviews .rv-nums dd { text-align: right; font-weight: 600; }
+#reviews .rv-foot { margin: 36px var(--space-1) 0 var(--space-2); max-width: 62ch; color: var(--color-4); }
+@media (max-width: 700px) { #reviews .rv-foot { margin-left: var(--space-1); } #reviews .rv-nums { font-size: 14px; } }
+}
+</style>
+<style data-8b-part="section:contact">
+@layer sections {
+#contact { position: relative; overflow-x: clip; padding: clamp(110px, 18vh, 200px) 0 clamp(90px, 14vh, 160px); }
+#contact .ct-clock { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--space-1); white-space: nowrap; }
+#contact .ct-frame { flex: none; width: clamp(92px, 11vw, 180px); aspect-ratio: 3 / 4; background: var(--color-2); overflow: hidden; }
+#contact .ct-days { margin: 18px 0 clamp(72px, 14vh, 140px); text-align: center; }
+#contact .ct-grid { position: relative; display: grid; grid-template-columns: var(--space-3) minmax(0, 1fr); }
+#contact .ct-rule { top: 0; bottom: 0; }
+#contact .ct-lines { padding: 6px var(--space-4) 0 var(--space-2); display: grid; gap: 20px; align-content: start; }
+#contact .ct-lines dt { color: var(--color-4); margin-bottom: 4px; }
+#contact .ct-lines dd { font-weight: 500; }
+#contact .ct-right { padding: 0 var(--space-1) 0 var(--space-4); }
+#contact .ct-h { margin-bottom: clamp(36px, 6vh, 60px); }
+#contact .ct-form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; max-width: 760px; }
+#contact .ct-wide { grid-column: 1 / -1; }
+#contact .ct-send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+#contact .ct-thanks { color: var(--color-2); }
+@media (max-width: 700px) {
+  #contact .ct-clock { font-size: 30px; }
+  #contact .ct-frame { width: 70px; }
+  #contact .ct-grid { grid-template-columns: 1fr; gap: 48px; }
+  #contact .ct-rule { display: none; }
+  #contact .ct-lines { padding: 0 var(--space-1); order: 2; }
+  #contact .ct-right { padding-left: var(--space-1); }
+  #contact .ct-form { grid-template-columns: 1fr; }
+}
+}
+</style>
+<style data-8b-part="section:footer">
+@layer sections {
+#footer { position: relative; padding: clamp(60px, 10vh, 110px) 0 0; }
+#footer .ft-inner { position: relative; z-index: 1; padding: 0 var(--space-1); }
+#footer .ft-top { position: relative; display: grid; grid-template-columns: calc(var(--space-3) - var(--space-1)) minmax(0, 1fr) auto; align-items: start; gap: 24px 0; border-top: 1px solid var(--color-2); padding-top: 22px; }
+#footer .ft-tag { padding-right: var(--space-4); }
+#footer .ft-links { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-left: var(--space-4); }
+#footer .ft-icons { display: flex; gap: 8px; }
+#footer .ft-word { display: flex; margin-top: clamp(48px, 10vh, 110px); font-size: min(34vw, (100vw - 2 * var(--space-1)) / (var(--len) * 0.45)); line-height: 0.8; white-space: nowrap; }
+#footer .ft-a, #footer .ft-b { display: inline-block; }
+#footer .ft-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 16px 0 20px; }
+#footer .ghost { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; display: flex; justify-content: space-between; padding: 0 var(--space-1) 14px; color: var(--color-5); font-size: clamp(44px, 6.25vw, 112px); pointer-events: none; overflow: hidden; }
+#footer .ghost span { display: inline-block; line-height: 0.82; }
+@media (max-width: 700px) {
+  #footer .ft-top { grid-template-columns: 1fr auto; }
+  #footer .ft-top nav { grid-column: 1 / -1; grid-row: 2; }
+  #footer .ft-links { padding-left: 0; }
+}
+}
+</style>
+<style data-8b-part="scene-style:month">
+@layer scenes {
+@media (prefers-reduced-motion: no-preference) {
+  #month[data-month] .mo-task:not(.is-on) { color: var(--color-4); }
+  #month[data-month] .mo-task:not(.is-on) .mo-day { color: var(--color-4); }
+}
+}
+</style>
+<style data-8b-part="scene-style:switch">
+@layer scenes {
+@media (prefers-reduced-motion: no-preference) {
+  #switch[data-switch] .sw-tile:not(.is-done) { background: var(--color-3); color: var(--color-2); }
+}
+}
+</style>
+</head>
+<body>
+<!-- navigation: round logo mark top-left, Log in and Create an account buttons and a Menu button; full-screen menu with section links and the same two links -->
+<header id="nav" class="nav" data-8b-section="navigation">
+  <a class="nav__logo" href="#opening"><span class="nav__mark" aria-hidden="true"></span><span class="sr-only">MarichiInvoice, back to the top</span></a>
+  <div class="nav__acts"><a class="m-btn-3 nav__login" href="/login"><span class="m-btn-3__label">Log in</span></a><a class="m-btn-3" href="/signup"><span class="m-btn-3__label">Create an account</span></a></div>
+  <button class="m-btn-3 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn-3__label">Menu</span></button>
+  <div class="menu" id="menu" data-lenis-prevent hidden>
+    <span class="menu__rule" aria-hidden="true"></span>
+    <div class="menu__top">
+      <button class="m-icon menu__close" type="button" aria-label="Close menu"><svg class="m-icon__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <nav aria-label="Main">
+      <ul class="menu__list">
+        <li><a class="m-link-3" href="#services">Services</a></li>
+        <li><a class="m-link-3" href="#month">How it works</a></li>
+        <li><a class="m-link-3" href="#clients">Who uses it</a></li>
+        <li><a class="m-link-3" href="#prices">Pricing</a></li>
+        <li><a class="m-link-3" href="#team">Desks</a></li>
+        <li><a class="m-link-3" href="#faq">Questions</a></li>
+        <li><a class="m-link-3" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu__foot">
+      <p class="m-text-3">Invoice financing for enterprises and the suppliers who sell to them</p>
+      <p class="m-text-3"><a class="m-link" href="/login">Log in</a> · <a class="m-link" href="/signup">Create an account</a></p>
+    </div>
+  </div>
+</header>
+<main>
+<!-- opening: two screens: big type hung on a vertical hairline rule with a booking button and account links, then a black screen with a statement, a paragraph and four photos (animation: scene:opening) -->
+<section id="opening" class="op" data-8b-section="opening">
+  <div class="op-one">
+    <span class="l-rule op-rule" aria-hidden="true"></span>
+    <p class="m-text-3 op-where l-b"><span>Built for India, Zambia and South Africa</span><span>India and Zambia built, South Africa next</span></p>
+    <div class="op-head">
+      <div class="op-name">
+        <p class="m-text-3 op-what">Invoice financing platform</p>
+        <h1 class="m-text-2 op-h1"><span class="ln"><span class="ln__i">Marichi</span></span><span class="ln"><span class="ln__i">Invoice</span></span></h1>
+      </div>
+      <p class="m-text-2 op-sub">
+        <span class="ln l-a op-a"><span class="ln__i">Invoice financing</span></span>
+        <span class="ln l-a op-a"><span class="ln__i">for enterprises</span></span>
+        <span class="ln l-b"><span class="ln__i">and their</span></span>
+        <span class="ln l-b op-in"><span class="ln__i">suppliers.</span></span>
+      </p>
+      <div class="op-foot">
+        <div class="op-level" aria-hidden="true"><span class="op-level__bubble"></span></div>
+        <div class="op-actions">
+          <a class="m-btn" href="#contact"><span class="m-btn__label">Book a free call</span></a>
+          <a class="m-link" href="/signup">Create an account</a>
+          <a class="m-link" href="/login">Log in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="op-two">
+    <ul class="op-tiles">
+      <li class="op-tile"><img style="background:#260c0c" class="m-photo" src="https://images.unsplash.com/photo-1649209979970-f01d950cc5ed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8cmVjZWlwdHMlMjBjYWxjdWxhdG9yfGVufDF8MHx8fDE3OTEzNjU3MjN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=360&amp;q=60" alt="Illustrative stock photo of receipts and a calculator on a desk" width="1600" height="1254" loading="lazy"></li>
+      <li class="op-tile"><img style="background:#a6a6a6" class="m-photo" src="https://images.unsplash.com/photo-1772588627342-5ec373e236d8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fHJlY2VpcHRzJTIwY2FsY3VsYXRvcnxlbnwxfDB8fHwxNzkxMzY1NzIzfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="Illustrative stock photo of hands holding a form beside a calculator" width="1600" height="1067" loading="lazy"></li>
+      <li class="op-tile"><img style="background:#c0c0c0" class="m-photo" src="https://images.unsplash.com/photo-1710776531873-fa1c10b7a68f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8cmVjZWlwdHMlMjBjYWxjdWxhdG9yfGVufDF8MHx8fDE3OTEzNjU3MjN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="Illustrative stock photo of a calculator resting on a sheet of figures" width="1600" height="1067" loading="lazy"></li>
+      <li class="op-tile"><img style="background:#d9d9d9" class="m-photo" src="https://images.unsplash.com/photo-1632152133952-98b268dc4b86?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTl8fGFjY291bnRhbnQlMjBwYXBlcndvcmslMjBkZXNrfGVufDF8MHx8fDE3OTEzNjU3MjR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=420&amp;q=60" alt="Illustrative stock photo of printed forms and a pen on a wooden table" width="1600" height="1067" loading="lazy"></li>
+    </ul>
+    <p class="m-text op-para l-b">Invoice financing for enterprises and the suppliers who sell to them. The buyer confirms, financiers bid, the supplier signs and is paid, and the buyer's payment is collected and reconciled. <a class="m-link-2" href="#month">See one invoice, start to cash</a></p>
+    <p class="m-text-2 op-say">
+      <span class="ln"><span class="ln__i l-left">no</span><span class="ln__i">invoice</span></span>
+      <span class="ln l-a"><span class="ln__i">is financed until</span></span>
+      <span class="ln l-a"><span class="ln__i">the buyer confirms.</span></span>
+    </p>
+  </div>
+</section>
+
+<!-- services: ledger of four services: what the client brings left of the rule, what the platform returns right of it, when -->
+<section id="services" class="sv" data-8b-section="services">
+  <h2 class="m-text-2 sv-h"><span class="l-a">Four things</span><span class="l-b">we run</span><span class="l-b sv-in">for you.</span></h2>
+  <div class="sv-ledger">
+    <span class="l-rule sv-rule" aria-hidden="true" data-8b-motion="rule"></span>
+    <div class="l-ledger sv-head m-text-3" aria-hidden="true"><span>Service</span><span>You bring</span><span>You get</span><span>When</span></div>
+    <ul class="sv-rows">
+      <li class="l-ledger sv-row">
+        <h3 class="m-text-4 sv-name">Buyer-confirmed invoices</h3>
+        <p class="m-text sv-send" data-8b-motion="post"><span class="sr-only">You bring: </span>An invoice, uploaded or imported from your accounting system.</p>
+        <p class="m-text sv-return" data-8b-motion="post" data-post="right"><span class="sr-only">You get: </span>Duplicate and invalid e-invoice numbers caught, and the buyer confirms every invoice before it can be financed.</p>
+        <p class="m-text-3 sv-often">Every invoice</p>
+        <span class="sv-line" aria-hidden="true" data-8b-motion="rule"></span>
+      </li>
+      <li class="l-ledger sv-row">
+        <h3 class="m-text-4 sv-name">A financing marketplace</h3>
+        <p class="m-text sv-send" data-8b-motion="post"><span class="sr-only">You bring: </span>An approved invoice.</p>
+        <p class="m-text sv-return" data-8b-motion="post" data-post="right"><span class="sr-only">You get: </span>Offers from financiers who bid on it, alone or together, with advance, fee and all-in yearly cost shown before you accept.</p>
+        <p class="m-text-3 sv-often">Per invoice</p>
+        <span class="sv-line" aria-hidden="true" data-8b-motion="rule"></span>
+      </li>
+      <li class="l-ledger sv-row">
+        <h3 class="m-text-4 sv-name">Collections and reconciliation</h3>
+        <p class="m-text sv-send" data-8b-motion="post"><span class="sr-only">You bring: </span>Nothing more once you have signed in the app.</p>
+        <p class="m-text sv-return" data-8b-motion="post" data-post="right"><span class="sr-only">You get: </span>A dedicated collection account for the buyer to pay into, daily bank reconciliation, and any surplus returned to you.</p>
+        <p class="m-text-3 sv-often">Daily</p>
+        <span class="sv-line" aria-hidden="true" data-8b-motion="rule"></span>
+      </li>
+      <li class="l-ledger sv-row">
+        <h3 class="m-text-4 sv-name">Compliance and reporting</h3>
+        <p class="m-text sv-send" data-8b-motion="post"><span class="sr-only">You bring: </span>Your company details, once.</p>
+        <p class="m-text sv-return" data-8b-motion="post" data-post="right"><span class="sr-only">You get: </span>KYB verification, sanctions screening on public lists, a full audit trail and regulator report drafts for staff.</p>
+        <p class="m-text-3 sv-often">Always on</p>
+        <span class="sv-line" aria-hidden="true" data-8b-motion="rule"></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- month: one invoice drawn as a ruler: a red marker sweeps across and four steps turn from grey to black (animation: scene:month) -->
+<section id="month" class="mo" data-8b-section="month">
+  <div class="mo-stage">
+    <h2 class="m-text-2 mo-h"><span class="l-a">One invoice,</span><span class="l-b">start to cash</span></h2>
+    <div class="mo-board">
+      <div class="mo-scale" aria-hidden="true"><span class="mo-fill"></span></div><span class="mo-marker" aria-hidden="true"></span>
+      <ol class="mo-tasks">
+        <li class="mo-task"><p class="m-text-3 mo-day">Step 1</p><h3 class="m-text-4">Upload or import</h3><p class="m-text">Add an invoice, or import it from Zoho Books, QuickBooks, Tally, CSV or API. Duplicates and invalid e-invoice numbers are caught.</p></li>
+        <li class="mo-task"><p class="m-text-3 mo-day">Step 2</p><h3 class="m-text-4">Buyer confirms</h3><p class="m-text">The buyer confirms the invoice, disputes it or asks a question. Nothing is financed until it confirms.</p></li>
+        <li class="mo-task"><p class="m-text-3 mo-day">Step 3</p><h3 class="m-text-4">Offer and sign</h3><p class="m-text">See the advance, fee and all-in yearly cost first, then sign in the app. Payout goes to your verified bank account.</p></li>
+        <li class="mo-task"><p class="m-text-3 mo-day">Due date</p><h3 class="m-text-4">Buyer pays</h3><p class="m-text">The buyer pays into a dedicated collection account for that invoice. Any surplus goes back to you.</p></li>
+      </ol>
+    </div>
+    <p class="m-text-3 mo-note l-b">Two-factor sign-in and a full audit trail at every step.</p>
+  </div>
+</section>
+
+<!-- clients: turning 3D sphere of 28 cards (18 illustrative sector labels and 10 stock photos) between the two halves of the title (animation: scene:clients) -->
+<section id="clients" class="cl" data-8b-section="clients">
+  <div class="cl-stage">
+    <h2 class="m-text-2 cl-title"><span class="cl-half cl-half--a">Sellers, buyers</span> <span class="cl-half cl-half--b">and financiers</span></h2>
+    <ul class="cl-globe" aria-label="Illustrative sectors across India, Zambia and South Africa">
+      <li class="cl-card" style="--lat:74.6deg;--lon:0.0deg"><div class="cl-face m-surface"><span class="m-text-3">Steel fabricator</span><span class="m-text-3 cl-trade">Pune</span></div></li>
+      <li class="cl-card" style="--lat:63.2deg;--lon:137.5deg"><div class="cl-face"><img style="background:#262626" class="m-photo" src="https://images.unsplash.com/photo-1591538519435-4578c3ba26d6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YmFrZXJ5JTIwc3RvcmVmcm9udHxlbnwxfDJ8fHwxNzkxMzY1NzEwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=140&amp;q=60" alt="Illustrative stock photo, not a client business: pastries on a bakery counter" width="1600" height="1491" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:55.2deg;--lon:275.0deg"><div class="cl-face m-surface"><span class="m-text-3">Copper trader</span><span class="m-text-3 cl-trade">Kitwe</span></div></li>
+      <li class="cl-card" style="--lat:48.6deg;--lon:52.5deg"><div class="cl-face m-surface"><span class="m-text-3">Wine exporter</span><span class="m-text-3 cl-trade">Stellenbosch</span></div></li>
+      <li class="cl-card" style="--lat:42.7deg;--lon:190.0deg"><div class="cl-face"><img style="background:#d9d9d9" class="m-photo" src="https://images.unsplash.com/photo-1593702295094-aea22597af65?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fGJhcmJlciUyMHNob3B8ZW58MXwwfHx8MTc5MTM2NTcyM3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=120&amp;q=60" alt="Illustrative stock photo, not a client business: a barber at work" width="1600" height="1067" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:37.4deg;--lon:327.5deg"><div class="cl-face m-surface"><span class="m-text-3">Auto-parts maker</span><span class="m-text-3 cl-trade">Chennai</span></div></li>
+      <li class="cl-card" style="--lat:32.4deg;--lon:105.0deg"><div class="cl-face m-surface"><span class="m-text-3">Maize miller</span><span class="m-text-3 cl-trade">Kabwe</span></div></li>
+      <li class="cl-card" style="--lat:27.7deg;--lon:242.6deg"><div class="cl-face"><img style="background:#f3f3f3" class="m-photo" src="https://images.unsplash.com/photo-1673201229733-69d19c5c4a87?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dGFpbG9yJTIwd29ya3Nob3B8ZW58MXwwfHx8MTc5MTM2NTcyM3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=130&amp;q=60" alt="Illustrative stock photo, not a client business: a tailor at a sewing machine" width="1600" height="1067" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:23.1deg;--lon:20.1deg"><div class="cl-face m-surface"><span class="m-text-3">Citrus grower</span><span class="m-text-3 cl-trade">Tzaneen</span></div></li>
+      <li class="cl-card" style="--lat:18.7deg;--lon:157.6deg"><div class="cl-face"><img style="background:#262626" class="m-photo" src="https://images.unsplash.com/photo-1779694540389-2e150caf6590?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZmxvcmlzdCUyMHNob3B8ZW58MXwyfHx8MTc5MTM2NTcxMHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=110&amp;q=60" alt="Illustrative stock photo, not a client business: bouquets at a florist's stall" width="1600" height="1600" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:14.5deg;--lon:295.1deg"><div class="cl-face m-surface"><span class="m-text-3">Textile exporter</span><span class="m-text-3 cl-trade">Surat</span></div></li>
+      <li class="cl-card" style="--lat:10.3deg;--lon:72.6deg"><div class="cl-face m-surface"><span class="m-text-3">Mining contractor</span><span class="m-text-3 cl-trade">Solwezi</span></div></li>
+      <li class="cl-card" style="--lat:6.2deg;--lon:210.1deg"><div class="cl-face"><img style="background:#404040" class="m-photo" src="https://images.unsplash.com/photo-1627881032258-599944eab8a1?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8YmljeWNsZSUyMHJlcGFpciUyMHdvcmtzaG9wfGVufDF8Mnx8fDE3OTEzNjU3MTF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=110&amp;q=60" alt="Illustrative stock photo, not a client business: a bicycle wheel in a workshop" width="1600" height="1734" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:2.0deg;--lon:347.6deg"><div class="cl-face m-surface"><span class="m-text-3">Logistics firm</span><span class="m-text-3 cl-trade">Durban</span></div></li>
+      <li class="cl-card" style="--lat:-2.0deg;--lon:125.1deg"><div class="cl-face m-surface"><span class="m-text-3">Retail chain</span><span class="m-text-3 cl-trade">Bengaluru</span></div></li>
+      <li class="cl-card" style="--lat:-6.2deg;--lon:262.6deg"><div class="cl-face"><img style="background:#734026" class="m-photo" src="https://images.unsplash.com/photo-1760018861921-43af85ea6c4f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cG90dGVyeSUyMHN0dWRpb3xlbnwxfDB8fHwxNzkxMzY1NzIzfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=150&amp;q=60" alt="Illustrative stock photo, not a client business: hands shaping clay on a potter's wheel" width="1600" height="1067" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:-10.3deg;--lon:40.1deg"><div class="cl-face m-surface"><span class="m-text-3">Telecom operator</span><span class="m-text-3 cl-trade">Lusaka</span></div></li>
+      <li class="cl-card" style="--lat:-14.5deg;--lon:177.6deg"><div class="cl-face m-surface"><span class="m-text-3">Supermarket chain</span><span class="m-text-3 cl-trade">Johannesburg</span></div></li>
+      <li class="cl-card" style="--lat:-18.7deg;--lon:315.1deg"><div class="cl-face"><img style="background:#0c260c" class="m-photo" src="https://images.unsplash.com/photo-1633420840567-d5c4cbdffe57?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Y29mZmVlJTIwc2hvcCUyMGNvdW50ZXJ8ZW58MXwwfHx8MTc5MTM2NTcyM3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=160&amp;q=60" alt="Illustrative stock photo, not a client business: a barista pouring milk" width="1600" height="1061" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:-23.1deg;--lon:92.7deg"><div class="cl-face m-surface"><span class="m-text-3">Pharma maker</span><span class="m-text-3 cl-trade">Hyderabad</span></div></li>
+      <li class="cl-card" style="--lat:-27.7deg;--lon:230.2deg"><div class="cl-face m-surface"><span class="m-text-3">Safari lodge</span><span class="m-text-3 cl-trade">Livingstone</span></div></li>
+      <li class="cl-card" style="--lat:-32.4deg;--lon:7.7deg"><div class="cl-face"><img style="background:#262626" class="m-photo" src="https://images.unsplash.com/photo-1630147351247-8d7b39d7e681?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Ym9va3Nob3AlMjBpbnRlcmlvcnxlbnwxfDB8fHwxNzkxMzY1NzIzfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=150&amp;q=60" alt="Illustrative stock photo, not a client business: shelves in a bookshop" width="1600" height="1200" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:-37.4deg;--lon:145.2deg"><div class="cl-face m-surface"><span class="m-text-3">Packaging maker</span><span class="m-text-3 cl-trade">Cape Town</span></div></li>
+      <li class="cl-card" style="--lat:-42.7deg;--lon:282.7deg"><div class="cl-face m-surface"><span class="m-text-3">NBFC lender</span><span class="m-text-3 cl-trade">Mumbai</span></div></li>
+      <li class="cl-card" style="--lat:-48.6deg;--lon:60.2deg"><div class="cl-face"><img style="background:#262626" class="m-photo" src="https://images.unsplash.com/photo-1676018366904-c083ed678e60?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Y2FyJTIwbWVjaGFuaWMlMjBnYXJhZ2V8ZW58MXwwfHx8MTc5MTM2NTcyM3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=130&amp;q=60" alt="Illustrative stock photo, not a client business: a mechanic in a small garage" width="1600" height="1067" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:-55.2deg;--lon:197.7deg"><div class="cl-face m-surface"><span class="m-text-3">Commercial bank</span><span class="m-text-3 cl-trade">Lusaka</span></div></li>
+      <li class="cl-card" style="--lat:-63.2deg;--lon:335.2deg"><div class="cl-face"><img style="background:#594026" class="m-photo" src="https://images.unsplash.com/photo-1788905761561-d47d8df41edf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8c21hbGwlMjBzaG9wJTIwb3duZXIlMjBjb3VudGVyfGVufDF8Mnx8fDE3OTEzNjU3MTB8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=160&amp;q=60" alt="Illustrative stock photo, not a client business: a customer at a shop counter" width="1600" height="1600" loading="lazy"></div></li>
+      <li class="cl-card" style="--lat:-74.6deg;--lon:112.7deg"><div class="cl-face m-surface"><span class="m-text-3">Development fund</span><span class="m-text-3 cl-trade">Cape Town</span></div></li>
+    </ul>
+    <p class="m-text-3 cl-note">Illustrative sectors, not client names. India and Zambia are built; South Africa is next.</p>
+  </div>
+</section>
+
+<!-- prices: how MarichiInvoice charges: four parties in hairline rows with who each is for, what is included and the starting terms (illustrative) -->
+<section id="prices" class="pr" data-8b-section="prices">
+  <h2 class="m-text-2 pr-h"><span class="pr-l1"><span class="l-left">How</span>we charge,</span><span class="l-a">in plain numbers.</span></h2>
+  <div class="pr-table">
+    <div class="l-ledger pr-cols m-text-3" aria-hidden="true"><span>Who</span><span>For</span><span>What is in it</span><span>Starting terms</span></div>
+    <ul class="pr-plans">
+      <li class="l-ledger pr-plan">
+        <h3 class="m-text-4 pr-name">Supplier</h3>
+        <p class="m-text pr-for">Sellers: suppliers and MSMEs</p>
+        <ul class="pr-items"><li class="m-text">No monthly fee</li><li class="m-text">A processing fee on each financed invoice</li><li class="m-text">The financier's discount, 12 to 22% a year by risk grade</li><li class="m-text">Advance, fee and all-in yearly cost shown before you accept</li></ul>
+        <p class="m-text-4 pr-fee" data-8b-motion="post" data-post="right">0.5%<span class="m-text-3">per financed invoice</span></p>
+        <span class="pr-rule" aria-hidden="true" data-8b-motion="rule"></span>
+      </li>
+      <li class="l-ledger pr-plan">
+        <h3 class="m-text-4 pr-name">Buyer</h3>
+        <p class="m-text pr-for">Large companies whose invoices are financed</p>
+        <ul class="pr-items"><li class="m-text">Confirm or dispute invoices: no account needed</li><li class="m-text">A dedicated collection account for each invoice</li><li class="m-text">Optional auto-pay and early-payment proposals</li></ul>
+        <p class="m-text-4 pr-fee" data-8b-motion="post" data-post="right">Free<span class="m-text-3">to confirm and pay</span></p>
+        <span class="pr-rule" aria-hidden="true" data-8b-motion="rule"></span>
+      </li>
+      <li class="l-ledger pr-plan">
+        <h3 class="m-text-4 pr-name">Financier</h3>
+        <p class="m-text pr-for">Banks, NBFCs and funds</p>
+        <ul class="pr-items"><li class="m-text">Bid on approved invoices, alone or together with others</li><li class="m-text">Bids from 6 to 36% a year</li><li class="m-text">Portfolio, earnings and tax held back in one place</li></ul>
+        <p class="m-text-4 pr-fee" data-8b-motion="post" data-post="right">20%<span class="m-text-3">platform share of discount and penal charges</span></p>
+        <span class="pr-rule" aria-hidden="true" data-8b-motion="rule"></span>
+      </li>
+      <li class="l-ledger pr-plan">
+        <h3 class="m-text-4 pr-name">Enterprise programme</h3>
+        <p class="m-text pr-for">A large buyer sponsoring its suppliers' finance</p>
+        <ul class="pr-items"><li class="m-text">Supplier-finance programme built around your credit</li><li class="m-text">Limit, discount and supplier invitations agreed with us</li></ul>
+        <p class="m-text-4 pr-fee" data-8b-motion="post" data-post="right">Talk to us<span class="m-text-3">no set price</span></p>
+        <span class="pr-rule" aria-hidden="true" data-8b-motion="rule"></span>
+      </li>
+    </ul>
+    <p class="m-text pr-note l-b">Starting terms, illustrative: the offer you see before you accept is the one that counts. The 0.5% processing fee includes tax and is taken from the advance.</p>
+  </div>
+</section>
+
+<!-- switch: three setup steps, each tile completing with a closing red ring (animation: scene:switch) -->
+<section id="switch" class="sw" data-8b-section="switch">
+  <div class="sw-stage">
+    <h2 class="m-text-2 sw-h"><span class="l-a">Set up your</span><span class="l-b">company in one</span><span class="l-b">afternoon.</span></h2>
+    <div class="sw-body">
+      <span class="l-rule sw-rule" aria-hidden="true"></span>
+      <div class="sw-old">
+        <p class="m-text-3">Before you start</p>
+        <p class="m-text">Have your company and tax numbers and a bank account in the company's name ready. You can look around and add your team while verification runs.</p>
+      </div>
+      <ol class="sw-tiles">
+        <li class="sw-tile m-surface-3"><svg class="sw-ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="sw-ring__track" cx="20" cy="20" r="17"/><circle class="sw-ring__arc" cx="20" cy="20" r="17" pathLength="1"/></svg><h3 class="m-text-4">Verify your business</h3><p class="m-text sw-text">A KYB check of your company, directors and settlement bank account.</p></li>
+        <li class="sw-tile m-surface-3"><svg class="sw-ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="sw-ring__track" cx="20" cy="20" r="17"/><circle class="sw-ring__arc" cx="20" cy="20" r="17" pathLength="1"/></svg><h3 class="m-text-4">Link your buyers</h3><p class="m-text sw-text">Name the buyers who owe you, or the suppliers you sponsor.</p></li>
+        <li class="sw-tile m-surface-3"><svg class="sw-ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="sw-ring__track" cx="20" cy="20" r="17"/><circle class="sw-ring__arc" cx="20" cy="20" r="17" pathLength="1"/></svg><h3 class="m-text-4">Connect your accounting system</h3><p class="m-text sw-text">Zoho Books, QuickBooks, Tally import, CSV or API.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- team: four role cards with illustrative stock portraits, a role, and one line each (animation: scene:team) -->
+<section id="team" class="tm" data-8b-section="team">
+  <h2 class="m-text-2 tm-h"><span class="l-a">Four desks,</span><span class="l-b">one platform.</span></h2>
+  <ul class="tm-row">
+    <li class="tm-card"><div class="tm-photo"><img style="background:#404040" class="m-photo" src="https://images.unsplash.com/photo-1655249493799-9cee4fe983bb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cG9ydHJhaXQlMjBwcm9mZXNzaW9uYWwlMjB3b21hbiUyMHBsYWluJTIwYmFja2dyb3VuZHxlbnwxfDF8fHwxNzkxMzY1NzEwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" alt="Illustrative stock portrait of a woman, not a member of the team" width="1600" height="2400" loading="lazy"></div><h3 class="m-text-4">Relationship manager</h3><p class="m-text-3 tm-role">Onboarding</p><p class="m-text">Helps you set up your company, link buyers and connect your accounting system.</p></li>
+    <li class="tm-card"><div class="tm-photo"><img style="background:#f3f3f3" class="m-photo" src="https://images.unsplash.com/photo-1676989880574-6be39345d345?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cG9ydHJhaXQlMjBtYW4lMjBvZmZpY2UlMjBwbGFpbiUyMGJhY2tncm91bmR8ZW58MXwxfHx8MTc5MTM2NTcxMHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" alt="Illustrative stock portrait of a man, not a member of the team" width="1600" height="2400" loading="lazy"></div><h3 class="m-text-4">Credit analyst</h3><p class="m-text-3 tm-role">Underwriting</p><p class="m-text">Decides the invoices the system refers for a person to look at, including large ones.</p></li>
+    <li class="tm-card"><div class="tm-photo"><img style="background:#f3f3f3" class="m-photo" src="https://images.unsplash.com/photo-1652226825940-46ad2a55d132?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8b2xkZXIlMjB3b21hbiUyMHBvcnRyYWl0JTIwc21pbGluZ3xlbnwxfDF8fHwxNzkxMzY1Nzk2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" alt="Illustrative stock portrait of a woman, not a member of the team" width="1600" height="2400" loading="lazy"></div><h3 class="m-text-4">Compliance officer</h3><p class="m-text-3 tm-role">Compliance</p><p class="m-text">Works verification, sanctions-screening matches and privacy requests.</p></li>
+    <li class="tm-card"><div class="tm-photo"><img style="background:#d9d9d9" class="m-photo" src="https://images.unsplash.com/photo-1770510067230-1059f0776b3a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8cG9ydHJhaXQlMjBtYW4lMjBvZmZpY2UlMjBwbGFpbiUyMGJhY2tncm91bmR8ZW58MXwxfHx8MTc5MTM2NTcxMHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" alt="Illustrative stock portrait of a man, not a member of the team" width="1600" height="1969" loading="lazy"></div><h3 class="m-text-4">Support</h3><p class="m-text-3 tm-role">Help</p><p class="m-text">Answers questions and handles grievances, which can go on to an ombudsman.</p></li>
+  </ul>
+  <p class="m-text-3 tm-note">Roles, not individuals: the named team is introduced when you join.</p>
+</section>
+
+<!-- principle: one large staggered statement on the rule, ending in a red full stop (animation: scene:principle) -->
+<section id="principle" class="pc" data-8b-section="principle">
+  <p class="m-text-3 pc-cap l-b">How the ledger works</p>
+  <blockquote class="m-text-2 pc-q">
+    <span class="pc-l l-a">Every amount</span>
+    <span class="pc-l l-b">is booked</span>
+    <span class="pc-l l-a">twice. The books</span>
+    <span class="pc-l l-b pc-in">balance<span class="pc-dot">.</span></span>
+  </blockquote>
+  <p class="m-text pc-sub l-b">A double-entry ledger records every payment in and out, and it is reconciled with the bank every day.</p>
+</section>
+
+<!-- faq: questions and answers (native <details>) -->
+<section id="faq" class="fq" data-8b-section="faq">
+  <h2 class="m-text-2 fq-h"><span class="l-a">Questions</span><span class="l-b">people ask</span><span class="l-b">first.</span></h2>
+  <div class="fq-list">
+    <div class="fq-item"><span class="fq-line" aria-hidden="true" data-8b-motion="rule"></span><details><summary class="m-text-4 fq-q"><span>Who pays the discount?</span><span class="fq-icon" aria-hidden="true"></span></summary><p class="m-text fq-a">The supplier. It is the price of being paid before the due date: a yearly rate for the days the money is out, plus a processing fee up front. Both are shown, with the all-in yearly cost, before you accept an offer. The buyer pays only the invoice amount, on the date it was already due.</p></details></div>
+    <div class="fq-item"><span class="fq-line" aria-hidden="true" data-8b-motion="rule"></span><details><summary class="m-text-4 fq-q"><span>Can a buyer refuse an invoice?</span><span class="fq-icon" aria-hidden="true"></span></summary><p class="m-text fq-a">Yes. The buyer confirms the invoice, disputes it or asks a question, from an emailed link; it does not need an account. Nothing is financed until the buyer has confirmed it, and a dispute pauses funding.</p></details></div>
+    <div class="fq-item"><span class="fq-line" aria-hidden="true" data-8b-motion="rule"></span><details><summary class="m-text-4 fq-q"><span>What if the buyer pays late?</span><span class="fq-icon" aria-hidden="true"></span></summary><p class="m-text fq-a">The discount keeps accruing, and a penal charge (12% a year as a starting rate) is added on the overdue amount from the due date. After a short grace period (five days as a starting rule), an offer with recourse means the supplier repays what is still owing; without recourse the financier carries the risk. Every offer says which applies.</p></details></div>
+    <div class="fq-item"><span class="fq-line" aria-hidden="true" data-8b-motion="rule"></span><details><summary class="m-text-4 fq-q"><span>How is our data protected?</span><span class="fq-icon" aria-hidden="true"></span></summary><p class="m-text fq-a">Every account signs in with two factors, a second person must approve large payouts, and every action is written to an audit trail. Any signed-in person can ask for a copy of their data, a correction or deletion. Grievances have their own process, with a route to an ombudsman.</p></details></div>
+    <div class="fq-item"><span class="fq-line" aria-hidden="true" data-8b-motion="rule"></span><details><summary class="m-text-4 fq-q"><span>Which countries do you cover?</span><span class="fq-icon" aria-hidden="true"></span></summary><p class="m-text fq-a">India and Zambia are built; South Africa is next. One deployment serves one home market, with its own currency, tax and company identifiers, so amounts are never mixed across countries. The examples on this page use Indian rupees.</p></details></div>
+    <div class="fq-item"><span class="fq-line" aria-hidden="true" data-8b-motion="rule"></span><details><summary class="m-text-4 fq-q"><span>Can several financiers fund one invoice?</span><span class="fq-icon" aria-hidden="true"></span></summary><p class="m-text fq-a">Yes. Financiers can bid on an invoice, or fund it together with others. Each gets its share of the principal and the discount when the buyer pays, and every bid is checked against that financier's own limits.</p></details></div>
+  </div>
+</section>
+
+<!-- example offers: four illustrative worked offers on sheets that stack as you scroll (animation: scene:reviews) -->
+<section id="reviews" class="rv" data-8b-section="reviews">
+  <h2 class="m-text-2 rv-h"><span class="l-a">A deal,</span><span class="l-b">in numbers.</span></h2>
+  <ol class="rv-stack">
+    <li class="rv-sheet m-surface" style="--i:0"><div><p class="m-text-4 rv-quote">₹8,95,000 up front. ₹82,246.58 more when the buyer pays.</p><dl class="m-text rv-nums"><dt>Invoice, due in 60 days</dt><dd>₹10,00,000</dd><dt>Advance (90%)</dt><dd>₹9,00,000</dd><dt>Processing fee, 0.5% (tax included)</dt><dd>−₹5,000</dd><dt>Paid to you up front</dt><dd>₹8,95,000</dd><dt>Discount, 60 days at 12% a year</dt><dd>₹17,753.42</dd><dt>Paid to you after the buyer pays</dt><dd>₹82,246.58</dd><dt>All-in yearly cost</dt><dd>15.46%</dd></dl></div><p class="m-text-3 rv-who"><span>Illustrative example</span><span>Risk grade A · rupees</span></p></li>
+    <li class="rv-sheet m-surface-2" style="--i:1"><div><p class="m-text-4 rv-quote">₹8,45,000 up front. ₹1,29,041.10 more when the buyer pays.</p><dl class="m-text rv-nums"><dt>Invoice, due in 60 days</dt><dd>₹10,00,000</dd><dt>Advance (85%)</dt><dd>₹8,50,000</dd><dt>Processing fee, 0.5% (tax included)</dt><dd>−₹5,000</dd><dt>Paid to you up front</dt><dd>₹8,45,000</dd><dt>Discount, 60 days at 15% a year</dt><dd>₹20,958.90</dd><dt>Paid to you after the buyer pays</dt><dd>₹1,29,041.10</dd><dt>All-in yearly cost</dt><dd>18.68%</dd></dl></div><p class="m-text-3 rv-who"><span>Illustrative example</span><span>Risk grade B · rupees</span></p></li>
+    <li class="rv-sheet m-surface" style="--i:2"><div><p class="m-text-4 rv-quote">₹7,95,000 up front. ₹1,76,328.77 more when the buyer pays.</p><dl class="m-text rv-nums"><dt>Invoice, due in 60 days</dt><dd>₹10,00,000</dd><dt>Advance (80%)</dt><dd>₹8,00,000</dd><dt>Processing fee, 0.5% (tax included)</dt><dd>−₹5,000</dd><dt>Paid to you up front</dt><dd>₹7,95,000</dd><dt>Discount, 60 days at 18% a year</dt><dd>₹23,671.23</dd><dt>Paid to you after the buyer pays</dt><dd>₹1,76,328.77</dd><dt>All-in yearly cost</dt><dd>21.93%</dd></dl></div><p class="m-text-3 rv-who"><span>Illustrative example</span><span>Risk grade C · rupees</span></p></li>
+    <li class="rv-sheet m-surface-2" style="--i:3"><div><p class="m-text-4 rv-quote">Paid four days late? The discount runs on and a 12% penal charge starts.</p><dl class="m-text rv-nums"><dt>Invoice, due in 60 days, paid on day 64</dt><dd>₹10,00,000</dd><dt>Advance (85%)</dt><dd>₹8,50,000</dd><dt>Processing fee, 0.5% (tax included)</dt><dd>−₹5,000</dd><dt>Paid to you up front</dt><dd>₹8,45,000</dd><dt>Discount, 64 days at 15% a year</dt><dd>₹22,356.16</dd><dt>Penal charge, 4 days at 12% a year</dt><dd>₹1,117.80</dd><dt>Paid to you after the buyer pays</dt><dd>₹1,26,526.04</dd></dl></div><p class="m-text-3 rv-who"><span>Illustrative example</span><span>Risk grade B · late payment</span></p></li>
+  </ol>
+  <p class="m-text-3 rv-foot">Starting terms from the platform's default policy, for an invoice with a verified e-invoice number, rounded down to the paisa. Your own offer may differ, and it is shown in full before you accept.</p>
+</section>
+
+<!-- contact: a large bracketed phrase around a small illustrative photo, links to log in or sign up and a call-booking form -->
+<section id="contact" class="ct" data-8b-section="contact">
+  <p class="m-text-2 ct-clock"><span aria-hidden="true">(</span><span>Twenty</span><span class="sr-only"> </span><span class="ct-frame"><img style="background:#0c2626" class="m-photo" src="https://images.unsplash.com/photo-1602529079830-c217d8f2eda5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8b2ZmaWNlJTIwa2V5c3xlbnwxfDF8fHwxNzkxMzY1Nzk2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=150&amp;q=60" alt="Illustrative stock photo of a key in a door lock" width="1600" height="2400" loading="lazy"></span><span>minutes</span><span aria-hidden="true">)</span></p>
+  <p class="m-text-3 ct-days">A free first call · Illustrative stock photo</p>
+  <div class="ct-grid">
+    <span class="l-rule ct-rule" aria-hidden="true"></span>
+    <dl class="ct-lines">
+      <div data-8b-motion="post"><dt class="m-text-3">First call</dt><dd class="m-text">Twenty minutes, free, with a relationship manager.</dd></div>
+      <div data-8b-motion="post"><dt class="m-text-3">New here?</dt><dd class="m-text"><a class="m-link" href="/signup">Create an account</a></dd></div>
+      <div data-8b-motion="post"><dt class="m-text-3">Already registered?</dt><dd class="m-text"><a class="m-link" href="/login">Log in</a></dd></div>
+    </dl>
+    <div class="ct-right">
+      <h2 class="m-text-2 ct-h"><span>Book a free</span> <span class="ct-h2">first call.</span></h2>
+      <form class="ct-form" action="#contact" method="post">
+        <label class="m-field"><span class="m-field__label">Your name</span><input class="m-field__input" name="name" type="text" autocomplete="name" required></label>
+        <label class="m-field"><span class="m-field__label">Email</span><input class="m-field__input" name="email" type="email" autocomplete="email" required></label>
+        <label class="m-field ct-wide"><span class="m-field__label">What does your business do?</span><input class="m-field__input" name="business" type="text"></label>
+        <label class="m-field ct-wide"><span class="m-field__label">Anything we should know</span><textarea class="m-field__input" name="message" rows="3"></textarea></label>
+        <div class="ct-send">
+          <button class="m-btn" type="submit"><span class="m-btn__label">Book the call</span></button>
+          <p class="m-text-3 ct-thanks" role="status" hidden>Thank you — we will call you within one working day.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- footer: tagline, links, the full-width wordmark in two halves, copyright, test-site line and the Design: 8B credit (animation: scene:footer) -->
+<footer id="footer" class="ft" data-8b-section="footer">
+  <div class="ft-inner">
+    <div class="ft-top">
+      <p class="m-text-3 ft-tag">MarichiInvoice<br>Invoice financing for enterprises and the suppliers who sell to them</p>
+      <nav aria-label="Footer">
+        <ul class="ft-links m-text">
+          <li><a class="m-link" href="#services">Services</a></li>
+          <li><a class="m-link" href="#month">How it works</a></li>
+          <li><a class="m-link" href="#clients">Who uses it</a></li>
+          <li><a class="m-link" href="#prices">Pricing</a></li>
+          <li><a class="m-link" href="#team">Desks</a></li>
+          <li><a class="m-link" href="#faq">Questions</a></li>
+          <li><a class="m-link" href="#contact">Contact</a></li>
+        </ul>
+        <ul class="ft-links m-text" style="margin-top:12px">
+          <li><a class="m-link" href="/for/seller">For suppliers</a></li>
+          <li><a class="m-link" href="/for/buyer">For buyers</a></li>
+          <li><a class="m-link" href="/for/financier">For financiers</a></li>
+          <li><a class="m-link" href="/grievance">Grievances</a></li>
+          <li><a class="m-link" href="/terms">Terms</a></li>
+          <li><a class="m-link" href="/privacy">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="m-text-2 ft-word" style="--len:13"><span class="ft-a">Marichi</span><span class="ft-b">Invoice</span></p>
+    <div class="ft-bottom m-text-3"><span>© 2026 Marichi Labs · MarichiInvoice · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a><br>Test site: prices, sectors and examples are illustrative.</span><a class="m-link" href="#opening">Back to the top</a></div>
+  </div>
+  <div class="ghost m-text-2" aria-hidden="true"><span class="ghost__a">Marichi</span><span class="ghost__b">Invoice</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script data-8b-part="section-script:nav">
+(() => {
+  const nav = document.getElementById('nav');
+  const button = nav.querySelector('.nav__menu');
+  const menu = document.getElementById('menu');
+  const close = menu.querySelector('.menu__close');
+  let last = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - last) < 4) return;
+    nav.classList.toggle('is-hidden', y > last && y > 140);
+    last = y;
+  }, { passive: true });
+  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
+  const open = () => {
+    menu.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    window.lenis?.stop();
+    menu.querySelector('a')?.focus();
+  };
+  const shut = (focus = true) => {
+    menu.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    window.lenis?.start();
+    if (focus) button.focus();
+  };
+  button.addEventListener('click', open);
+  close.addEventListener('click', () => shut());
+  menu.addEventListener('keydown', event => { if (event.key === 'Escape') shut(); });
+  menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    shut(false);
+    if (window.lenis) window.lenis.scrollTo(target); else target.scrollIntoView();
+  }));
+})();
+</script>
+<script data-8b-part="section-script:opening">
+(() => {
+  const level = document.querySelector('#opening .op-level');
+  if (!level || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entry]) => level.classList.toggle('is-paused', !entry.isIntersecting)).observe(level);
+})();
+</script>
+<script data-8b-part="section-script:contact">
+(() => {
+  const form = document.querySelector('#contact .ct-form');
+  const thanks = form.querySelector('.ct-thanks');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    thanks.hidden = false;
+    form.reset();
+  });
+})();
+</script>
+<script data-8b-part="motion-queue">
+(() => {
+  'use strict';
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  const parsed = document.readyState === 'loading' ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true })) : Promise.resolve();
+  const ready = () => Promise.all([fonts, parsed]).then(() => firsts);
+  const nextTask = () => window.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve));
+  const refresh = () => {
+    if (typeof window.refreshScroll === 'function') return window.refreshScroll();
+    window.ScrollTrigger?.sort(); window.ScrollTrigger?.refresh();
+  };
+  const run = (setup, name) => {
+    for (const trigger of window.ScrollTrigger?.getAll() || []) if (!trigger.end && window.ScrollTrigger.getAll().includes(trigger)) trigger.refresh(0, 1);
+    const context = window.gsap.context(() => {});
+    const log = new MutationObserver(() => {});
+    log.observe(document.documentElement, { attributes: true, attributeOldValue: true, subtree: true });
+    let failure = null, records;
+    try { context.add(() => { try { setup(); } catch (error) { failure = error; } }); }
+    finally { records = log.takeRecords(); log.disconnect(); }
+    if (!failure) return true;
+    try { context.revert(); } catch (error) { console.error(name, 'revert failed', error); }
+    for (const { target, attributeName, oldValue } of records.reverse()) {
+      const now = target.getAttribute(attributeName);
+      if (oldValue == null) { if (now != null) target.removeAttribute(attributeName); }
+      else if (now !== oldValue) target.setAttribute(attributeName, oldValue);
+    }
+    console.error(name, failure);
+    return false;
+  };
+  let firsts = Promise.resolve(), tail = null, pending = 0, lazy = null, building = 0, firstCount = 0;
+  window.motionReady = ready();
+  parsed.then(() => { if (firstCount && !tail) firsts.then(refresh); });
+  window.queueMotion = (setup, { first = false, near, id } = {}) => {
+    if (!window.gsap || typeof setup !== 'function') return;
+    const name = id || document.currentScript?.getAttribute('data-8b-part') || 'motion';
+    if (near instanceof Element && window.IntersectionObserver) {
+      const watch = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        watch.disconnect();
+        building++;
+        lazy = (lazy || ready()).then(nextTask).then(() => run(setup, name)).finally(() => { if (!--building) refresh(); });
+      }, { rootMargin: '100% 0px' });
+      watch.observe(near);
+      return;
+    }
+    if (first) { firstCount++; firsts = firsts.then(() => fonts).then(() => { if (!run(setup, name)) refresh(); }); }
+    else {
+      pending++;
+      tail = (tail || ready()).then(nextTask).then(() => run(setup, name))
+        .finally(() => { if (!--pending) refresh(); });
+    }
+    window.motionReady = Promise.all([firsts, tail]);
+  };
+})();
+</script>
+<script data-8b-part="page-init">
+gsap.registerPlugin(ScrollTrigger);
+function refreshScroll() {
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
+}
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const nav = document.getElementById('nav');
+  const lenis = window.lenis = new Lenis({ lerp: 0.085, anchors: { offset: -(nav ? nav.offsetHeight : 0) } });
+  const tick = time => lenis.raf(time * 1000);
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(tick);
+  gsap.ticker.lagSmoothing(0);
+  return () => { gsap.ticker.remove(tick); gsap.ticker.lagSmoothing(500, 33); lenis.destroy(); window.lenis = null; };
+});
+</script>
+<script data-8b-part="motion">
+const effects = {
+  rule(element, vars = {}) {
+    const tall = element.offsetHeight > element.offsetWidth;
+    return gsap.fromTo(element, tall ? { scaleY: 0 } : { scaleX: 0 }, { ...(tall ? { scaleY: 1 } : { scaleX: 1 }), transformOrigin: tall ? '50% 0%' : '0% 50%', duration: 1.1, ease: 'power3.inOut', ...vars });
+  },
+  post(element, vars = {}) {
+    const side = element.dataset.post === 'right' ? 1 : -1;
+    return gsap.fromTo(element, { x: 36 * side, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: 'power3.out', ...vars });
+  },
+  weigh(element, vars = {}) {
+    return gsap.fromTo(element, { fontWeight: 300 }, { fontWeight: 500, ease: 'none', ...vars });
+  }
+};
+['rule', 'post'].forEach(name => {
+  document.querySelectorAll('[data-8b-section]').forEach(section => {
+    const elements = [...section.querySelectorAll(`[data-8b-motion~="${name}"]`)];
+    if (!elements.length) return;
+    const id = `effect:${name}:${section.id}`;
+    queueMotion(() => gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      elements.forEach((element, i) => ScrollTrigger.create({
+        id: `${id}:${i}`, trigger: element, start: 'top 90%', once: true,
+        animation: effects[name](element, { paused: true, delay: element.dataset.post === 'right' ? 0.12 : 0 })
+      }));
+    }), { first: section.getBoundingClientRect().top < innerHeight, id });
+  });
+});
+</script>
+<script data-8b-part="scene:opening">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('opening');
+    const two = section.querySelector('.op-two');
+    const rule = section.querySelector('.op-rule');
+    const left = section.querySelectorAll('.op-one .op-a .ln__i');
+    const right = section.querySelectorAll('.op-one .op-h1 .ln__i, .op-one .op-sub .l-b .ln__i');
+    const rows = [...section.querySelectorAll('.op-say .l-a')];
+    const tiles = section.querySelectorAll('.op-tile');
+    const para = section.querySelector('.op-para');
+    const slit = () => {
+      const width = two.clientWidth;
+      const l = rule.offsetLeft / width * 100;
+      return `inset(0% ${(100 - l - 100 / width).toFixed(3)}% 0% ${l.toFixed(3)}%)`;
+    };
+    const rise = [150, 240, 190, 280];
+    const timeline = gsap.timeline({ scrollTrigger: {
+      id: 'opening', trigger: section, start: 'top top', end: () => `+=${two.offsetTop}`, scrub: 0.6, invalidateOnRefresh: true
+    } });
+    timeline
+      .to(left, { x: () => -innerWidth * 0.08, ease: 'power2.in', duration: 0.6 }, 0)
+      .to(right, { x: () => innerWidth * 0.08, ease: 'power2.in', duration: 0.6 }, 0)
+      .fromTo(two, { clipPath: slit }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: 0.7 }, 0.12)
+      .fromTo(tiles, { y: i => rise[i % rise.length] }, { y: 0, ease: 'power2.out', duration: 0.62 }, 0.3)
+      .fromTo(para, { y: 70 }, { y: 0, ease: 'power2.out', duration: 0.5 }, 0.42)
+      .fromTo(rows.map(row => row.firstElementChild), { x: i => rule.offsetLeft - rows[i].offsetLeft }, { x: 0, ease: 'power3.out', duration: 0.42, stagger: 0.08 }, 0.5);
+  });
+}, { first: true, id: 'scene:opening' });
+</script>
+<script data-8b-part="scene:month">
+queueMotion(() => {
+  gsap.matchMedia().add({
+    wide: '(min-width: 701px) and (prefers-reduced-motion: no-preference)',
+    narrow: '(max-width: 700px) and (prefers-reduced-motion: no-preference)'
+  }, context => {
+    const { wide } = context.conditions;
+    const section = document.getElementById('month');
+    const board = section.querySelector('.mo-board');
+    const fill = section.querySelector('.mo-fill');
+    const marker = section.querySelector('.mo-marker');
+    const tasks = [...section.querySelectorAll('.mo-task')];
+    section.setAttribute('data-month', '');
+    const mark = progress => tasks.forEach((task, i) => task.classList.toggle('is-on', progress >= i / tasks.length + 0.012));
+    const timeline = gsap.timeline({
+      onUpdate() { mark(this.progress()); },
+      scrollTrigger: { id: 'month', trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true }
+    });
+    timeline
+      .fromTo(fill, wide ? { scaleX: 0 } : { scaleY: 0 }, wide ? { scaleX: 1, ease: 'none', duration: 1 } : { scaleY: 1, ease: 'none', duration: 1 }, 0)
+      .fromTo(marker, wide ? { x: () => -board.clientWidth } : { y: () => -board.clientHeight }, wide ? { x: 0, ease: 'none', duration: 1 } : { y: 0, ease: 'none', duration: 1 }, 0);
+    mark(timeline.progress());
+    return () => { section.removeAttribute('data-month'); tasks.forEach(task => task.classList.remove('is-on')); };
+  });
+}, { id: 'scene:month' });
+</script>
+<script data-8b-part="scene:clients">
+queueMotion(() => {
+  gsap.matchMedia().add({
+    wide: '(min-width: 701px) and (prefers-reduced-motion: no-preference)',
+    narrow: '(max-width: 700px) and (prefers-reduced-motion: no-preference)'
+  }, context => {
+    const { wide } = context.conditions;
+    const section = document.getElementById('clients');
+    const title = section.querySelector('.cl-title');
+    const globe = section.querySelector('.cl-globe');
+    const a = section.querySelector('.cl-half--a');
+    const b = section.querySelector('.cl-half--b');
+    const gap = () => parseFloat(getComputedStyle(title).fontSize) * 0.26;
+    const together = () => {
+      const cx = title.clientWidth / 2;
+      if (wide) {
+        const start = cx - (a.offsetWidth + gap() + b.offsetWidth) / 2;
+        return { ax: start - a.offsetLeft, bx: start + a.offsetWidth + gap() - b.offsetLeft, ay: 0, by: 0 };
+      }
+      const cy = title.clientHeight / 2;
+      return { ax: cx - a.offsetWidth / 2 - a.offsetLeft, bx: cx - b.offsetWidth / 2 - b.offsetLeft, ay: cy - a.offsetHeight - a.offsetTop, by: cy - b.offsetTop };
+    };
+    const timeline = gsap.timeline({ scrollTrigger: {
+      id: 'clients', trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true
+    } });
+    timeline
+      .fromTo(globe, { y: () => innerHeight * 0.8 }, { y: 0, ease: 'power2.out', duration: 0.5 }, 0)
+      .fromTo(globe, { rotationY: -330, rotationX: 22 }, { rotationY: 0, rotationX: 0, ease: 'power1.out', duration: 1 }, 0)
+      .fromTo(a, { x: () => together().ax, y: () => together().ay }, { x: 0, y: 0, ease: 'power2.inOut', duration: 0.42 }, 0.1)
+      .fromTo(b, { x: () => together().bx, y: () => together().by }, { x: 0, y: 0, ease: 'power2.inOut', duration: 0.42 }, 0.1);
+  });
+}, { id: 'scene:clients' });
+</script>
+<script data-8b-part="scene:switch">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('switch');
+    const tiles = [...section.querySelectorAll('.sw-tile')];
+    section.setAttribute('data-switch', '');
+    const timeline = gsap.timeline({
+      onUpdate() { const p = this.progress(); tiles.forEach((tile, i) => tile.classList.toggle('is-done', p >= (i + 1) / tiles.length - 0.03)); },
+      scrollTrigger: { id: 'switch', trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.4 }
+    });
+    tiles.forEach((tile, i) => timeline.fromTo(tile.querySelector('.sw-ring__arc'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', duration: 1 }, i));
+    return () => { section.removeAttribute('data-switch'); tiles.forEach(tile => tile.classList.remove('is-done')); };
+  });
+}, { id: 'scene:switch' });
+</script>
+<script data-8b-part="scene:team">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('team');
+    const row = section.querySelector('.tm-row');
+    const cards = [...row.querySelectorAll('.tm-card')];
+    const tilt = [-7, 5, -3, 8, -5, 3];
+    const middle = (cards.length - 1) / 2;
+    const timeline = gsap.timeline({ scrollTrigger: {
+      id: 'team', trigger: row, start: 'top 92%', end: 'center 52%', scrub: 0.6, invalidateOnRefresh: true
+    } });
+    cards.forEach((card, i) => timeline.fromTo(card, {
+      x: () => row.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2) + (i - middle) * 16,
+      y: () => row.clientHeight / 2 - (card.offsetTop + card.offsetHeight / 2) + (i % 2 ? -12 : 12),
+      rotation: () => tilt[i % tilt.length]
+    }, { x: 0, y: 0, rotation: 0, ease: 'power2.inOut', duration: 1 }, i * 0.08));
+  });
+}, { id: 'scene:team' });
+</script>
+<script data-8b-part="scene:principle">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('principle');
+    const lines = [...section.querySelectorAll('.pc-l')];
+    lines.forEach((line, i) => effects.weigh(line, { scrollTrigger: {
+      id: `principle:l${i}`, trigger: line, start: 'top 92%', end: 'top 46%', scrub: 0.3
+    } }));
+    const last = lines[lines.length - 1];
+    gsap.fromTo(section.querySelector('.pc-dot'), { scale: 0, transformOrigin: '50% 80%' }, { scale: 1, ease: 'back.out(3)', transformOrigin: '50% 80%', scrollTrigger: {
+      id: 'principle:dot', trigger: last, start: 'top 62%', end: 'top 46%', scrub: 0.3
+    } });
+  });
+}, { id: 'scene:principle' });
+</script>
+<script data-8b-part="scene:reviews">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const section = document.getElementById('reviews');
+    const stack = section.querySelector('.rv-stack');
+    const sheets = [...stack.querySelectorAll('.rv-sheet')];
+    const flowTop = index => sheets.slice(0, index).reduce((sum, sheet) => sum + sheet.offsetHeight + parseFloat(getComputedStyle(sheet).marginBottom), 0);
+    sheets.slice(0, -1).forEach((sheet, i) => {
+      const next = sheets[i + 1];
+      gsap.fromTo(sheet, { scale: 1, transformOrigin: '50% 0%' }, { scale: 0.92, ease: 'none', transformOrigin: '50% 0%', scrollTrigger: {
+        id: `reviews:s${i}`, trigger: stack, scrub: true, invalidateOnRefresh: true,
+        start: () => `top+=${flowTop(i + 1)} bottom`,
+        end: () => `top+=${flowTop(i + 1)} ${parseFloat(getComputedStyle(next).top) || 0}px`
+      } });
+    });
+  });
+}, { id: 'scene:reviews' });
+</script>
+<script data-8b-part="scene:footer">
+queueMotion(() => {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const footer = document.getElementById('footer');
+    const word = footer.querySelector('.ft-word');
+    const halves = [footer.querySelector('.ft-a'), footer.querySelector('.ft-b')];
+    const ghosts = [footer.querySelector('.ghost__a'), footer.querySelector('.ghost__b')];
+    const ratio = () => parseFloat(getComputedStyle(ghosts[0]).fontSize) / parseFloat(getComputedStyle(word).fontSize);
+    gsap.timeline({ scrollTrigger: {
+      id: 'footer', trigger: word, start: 'top bottom', end: () => ScrollTrigger.maxScroll(window), scrub: 0.6, invalidateOnRefresh: true
+    } })
+      .to(ghosts, { yPercent: 130, ease: 'power2.in', duration: 0.35 }, 0)
+      .fromTo(halves[0], { scale: ratio, transformOrigin: '0% 100%' }, { scale: 1, transformOrigin: '0% 100%', ease: 'power2.inOut', duration: 0.75 }, 0.25)
+      .fromTo(halves[1], { scale: ratio, transformOrigin: '100% 100%' }, { scale: 1, transformOrigin: '100% 100%', ease: 'power2.inOut', duration: 0.75 }, 0.25);
+  });
+}, { id: 'scene:footer' });
+</script>
+</body>
+</html>

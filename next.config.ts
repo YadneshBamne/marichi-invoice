@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
     // and the vault caps files at 4 MB, so this is the most a request can ever be.
     serverActions: { bodySizeLimit: "4.5mb" },
   },
+  // The home page is the static marketing site in public/site (built from the 8B template); every other route is the app.
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/site/index.html" }], afterFiles: [], fallback: [] };
+  },
   // The security headers every page should carry.
   async headers() {
     return [{

@@ -7,7 +7,7 @@ export type Step = {
 };
 
 const welcome = (first: string, body: string, flow: string[]): Step => ({
-  id: "welcome", title: `Welcome to Marichi, ${first}`, body: `${body} The tour takes about two minutes. You can skip it now and replay it any time from the Help menu.`, flow, nextLabel: "Start tour",
+  id: "welcome", title: `Welcome to MarichiInvoice, ${first}`, body: `${body} The tour takes about two minutes. You can skip it now and replay it any time from the Help menu.`, flow, nextLabel: "Start tour",
 });
 const workspace = (body: string): Step => ({ id: "workspace", target: "workspace", nav: true, title: "Your workspace", body });
 const nav = (id: string, title: string, body: string, optional = false): Step => ({ id, target: id, nav: true, title, body, optional });
@@ -23,7 +23,7 @@ const shared = (role: "customer" | "staff"): Step[] => [
 
 export function stepsFor(role: string, first: string): Step[] {
   if (role === "seller") return [
-    welcome(first, "Marichi turns your unpaid invoices into cash within about a day.", [
+    welcome(first, "MarichiInvoice turns your unpaid invoices into cash within about a day.", [
       "Verify your business (KYB)", "Add the buyers who owe you money", "Upload an invoice; your buyer confirms it", "Review the offer and e-sign the agreement", "Receive the advance in your bank account", "Your buyer pays on the due date; any remainder comes back to you",
     ]),
     workspace("This panel shows which account you are in and your verification status. You need to be verified before any invoice can be financed."),
@@ -43,13 +43,13 @@ export function stepsFor(role: string, first: string): Step[] {
   ];
 
   if (role === "buyer") return [
-    welcome(first, "Your suppliers use Marichi to get paid early on invoices you owe them. Your part is quick and keeps your payment terms unchanged.", [
+    welcome(first, "Your suppliers use MarichiInvoice to get paid early on invoices you owe them. Your part is quick and keeps your payment terms unchanged.", [
       `Verify your business with ${[market().ids.taxReg.label, market().ids.kyb.label].filter((v, i, a) => a.indexOf(v) === i).join(" and ")}`, "A supplier links you and uploads an invoice", "You confirm it is valid or raise a dispute", "You pay on the original due date, to the account shown for that invoice",
     ]),
     workspace("This panel shows which account you are in and your verification status."),
     nav("nav-dashboard", "Dashboard", "Invoices waiting for your confirmation, payments coming due, and how much each supplier is financing."),
     { id: "kpis", target: "kpis", optional: true, title: "Your numbers", body: "Awaiting confirmation and due in 30 days are the two to watch. Overdue payments are highlighted." },
-    nav("nav-invoices", "Invoices", "Confirm or dispute each invoice. Confirming states that the invoice is valid and will be paid to Marichi's collection account on the due date."),
+    nav("nav-invoices", "Invoices", "Confirm or dispute each invoice. Confirming states that the invoice is valid and will be paid to MarichiInvoice's collection account on the due date."),
     nav("nav-support", "Support", "Raise a query or a complaint, and follow it by ticket.", true),
     nav("nav-apps", "Apps", "Your company runs on apps. As the owner you can switch them on or off here, and follow upcoming modules.", true),
     nav("nav-team", "Team", "Invite people by email. Each person sets their own password and two-step verification. Makers prepare work; approvers and the owner commit company money, and large amounts always need a second person.", true),

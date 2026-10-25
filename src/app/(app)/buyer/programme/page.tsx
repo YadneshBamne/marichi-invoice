@@ -13,7 +13,7 @@ import { market } from "@/lib/countries";
 export const metadata = { title: "Supplier finance" };
 const PATH = "/buyer/programme";
 const input = "field font-normal";
-const WORDS: Record<string, string> = { invited: "invited", already: "already invited", not_found: "not on Marichi", not_verified: "not verified yet", invalid: `not a valid ${market().ids.taxReg.label}`, self: `your own ${market().ids.taxReg.label}` };
+const WORDS: Record<string, string> = { invited: "invited", already: "already invited", not_found: "not on MarichiInvoice", not_verified: "not verified yet", invalid: `not a valid ${market().ids.taxReg.label}`, self: `your own ${market().ids.taxReg.label}` };
 
 async function apply(fd: FormData) {
   "use server";
@@ -126,7 +126,7 @@ export default async function Programme({ searchParams }: { searchParams: Promis
             <form action={invite} className="space-y-3">
               <textarea name="gstins" required rows={6} placeholder={"27AAAAA1111A1Z5\n29BBBBB2222B1Z5"} className="field font-mono text-xs font-normal" />
               <button className="btn btn-primary w-full">Send invitations</button>
-              <p className="text-xs text-muted">Only suppliers already verified on Marichi can be invited. Invitations are not sent to anyone else.</p>
+              <p className="text-xs text-muted">Only suppliers already verified on MarichiInvoice can be invited. Invitations are not sent to anyone else.</p>
             </form>
           </Panel>
         )}

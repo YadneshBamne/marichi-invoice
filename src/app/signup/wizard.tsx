@@ -7,7 +7,7 @@ import { signUp, type SignUpState } from "./actions";
 
 const TYPES = [
   { id: "seller", icon: "invoice", title: "Seller", d: "I supply goods or services and want to be paid sooner on my invoices." },
-  { id: "buyer", icon: "building", title: "Buyer", d: "I buy from suppliers who finance their invoices with Marichi." },
+  { id: "buyer", icon: "building", title: "Buyer", d: "I buy from suppliers who finance their invoices with MarichiInvoice." },
   { id: "financier", icon: "bank", title: "Financier", d: "I am a licensed institution and want to deploy capital against confirmed invoices." },
 ] as const;
 const ENTITIES = [["pvt_ltd", "Private limited company"], ["public_ltd", "Public limited company"], ["llp", "Limited liability partnership"], ["partnership", "Partnership firm"], ["proprietorship", "Sole proprietorship"], ["other", "Other"]];

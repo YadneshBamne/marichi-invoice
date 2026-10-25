@@ -63,15 +63,13 @@ export function Icon({ name, className = "h-5 w-5" }: { name: keyof typeof P | s
   );
 }
 
-/** Brand mark: a sun with rays ("marichi" = a ray of light). Fixed colours: the brand stays constant across account themes. */
+/** Brand mark, the same as the website's: a black disc, a white bar and a red dot. Fixed colours, so the brand never changes with the theme. */
 export function Logo({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <rect width="40" height="40" rx="10" fill="#62bd97" />
-      <circle cx="20" cy="20" r="6" fill="#0e3b2e" />
-      <g stroke="#0e3b2e" strokeWidth="2.6" strokeLinecap="round">
-        <path d="M20 6v4M20 30v4M6 20h4M30 20h4M10.1 10.1l2.8 2.8M27.1 27.1l2.8 2.8M29.9 10.1l-2.8 2.8M12.9 27.1l-2.8 2.8" />
-      </g>
+      <circle cx="20" cy="20" r="20" fill="#0b0b0b" />
+      <rect x="8.8" y="18.5" width="22.4" height="3" fill="#ffffff" />
+      <circle cx="20" cy="20" r="3.5" fill="#d12a1e" />
     </svg>
   );
 }

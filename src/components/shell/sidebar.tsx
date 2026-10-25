@@ -46,12 +46,12 @@ export function Sidebar({ sections, badges, collapsed, ws, onNavigate, onToggle 
   return (
     <div className="flex h-full flex-col bg-card">
       <div className={`flex h-[72px] shrink-0 items-center ${collapsed ? "justify-center" : "gap-3 px-6"}`}>
-        <Link href={meta.home} onClick={onNavigate} className="flex min-w-0 items-center gap-3" aria-label={ws.business ? `${ws.business} home` : "Marichi home"}>
+        <Link href={meta.home} onClick={onNavigate} className="flex min-w-0 items-center gap-3" aria-label={ws.business ? `${ws.business} home` : "MarichiInvoice home"}>
           {ws.business ? <CompanyMark name={ws.business} logoUrl={ws.logoUrl} /> : <Logo className="h-10 w-10" />}
           {!collapsed && (
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[18px] font-semibold tracking-tight text-ink">{ws.business ?? "Marichi"}</span>
-              {ws.business && <span className="block text-[11px] text-faint">Powered by Marichi</span>}
+              <span className="block truncate text-[18px] font-semibold tracking-tight text-ink">{ws.business ?? "MarichiInvoice"}</span>
+              {ws.business && <span className="block text-[11px] text-faint">Powered by MarichiInvoice</span>}
             </span>
           )}
         </Link>

@@ -34,7 +34,7 @@ function door(role: string): Door | null {
   };
   if (role === "buyer") return {
     role, name: "Buyers", icon: "building", head: "Confirm in one click. Pay on the original due date.",
-    lead: "Your suppliers use Marichi to be paid early. Your terms do not change: you pay the date you always would, to the account shown on that invoice.",
+    lead: "Your suppliers use MarichiInvoice to be paid early. Your terms do not change: you pay the date you always would, to the account shown on that invoice.",
     steps: [
       ["Your supplier names you", "They give us the email of the person at your company who confirms invoices."],
       ["You get a link", "Open it, enter the one-time code sent to the same address, and see the invoice. No account is needed."],

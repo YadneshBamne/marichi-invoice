@@ -40,8 +40,8 @@ export default function Login() {
   return (
     <AuthLayout
       title={step === "password" ? "Welcome back" : "Two-step verification"}
-      sub={step === "password" ? "Log in to your Marichi workspace." : backup ? "Enter one of your saved backup codes." : "Enter the 6-digit code from your authenticator app."}
-      footer={step === "password" ? <>New to Marichi? <Link className="font-semibold text-p-700 hover:underline" href="/signup">Create an account</Link></> : null}
+      sub={step === "password" ? "Log in to your MarichiInvoice workspace." : backup ? "Enter one of your saved backup codes." : "Enter the 6-digit code from your authenticator app."}
+      footer={step === "password" ? <>New to MarichiInvoice? <Link className="font-semibold text-p-700 hover:underline" href="/signup">Create an account</Link></> : null}
     >
       {step === "password" ? (
         <form onSubmit={onPassword} className="space-y-4">

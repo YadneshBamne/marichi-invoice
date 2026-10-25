@@ -5,11 +5,11 @@ import { market } from "@/lib/countries";
 
 export function Brand({ light, className = "" }: { light?: boolean; className?: string }) {
   return (
-    <Link href="/" className={`flex items-center gap-3 ${className}`} aria-label="Marichi Labs home">
+    <Link href="/" className={`flex items-center gap-3 ${className}`} aria-label="MarichiInvoice home">
       <Logo className="h-9 w-9" />
       <span className="leading-tight">
-        <span className={`block text-[19px] font-semibold tracking-tight ${light ? "text-white" : "text-ink"}`}>Marichi</span>
-        <span className={`block text-[10.5px] tracking-[.12em] uppercase ${light ? "text-lt-200/60" : "text-faint"}`}>Invoice financing</span>
+        <span className={`block text-[19px] font-semibold tracking-tight ${light ? "text-white" : "text-ink"}`}>MarichiInvoice</span>
+        <span className={`block text-[10.5px] tracking-[.12em] uppercase ${light ? "text-lt-200/60" : "text-faint"}`}>by Marichi Labs</span>
       </span>
     </Link>
   );
@@ -22,12 +22,12 @@ export function PublicHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
         <Brand />
         <nav aria-label="Site" className="ml-6 hidden items-center gap-1 md:flex">
-          <a className={link} href="/#how">How it works</a>
+          <a className={link} href="/#month">How it works</a>
           <Link className={link} href="/for/seller">Sellers</Link>
           <Link className={link} href="/for/buyer">Buyers</Link>
           <Link className={link} href="/for/financier">Financiers</Link>
-          <a className={link} href="/#trust">Security</a>
-          <a className={link} href="/#roadmap">Roadmap</a>
+          <a className={link} href="/#principle">Security</a>
+          <a className={link} href="/#prices">Pricing</a>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <Link href="/login" className="btn btn-ghost btn-sm">Log in</Link>
@@ -49,7 +49,7 @@ export function PublicFooter() {
           <p className="mt-4 max-w-sm text-sm text-lt-100/70">Working capital against approved invoices for {market().adjective} MSMEs, with buyer-confirmed invoices, transparent pricing and a full audit trail.</p>
         </div>
         <div><p className={h}>For</p><Link className={l} href="/for/seller">Sellers</Link><Link className={l} href="/for/buyer">Buyers</Link><Link className={l} href="/for/financier">Financiers</Link></div>
-        <div><p className={h}>Product</p><a className={l} href="/#how">How it works</a><a className={l} href="/#trust">Security and control</a><a className={l} href="/#roadmap">Roadmap</a></div>
+        <div><p className={h}>Product</p><a className={l} href="/#month">How it works</a><a className={l} href="/#prices">Pricing</a><a className={l} href="/#principle">Security and control</a></div>
         <div><p className={h}>Company</p><Link className={l} href="/grievance">Grievance redressal</Link><Link className={l} href="/terms">Terms of use</Link><Link className={l} href="/privacy">Privacy notice</Link></div>
       </div>
       <div className="border-t border-white/10">

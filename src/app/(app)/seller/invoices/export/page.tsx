@@ -68,7 +68,7 @@ export default async function ExportInvoices({ searchParams }: { searchParams: P
       {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
       <div className="mb-5 grid gap-5 xl:grid-cols-[1fr_22rem]">
         {overseas.length === 0 ? (
-          <EmptyState icon="globe" title="Add an overseas buyer first">Under Buyers, add the buyer&apos;s country and tax number. They verify their company on Marichi, and then you can raise invoices on them.</EmptyState>
+          <EmptyState icon="globe" title="Add an overseas buyer first">Under Buyers, add the buyer&apos;s country and tax number. They verify their company on MarichiInvoice, and then you can raise invoices on them.</EmptyState>
         ) : (
           <Panel title="New export invoice">
             <form action={upload} className="grid gap-4 sm:grid-cols-2">

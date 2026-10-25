@@ -32,7 +32,7 @@ export function JoinNew({ token, email }: { token: string; email: string }) {
       <label className="flex items-start gap-3 text-[13.5px] text-muted"><input type="checkbox" required className="mt-0.5" />I accept the <a className="font-semibold text-p-700 underline" href="/terms" target="_blank">terms</a> and the <a className="font-semibold text-p-700 underline" href="/privacy" target="_blank">privacy notice</a>.</label>
       {err && <Alert>{err}</Alert>}
       <SubmitButton pending={pending}>{pending ? "Creating your account" : "Create account and join"}</SubmitButton>
-      <p className="text-xs text-muted">Next you will set up two-step verification, which every Marichi account needs.</p>
+      <p className="text-xs text-muted">Next you will set up two-step verification, which every MarichiInvoice account needs.</p>
     </form>
   );
 }

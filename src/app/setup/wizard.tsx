@@ -57,7 +57,7 @@ export function SetupWizard({ type, firstName, legalName, hasLogo, catalog, soon
     <div className="min-h-dvh bg-page p-3 sm:p-4">
       <div className="mx-auto flex min-h-[calc(100dvh-1.5rem)] max-w-5xl flex-col rounded-panel bg-panel p-5 sm:min-h-[calc(100dvh-2rem)] sm:p-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <span className="flex items-center gap-3"><Logo className="h-10 w-10" /><span className="text-xl font-semibold tracking-tight">Marichi</span></span>
+          <span className="flex items-center gap-3"><Logo className="h-10 w-10" /><span className="text-xl font-semibold tracking-tight">MarichiInvoice</span></span>
           <ol aria-label="Setup progress" className="flex items-center gap-2">
             {STEPS.map((s, n) => (
               <li key={s} className="flex items-center gap-2" aria-current={n === step ? "step" : undefined}>

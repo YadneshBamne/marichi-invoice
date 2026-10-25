@@ -29,7 +29,7 @@ export default async function Invite({ params }: { params: Promise<{ token: stri
         : s ? <Alert>You are signed in as {s.user.email}, but this invitation is for {p.email}. Sign out first, then open the link again.</Alert>
         : p.hasAccount ? (
           <div className="space-y-4">
-            <p className="text-sm text-muted">{p.email} already has a Marichi account. Sign in to add {p.company} to it.</p>
+            <p className="text-sm text-muted">{p.email} already has a MarichiInvoice account. Sign in to add {p.company} to it.</p>
             <Link className="btn btn-primary w-full" href={`/login?next=${encodeURIComponent(`/invite/${token}`)}`}>Sign in to join</Link>
           </div>
         ) : <JoinNew token={token} email={p.email} />}

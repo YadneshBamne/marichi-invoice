@@ -97,7 +97,7 @@ export default async function Buyers({ searchParams }: { searchParams: Promise<{
           <Panel title="Add a buyer">
             <form action={add} className="space-y-4">
               <Field label={`Buyer ${market().ids.taxReg.label}`} hint={market().ids.taxReg.hint}><input name="buyerGstin" required className={input} /></Field>
-              <Field label="Buyer company name" hint="Needed the first time, if the buyer is not on Marichi yet."><input name="buyerName" className={input} /></Field>
+              <Field label="Buyer company name" hint="Needed the first time, if the buyer is not on MarichiInvoice yet."><input name="buyerName" className={input} /></Field>
               <Field label="Email of the person who confirms your invoices" hint="At the buyer, such as accounts payable. They confirm each invoice from an emailed link; they do not need an account."><input name="buyerEmail" type="email" required className={input} /></Field>
               <Field label="Credit terms (days)"><input name="creditTermsDays" type="number" defaultValue={60} className={input} /></Field>
               <button className="btn btn-primary w-full">Add buyer</button>

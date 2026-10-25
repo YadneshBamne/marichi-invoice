@@ -35,7 +35,7 @@ export default function MfaSetup() {
   }
 
   return (
-    <AuthLayout wide title="Secure your account" sub="Two-factor authentication is required for every Marichi account.">
+    <AuthLayout wide title="Secure your account" sub="Two-factor authentication is required for every MarichiInvoice account.">
       <ol aria-label="Progress" className="mb-8 flex items-center gap-2">
         {STEPS.map((s, n) => (
           <li key={s} className="flex flex-1 items-center gap-2" aria-current={n === step ? "step" : undefined}>
@@ -81,7 +81,7 @@ export default function MfaSetup() {
             <button type="button" className="mt-2 text-sm font-semibold text-p-700 hover:underline" onClick={() => navigator.clipboard?.writeText(codes.join("\n"))}>Copy codes</button>
           </div>
           <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={saved} onChange={(e) => setSaved(e.target.checked)} className="mt-0.5" />I have saved my backup codes.</label>
-          <button disabled={!saved} onClick={() => router.push("/dashboard")} className="btn btn-primary w-full">Continue to Marichi</button>
+          <button disabled={!saved} onClick={() => router.push("/dashboard")} className="btn btn-primary w-full">Continue to MarichiInvoice</button>
         </div>
       )}
     </AuthLayout>

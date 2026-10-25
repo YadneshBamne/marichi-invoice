@@ -32,7 +32,7 @@ async function ombudsman(fd: FormData) {
 }
 
 const when = (d: Date) => d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
-const who = (m: { authorRole: string }) => (m.authorRole === "system" ? "System" : ["ops", "admin", "compliance"].includes(m.authorRole) ? "Marichi support" : "You");
+const who = (m: { authorRole: string }) => (m.authorRole === "system" ? "System" : ["ops", "admin", "compliance"].includes(m.authorRole) ? "MarichiInvoice support" : "You");
 
 export default async function TicketPage({ params }: { params: Promise<{ id: string }> }) {
   const u = await requireUser(["seller", "buyer", "financier"]);
