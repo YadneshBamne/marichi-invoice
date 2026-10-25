@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
-import { Icon } from "@/components/ui/icons";
-import { Spinner } from "@/components/ui/forms";
+import { Alert, Spinner } from "@/components/ui/forms";
+import { Field } from "@/components/ui/page";
 import { readInvoice, type Reading } from "./read-action";
 import { market } from "@/lib/countries";
 
@@ -40,27 +40,27 @@ export function UploadForm({ buyers, action }: { buyers: Buyer[]; action: (fd: F
     });
   };
 
-  const tone = { info: "bg-i-100 text-i-500", good: "bg-g-100 text-g-600", bad: "bg-r-100 text-r-600" };
   return (
-    <form action={action} className="grid gap-4 sm:grid-cols-2">
-      <label className="block text-sm font-medium sm:col-span-2">Invoice file <span className="font-normal text-faint">(PDF, PNG or JPG, up to 4 MB)</span>
-        <input name="file" type="file" accept="application/pdf,image/png,image/jpeg" required onChange={onFile} className={`${input} mt-1 file:mr-3 file:rounded-full file:border-0 file:bg-p-100 file:px-4 file:py-1.5 file:font-semibold file:text-p-700`} />
-        <span className="mt-1 block text-xs font-normal text-muted">Choose the file first and we will read the details for you.</span>
-      </label>
+    <form action={action} className="grid max-w-3xl gap-x-8 gap-y-6 sm:grid-cols-2">
+      <Field label="Invoice file" hint="PDF, PNG or JPG, up to 4 MB. Choose the file first and we will read the details for you." className="sm:col-span-2">
+        <input name="file" type="file" accept="application/pdf,image/png,image/jpeg" required onChange={onFile} className={input} />
+      </Field>
       {status && (
-        <div className={`anim-pop flex items-start gap-2.5 rounded-lg px-3.5 py-3 text-sm sm:col-span-2 ${tone[status.tone]}`} role="status">
-          {pending ? <Spinner className="mt-0.5 h-4 w-4" /> : <Icon name={status.tone === "bad" ? "alert" : "check"} className="mt-0.5 h-4 w-4 shrink-0" />}
-          <span>{status.text}{status.notes?.map((n) => <span key={n} className="mt-1 block">{n}</span>)}</span>
+        <div className="sm:col-span-2">
+          <Alert tone={status.tone}>
+            {pending && <Spinner className="mr-2 inline h-4 w-4 align-[-3px]" />}{status.text}{status.notes?.map((n) => <span key={n} className="mt-1 block">{n}</span>)}
+          </Alert>
         </div>
       )}
-      <label className="block text-sm font-medium sm:col-span-2">Buyer
-        <select name="buyerId" value={v.buyerId} onChange={set("buyerId")} className={`${input} mt-1`}>{buyers.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
-      <label className="block text-sm font-medium">Invoice number<input name="invoiceNumber" required value={v.invoiceNumber} onChange={set("invoiceNumber")} className={`${input} mt-1`} /></label>
-      <label className="block text-sm font-medium">Amount ({market().currency.symbol}, incl. tax)<input name="amount" inputMode="decimal" required value={v.amount} onChange={set("amount")} className={`${input} mt-1`} /></label>
-      <label className="block text-sm font-medium">Invoice date<input name="invoiceDate" type="date" required value={v.invoiceDate} onChange={set("invoiceDate")} className={`${input} mt-1`} /></label>
-      <label className="block text-sm font-medium">Due date<input name="dueDate" type="date" required value={v.dueDate} onChange={set("dueDate")} className={`${input} mt-1`} /></label>
-      <label className="block text-sm font-medium">e-Invoice {market().eInvoice.short} (if issued)<input name="irn" value={v.irn} onChange={set("irn")} className={`${input} mt-1`} /></label>
-      <label className="block text-sm font-medium">PO reference<input name="poReference" value={v.poReference} onChange={set("poReference")} className={`${input} mt-1`} /></label>
+      <Field label="Buyer" className="sm:col-span-2">
+        <select name="buyerId" value={v.buyerId} onChange={set("buyerId")} className={input}>{buyers.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select>
+      </Field>
+      <Field label="Invoice number"><input name="invoiceNumber" required value={v.invoiceNumber} onChange={set("invoiceNumber")} className={input} /></Field>
+      <Field label={`Amount (${market().currency.symbol}, incl. tax)`}><input name="amount" inputMode="decimal" required value={v.amount} onChange={set("amount")} className={input} /></Field>
+      <Field label="Invoice date"><input name="invoiceDate" type="date" required value={v.invoiceDate} onChange={set("invoiceDate")} className={input} /></Field>
+      <Field label="Due date"><input name="dueDate" type="date" required value={v.dueDate} onChange={set("dueDate")} className={input} /></Field>
+      <Field label={`e-Invoice ${market().eInvoice.short} (if issued)`}><input name="irn" value={v.irn} onChange={set("irn")} className={input} /></Field>
+      <Field label="PO reference"><input name="poReference" value={v.poReference} onChange={set("poReference")} className={input} /></Field>
       <div className="sm:col-span-2"><button className="btn btn-primary" disabled={pending}>Submit invoice</button></div>
     </form>
   );

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ESCALATION_MATRIX, grievanceOfficer, isGrievanceConfigured, ombudsman } from "@/lib/grievance";
-import { PublicFrame } from "@/components/ui/public";
+import { Facts } from "@/components/flow/facts";
+import { PublicPage } from "@/components/flow/frame";
+import { LedgerRow } from "@/components/ui/ledger";
+import { Notice, PageHead } from "@/components/ui/page";
 
 // Public on purpose: the grievance officer's details and the escalation path must be disclosed to everyone (PRD Module 16).
 export const metadata = { title: "Grievance redressal" };
@@ -9,41 +12,34 @@ export default function Grievance() {
   const o = grievanceOfficer();
   const om = ombudsman();
   return (
-    <PublicFrame wide>
-      <h1 className="page-title">Grievance redressal</h1>
-      <p className="page-sub">If something has gone wrong, here is who to tell and what happens next.</p>
+    <PublicPage>
+      <PageHead title="Grievance redressal" eyebrow="Company" sub="If something has gone wrong, here is who to tell and what happens next.">
+        <Link className="btn btn-primary" href="/support">Raise a grievance</Link>
+      </PageHead>
       {!isGrievanceConfigured() && process.env.NODE_ENV === "production" && (
-        <p className="mt-5 rounded-lg bg-r-100 px-4 py-3 text-sm text-r-600">Grievance officer details are not configured. Set the GRIEVANCE_OFFICER_* environment variables before launch.</p>
+        <LedgerRow label="Not configured">
+          <Notice tone="bad">Grievance officer details are not configured. Set the GRIEVANCE_OFFICER_* environment variables before launch.</Notice>
+        </LedgerRow>
       )}
 
-      <section className="mt-8">
-        <h2 className="text-[17px] font-semibold tracking-tight">Grievance officer</h2>
-        <dl className="mt-3 grid grid-cols-[6rem_1fr] gap-x-6 gap-y-2 rounded-card bg-panel p-5 text-[15px]">
-          <dt className="text-muted">Name</dt><dd className="font-medium">{o.name}</dd>
-          <dt className="text-muted">Email</dt><dd className="font-medium">{o.email}</dd>
-          <dt className="text-muted">Phone</dt><dd className="font-medium">{o.phone}</dd>
-          <dt className="text-muted">Address</dt><dd className="font-medium">{o.address}</dd>
-        </dl>
-      </section>
+      <LedgerRow label="Grievance officer" sub="Who to write to">
+        <div className="max-w-3xl"><Facts rows={[["Name", o.name], ["Email", o.email], ["Phone", o.phone], ["Address", o.address]]} /></div>
+      </LedgerRow>
 
-      <section className="mt-8">
-        <h2 className="text-[17px] font-semibold tracking-tight">How we handle complaints</h2>
-        <ol className="mt-3 space-y-3">
-          {ESCALATION_MATRIX.map((s) => (
-            <li key={s.level} className="flex gap-4 rounded-card bg-panel p-4">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-p-700 text-sm font-bold text-white">{s.level}</span>
-              <span><b className="block">{s.who}</b><span className="text-[14.5px] text-muted">{s.within}</span></span>
+      <LedgerRow label="How we handle complaints" sub="The escalation path">
+        <ol className="rows max-w-3xl">
+          {ESCALATION_MATRIX.map((s, i) => (
+            <li key={s.level} data-reveal="row" style={{ "--i": i } as React.CSSProperties} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-4 py-5">
+              <span className="t-title text-faint tabular-nums">{String(s.level).padStart(2, "0")}</span>
+              <span><b className="block">{s.who}</b><span className="mt-0.5 block text-[14.5px] text-muted">{s.within}</span></span>
             </li>
           ))}
         </ol>
-      </section>
+      </LedgerRow>
 
-      <section className="mt-8">
-        <h2 className="text-[17px] font-semibold tracking-tight">Ombudsman</h2>
-        <p className="mt-2 text-[15px] leading-relaxed text-muted">You can approach the {om.name} ({om.url}) {om.when}.</p>
-      </section>
-
-      <div className="mt-8"><Link className="btn btn-primary" href="/support">Raise a grievance</Link></div>
-    </PublicFrame>
+      <LedgerRow label="Ombudsman" sub="If we cannot resolve it">
+        <p className="max-w-[62ch] text-[15.5px] leading-relaxed text-muted">You can approach the {om.name} ({om.url}) {om.when}.</p>
+      </LedgerRow>
+    </PublicPage>
   );
 }

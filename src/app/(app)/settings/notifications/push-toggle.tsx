@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Panel } from "@/components/ui/page";
 
 // Browser notifications (Web Push) for this browser only: turning it on here does not affect your other browsers or devices.
 const KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
@@ -40,17 +41,18 @@ export function PushToggle() {
   }
 
   return (
-    <section className="space-y-3 rounded-card bg-card p-5 shadow-card">
-      <h2 className="font-medium">Browser notifications</h2>
+    <Panel title="Browser notifications" sub="This browser only">
+      <div className="grid max-w-2xl gap-4">
       {state === "unsupported" && <p className="text-muted">This browser cannot receive notifications here, or they are not set up on this server yet.</p>}
       {state === "blocked" && <p className="text-muted">Notifications are blocked for this site. Allow them in your browser&apos;s site settings, then come back.</p>}
       {(state === "off" || state === "on") && (
         <>
           <p className="text-muted">{state === "on" ? "On for this browser. Important notices pop up even when this site is closed." : "Get important notices (payouts, overdue invoices, legal notices) as a pop-up in this browser. It applies to this browser only."}</p>
-          <button type="button" disabled={busy} onClick={state === "on" ? turnOff : turnOn} className="btn btn-ghost btn-sm">{state === "on" ? "Turn off" : "Turn on"}</button>
+          <div><button type="button" disabled={busy} onClick={state === "on" ? turnOff : turnOn} className="btn btn-ghost btn-sm">{state === "on" ? "Turn off" : "Turn on"}</button></div>
         </>
       )}
-      {error && <p role="alert" className="text-s-600">{error}</p>}
-    </section>
+      {error && <p role="alert" className="nt nt--bad">{error}</p>}
+      </div>
+    </Panel>
   );
 }

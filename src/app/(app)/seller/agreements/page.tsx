@@ -8,7 +8,8 @@ import { requireUser } from "@/server/rbac";
 import { assertCan, can } from "@/server/permissions";
 import { prepareAgreements, readiness, signAll, signInApp } from "@/server/agreements/service";
 import { formatMoney } from "@/lib/money";
-import { DataTable, EmptyState, PageHead, ReviewCard, StatusPill } from "@/components/ui/page";
+import { DataTable, EmptyState, Notice, PageHead, Panel, StatusPill } from "@/components/ui/page";
+import { Fig } from "../../work-parts";
 
 async function sign(fd: FormData) {
   "use server";
@@ -57,35 +58,42 @@ export default async function Agreements() {
     <>
       <PageHead title="Agreements" sub="Each accepted offer needs its documents signed before the funds are released to your bank account." />
       {signer && unsigned.length >= 2 && (
-        <form action={signEverything} className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-card bg-p-100 p-5 ring-1 ring-p-400">
-          {unsigned.map((c) => <input key={c.o.id} type="hidden" name="offerId" value={c.o.id} />)}
-          <div><p className="font-semibold">{unsigned.length} agreements are waiting for your signature</p><p className="text-muted">Sign them together. Total to be paid out: {formatMoney(unsigned.reduce((a, c) => a + c.o.advanceAmount - c.o.feeAmount, 0n))}.</p></div>
-          <div className="flex flex-wrap items-center gap-4"><label className="flex items-center gap-2.5 text-sm"><input name="agree" type="checkbox" required />I have read and agree to all of them.</label><button className="btn btn-primary">Sign all {unsigned.length}</button></div>
-        </form>
+        <Panel title={`${unsigned.length} agreements to sign`} sub="Sign them together.">
+          <form action={signEverything} className="grid gap-6">
+            {unsigned.map((c) => <input key={c.o.id} type="hidden" name="offerId" value={c.o.id} />)}
+            <div className="max-w-md"><Fig label="Total to be paid out" value={formatMoney(unsigned.reduce((a, c) => a + c.o.advanceAmount - c.o.feeAmount, 0n))} /></div>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <label className="flex items-center gap-3"><input name="agree" type="checkbox" required />I have read and agree to all of them.</label>
+              <button className="btn btn-primary">Sign all {unsigned.length}</button>
+            </div>
+          </form>
+        </Panel>
       )}
       {cards.length === 0 ? <EmptyState icon="file" title="No agreements to sign">Accept an offer on an invoice and its documents will appear here.</EmptyState> : (
-        <div className="space-y-5">
-          {cards.map(({ o, inv, docs, ready }) => (
-            <ReviewCard key={o.id} title={`Invoice ${inv.invoiceNumber}`}
-              meta={ready.ready ? <StatusPill status="signed" label="Fully signed" /> : <StatusPill status="pending" label="Waiting for signature" />}
-              aside={<><p className="text-xs text-muted">To be paid out</p><p className="text-lg font-semibold">{formatMoney(o.advanceAmount - o.feeAmount)}</p></>}
-              actions={ready.ready ? undefined : !signer ? <p className="text-xs text-s-600">Only an approver or the owner can sign. Ask one of them.</p> : (
-                <form action={sign} className="flex flex-wrap items-center justify-between gap-3">
-                  <input type="hidden" name="offerId" value={o.id} />
-                  <label className="flex items-center gap-2.5 text-sm"><input name="agree" type="checkbox" required />I have read and agree to the agreements above.</label>
-                  <button className="btn btn-primary btn-sm">Sign</button>
-                </form>
-              )}>
+        cards.map(({ o, inv, docs, ready }) => (
+          <Panel key={o.id} title={`Invoice ${inv.invoiceNumber}`}
+            action={ready.ready ? <StatusPill status="signed" label="Fully signed" /> : <StatusPill status="pending" label="Waiting for signature" />}>
+            <div className="grid gap-8">
+              <div className="max-w-md"><Fig big label="To be paid out" value={formatMoney(o.advanceAmount - o.feeAmount)} /></div>
               <DataTable rows={docs} rowKey={(d) => d.id}
                 cols={[
-                  { h: "Document", cell: (d) => <a className="text-p-700 hover:underline" href={`/api/documents/${d.documentRef}`} target="_blank">{LABEL[d.kind]}</a> },
+                  { h: "Document", cell: (d) => <a className="m-link" href={`/api/documents/${d.documentRef}`} target="_blank">{LABEL[d.kind]}</a> },
                   { h: "Status", cell: (d) => <StatusPill status={d.status === "signed" ? "signed" : "pending"} label={d.status} /> },
                   { h: "Signed", cell: (d) => <span className="font-normal text-muted">{d.signedAt ? d.signedAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "-"}</span> },
                 ]} />
-              {ready.ready ? <p className="mt-4 rounded-lg bg-g-100 px-4 py-3 text-g-600">Fully signed. Funds will be disbursed to your verified bank account.</p> : <p className="mt-3 text-xs text-muted">Demo signing: with a live e-sign provider you would complete this with an Aadhaar OTP instead.</p>}
-            </ReviewCard>
-          ))}
-        </div>
+              {ready.ready ? <Notice tone="good">Fully signed. Funds will be disbursed to your verified bank account.</Notice> : !signer ? <Notice tone="info">Only an approver or the owner can sign. Ask one of them.</Notice> : (
+                <form action={sign} className="grid gap-4">
+                  <input type="hidden" name="offerId" value={o.id} />
+                  <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+                    <label className="flex items-center gap-3"><input name="agree" type="checkbox" required />I have read and agree to the agreements above.</label>
+                    <button className="btn btn-primary btn-sm">Sign</button>
+                  </div>
+                  <p className="text-[13px] text-muted">Demo signing: with a live e-sign provider you would complete this with an Aadhaar OTP instead.</p>
+                </form>
+              )}
+            </div>
+          </Panel>
+        ))
       )}
     </>
   );

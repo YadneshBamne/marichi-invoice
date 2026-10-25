@@ -3,6 +3,7 @@ import { AppShell } from "@/components/shell/app-shell";
 import { BuyerDashboardView, OpsDashboardView, SellerDashboardView, type BuyerData, type OpsData, type SellerData } from "@/components/dashboards/views";
 
 // Visual QA for the three dashboards with sample data: no database, no auth, dev only.
+// ?view=seller|buyer|ops, and ?menu=1 opens the full-screen menu.
 export const metadata = { title: "Dashboard preview" };
 const L = 100_000_00n; // ₹1 lakh in paise
 const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
@@ -39,13 +40,18 @@ const ops: OpsData = {
   fraud: { open: 3, high: 1 }, recon: { date: day(-1), status: "tied" },
 };
 
-export default async function Preview({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
+const INBOX = [
+  { id: "1", subject: "Offer ready for INV-2049", body: "A financier offered 90% advance at 12% a year. Review it before it expires.", at: new Date(Date.now() - 12 * 60_000).toISOString() },
+  { id: "2", subject: "Payout sent", body: "₹6,00,000 was paid to your verified account.", at: new Date(Date.now() - 3 * 3_600_000).toISOString() },
+];
+
+export default async function Preview({ searchParams }: { searchParams: Promise<{ view?: string; menu?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
-  const view = (await searchParams).view ?? "seller";
+  const { view = "seller", menu } = await searchParams;
   const role = view === "ops" ? "ops" : view === "buyer" ? "buyer" : "seller";
   return (
-    <AppShell user={{ name: "Asha Verma", email: "asha@example.com", role }} business={{ name: "Asha Traders Pvt Ltd", kyb: "approved" }} sandbox badges={{}} inbox={[]} tourSeen>
-      {view === "buyer" ? <BuyerDashboardView d={buyer} first="Asha" /> : view === "ops" ? <OpsDashboardView d={ops} /> : <SellerDashboardView d={seller} first="Asha" />}
+    <AppShell user={{ name: "Asha Verma", email: "asha@example.com", role }} business={{ name: "Asha Traders Pvt Ltd", kyb: "approved" }} sandbox badges={{ "/approvals": 2 }} inbox={INBOX} tourSeen menuOpen={menu === "1"}>
+      <div className="page-in">{view === "buyer" ? <BuyerDashboardView d={buyer} first="Asha" /> : view === "ops" ? <OpsDashboardView d={ops} /> : <SellerDashboardView d={seller} first="Asha" />}</div>
     </AppShell>
   );
 }

@@ -5,7 +5,7 @@ import { db } from "@/server/db/client";
 import { requireUser } from "@/server/rbac";
 import { openTicket } from "@/server/support/service";
 import { Icon } from "@/components/ui/icons";
-import { Card } from "@/components/ui/cards";
+import { Notice, PageHead, Panel, StatusDot } from "@/components/ui/page";
 import { ROADMAP, roadmapItem } from "@/lib/roadmap";
 
 const STAGES = ["Planned", "In design", "Beta", "Available"];
@@ -33,61 +33,51 @@ export default async function Soon({ params, searchParams }: { params: Promise<{
   const others = ROADMAP.filter((x) => x.slug !== p.slug && x.roles.includes(u.role as never)).slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <div className="relative overflow-hidden rounded-panel bg-p-950 p-6 text-white sm:p-10">
-        <div aria-hidden className="hatch pointer-events-none absolute -top-10 -right-10 h-64 w-64 rounded-full opacity-[.12]" />
-        <div aria-hidden className="pointer-events-none absolute right-6 bottom-6 hidden h-24 w-24 rounded-full border-[10px] border-white/8 sm:block" />
-        <span className="pill bg-s-500 text-p-950">Phase {p.phase} · Planned</span>
-        <div className="mt-5 flex items-center gap-4">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-white/10"><Icon name={p.icon} className="h-7 w-7" /></span>
-          <h1 className="page-title text-white">{p.title}</h1>
-        </div>
-        <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-lt-100/85">{p.summary}</p>
-        <p className="mt-4 text-sm text-lt-200/70">This module is not available yet. Nothing on this page is active, and no dates are committed.</p>
-      </div>
+    <>
+      <PageHead title={p.title} eyebrow={<span className="inline-flex items-center gap-2"><Icon name={p.icon} className="h-4 w-4" />Phase {p.phase} · Planned</span>}
+        sub={<>{p.summary}<span className="mt-3 block text-[14px] text-faint">This module is not available yet. Nothing on this page is active, and no dates are committed.</span></>} />
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-3">
-        <Card title="What it will include" className="lg:col-span-2">
-          <ul className="stagger grid gap-3 sm:grid-cols-2">
-            {p.bullets.map((b) => (
-              <li key={b} className="flex gap-3 rounded-lg bg-page p-4 text-[14px]"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-p-600" />{b}</li>
-            ))}
-          </ul>
-        </Card>
-        <Card title="Status">
-          <ol className="space-y-3">
-            {STAGES.map((s, n) => (
-              <li key={s} className={`flex items-center gap-3 text-sm ${n === 0 ? "font-semibold" : "text-faint"}`}>
-                <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${n === 0 ? "bg-p-700 text-white" : "bg-panel"}`}>{n === 0 ? <Icon name="check" className="h-3 w-3" /> : n + 1}</span>{s}
-              </li>
-            ))}
-          </ol>
-          {sent && <p role="status" className="anim-pop mt-4 rounded-lg bg-g-100 px-3 py-2.5 text-sm text-g-600">Thanks. We have added you to the early-access list and will be in touch.</p>}
-          {CUSTOMER.includes(u.role) && !sent ? (
-            <form action={requestAccess} className="mt-5 border-t border-hair pt-4">
-              <input type="hidden" name="slug" value={p.slug} />
-              <button className="btn btn-primary w-full">Request early access</button>
-              <p className="mt-2 text-xs text-muted">Opens a support request so our team can follow up when it is ready.</p>
-            </form>
-          ) : !sent && <p className="mt-5 border-t border-hair pt-4 text-xs text-muted">Roadmap item. Customers can request early access from this page.</p>}
-        </Card>
-      </div>
+      <Panel title="What it will include" sub="The planned scope">
+        <ul className="rows max-w-3xl">
+          {p.bullets.map((b, i) => (
+            <li key={b} data-reveal="row" style={{ "--i": i } as React.CSSProperties} className="flex items-start gap-3 py-3.5"><Icon name="check" className="mt-1 h-4 w-4 shrink-0" />{b}</li>
+          ))}
+        </ul>
+      </Panel>
+
+      <Panel title="Status" sub="Where it is today">
+        <ol className="rows max-w-3xl">
+          {STAGES.map((s, n) => (
+            <li key={s} className="py-3.5"><StatusDot tone={n === 0 ? "done" : "none"}><span className={n === 0 ? "font-semibold" : "text-muted"}>{s}</span></StatusDot></li>
+          ))}
+        </ol>
+        {sent && <div role="status" className="anim-pop mt-6 max-w-3xl"><Notice tone="good">Thanks. We have added you to the early-access list and will be in touch.</Notice></div>}
+        {CUSTOMER.includes(u.role) && !sent ? (
+          <form action={requestAccess} className="mt-8 max-w-3xl">
+            <input type="hidden" name="slug" value={p.slug} />
+            <button className="btn btn-primary">Request early access</button>
+            <p className="mt-3 text-[13px] text-muted">Opens a support request so our team can follow up when it is ready.</p>
+          </form>
+        ) : !sent && <p className="mt-8 max-w-3xl text-[13px] text-muted">Roadmap item. Customers can request early access from this page.</p>}
+      </Panel>
 
       {others.length > 0 && (
-        <section className="mt-6">
-          <h2 className="mb-3 text-[15px] font-semibold">Also on the roadmap</h2>
-          <div className="stagger grid gap-3 sm:grid-cols-3">
-            {others.map((o) => (
-              <Link key={o.slug} href={`/soon/${o.slug}`} className="lift rounded-card bg-card p-4 shadow-card">
-                <Icon name={o.icon} className="h-5 w-5 text-p-600" />
-                <p className="mt-2 font-semibold">{o.title}</p>
-                <p className="mt-1 line-clamp-2 text-[13px] text-muted">{o.summary}</p>
-                <p className="mt-3 text-xs font-semibold text-faint">Phase {o.phase}</p>
-              </Link>
+        <Panel title="Also on the roadmap" sub="Other planned modules">
+          <ul className="rows">
+            {others.map((o, i) => (
+              <li key={o.slug} data-reveal="row" style={{ "--i": i } as React.CSSProperties}>
+                <Link href={`/soon/${o.slug}`} className="rows__a">
+                  <span className="flex min-w-0 items-start gap-4">
+                    <Icon name={o.icon} className="mt-0.5 h-5 w-5 shrink-0" />
+                    <span className="min-w-0"><span className="t-title block">{o.title}</span><span className="mt-1 line-clamp-2 block max-w-[56ch] text-[14px] text-muted">{o.summary}</span></span>
+                  </span>
+                  <span className="pill pill--neutral shrink-0">Phase {o.phase}</span>
+                </Link>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </Panel>
       )}
-    </div>
+    </>
   );
 }

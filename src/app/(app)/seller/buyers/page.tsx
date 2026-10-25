@@ -64,60 +64,58 @@ export default async function Buyers({ searchParams }: { searchParams: Promise<{
 
   return (
     <>
-      {q.ok && <div className="mb-4"><Notice tone="good">{q.ok}</Notice></div>}
-      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
       <PageHead title="Buyers" sub="The companies that owe you money. A buyer must be linked and verified before their invoices can be financed." />
+      {q.ok && <div className="mb-6"><Notice tone="good">{q.ok}</Notice></div>}
+      {q.error && <div className="mb-6"><Notice tone="bad">{q.error}</Notice></div>}
       {programmes.length > 0 && (
-        <Panel title="Supplier finance programmes" sub="A buyer that runs a programme finances your invoices on its credit, usually at a lower rate than your own." className="mb-5" flush>
+        <Panel title="Supplier finance programmes" sub="A buyer that runs a programme finances your invoices on its credit, usually at a lower rate than your own." flush>
           <DataTable rows={programmes} rowKey={(p) => p.s.id}
             cols={[
-              { h: "Buyer", cell: (p) => <>{p.buyer}<span className="block text-xs font-normal text-muted">{p.p.name}</span></> },
+              { h: "Buyer", cell: (p) => <>{p.buyer}<span className="block text-[13px] font-normal text-muted">{p.p.name}</span></> },
               { h: "Price", align: "right", cell: (p) => `${(p.p.discountBps ?? 0) / 100}% a year` },
               { h: "Advance", align: "right", cell: (p) => `${(p.p.advanceBps ?? 0) / 100}%` },
               { h: "Programme limit", align: "right", cell: (p) => formatMoney(p.p.limit) },
               { h: "Status", cell: (p) => <StatusPill status={p.s.status === "active" ? "approved" : "pending"} label={p.s.status === "active" ? "Joined" : "Invited"} /> },
               { h: "", align: "right", cell: (p) => p.s.status === "invited" && can(u, "programme.join") && (
-                <form action={answerInvite} className="inline-flex flex-wrap items-center justify-end gap-2"><input type="hidden" name="programmeId" value={p.p.id} /><label className="flex items-center gap-1.5 text-xs text-muted"><input name="terms" type="checkbox" />I accept the programme terms</label><button name="action" value="accept" className="btn btn-primary btn-sm">Join</button><button name="action" value="decline" className="btn btn-ghost btn-sm">Decline</button></form>
+                <form action={answerInvite} className="inline-flex flex-wrap items-center justify-end gap-x-4 gap-y-2"><input type="hidden" name="programmeId" value={p.p.id} /><label className="flex items-center gap-2 text-[13px] font-normal text-muted"><input name="terms" type="checkbox" />I accept the programme terms</label><button name="action" value="accept" className="btn btn-primary btn-sm">Join</button><button name="action" value="decline" className="btn btn-ghost btn-sm">Decline</button></form>
               ) },
             ]} />
         </Panel>
       )}
-      <div className="grid gap-5 xl:grid-cols-[1fr_22rem]">
-        <Panel title="Linked and invited" sub={`${linked.length} linked, ${waiting.length} waiting`} flush>
-          <DataTable rows={rows} rowKey={(r) => r.key} empty="No buyers yet. Add your first one."
-            cols={[
-              { h: "Buyer", cell: (r) => r.name },
-              { h: market().ids.taxReg.label, cell: (r) => <span className="font-mono text-[13px] font-normal text-muted">{r.gstin}</span> },
-              { h: "Credit terms", align: "right", cell: (r) => (r.days ? `${r.days} days` : <span className="text-faint">-</span>) },
-              { h: "Status", cell: (r) => (r.status === "linked" ? <StatusPill status="approved" label="Linked" /> : <StatusPill status="pending" label="Invited, not verified yet" />) },
-            ]} />
-        </Panel>
+      <Panel title="Linked and invited" sub={`${linked.length} linked, ${waiting.length} waiting`} flush>
+        <DataTable rows={rows} rowKey={(r) => r.key} empty="No buyers yet. Add your first one."
+          cols={[
+            { h: "Buyer", cell: (r) => r.name },
+            { h: market().ids.taxReg.label, cell: (r) => <span className="font-mono text-[13px] font-normal text-muted">{r.gstin}</span> },
+            { h: "Credit terms", align: "right", cell: (r) => (r.days ? `${r.days} days` : <span className="text-faint">-</span>) },
+            { h: "Status", cell: (r) => (r.status === "linked" ? <StatusPill status="approved" label="Linked" /> : <StatusPill status="pending" label="Invited, not verified yet" />) },
+          ]} />
+      </Panel>
 
-        {!can(u, "buyer.invite") ? <Notice tone="warn">Your role can view buyers but not link them.</Notice> : (
-          <Panel title="Add a buyer">
-            <form action={add} className="space-y-4">
-              <Field label={`Buyer ${market().ids.taxReg.label}`} hint={market().ids.taxReg.hint}><input name="buyerGstin" required className={input} /></Field>
-              <Field label="Buyer company name" hint="Needed the first time, if the buyer is not on MarichiInvoice yet."><input name="buyerName" className={input} /></Field>
-              <Field label="Email of the person who confirms your invoices" hint="At the buyer, such as accounts payable. They confirm each invoice from an emailed link; they do not need an account."><input name="buyerEmail" type="email" required className={input} /></Field>
-              <Field label="Credit terms (days)"><input name="creditTermsDays" type="number" defaultValue={60} className={input} /></Field>
-              <button className="btn btn-primary w-full">Add buyer</button>
-              <p className="text-xs text-muted">You can upload invoices straight away. The buyer is verified when their contact confirms the first one.</p>
-            </form>
-            {u.apps.has("cross-border") && (
-              <details className="mt-5 border-t border-hair pt-4">
-                <summary className="cursor-pointer text-sm font-semibold text-p-700">Overseas buyer</summary>
-                <form action={addOverseas} className="mt-3 space-y-4">
-                  <Field label="Country (two-letter code)"><input name="country" required maxLength={2} placeholder="US" className={`${input} uppercase`} /></Field>
-                  <Field label="Tax or registration number"><input name="taxId" required className={input} /></Field>
-                  <Field label="Their accounts-payable email"><input name="buyerEmail" type="email" required className={input} /></Field>
-                  <Field label="Credit terms (days)"><input name="creditTermsDays" type="number" defaultValue={60} className={input} /></Field>
-                  <button className="btn btn-ghost w-full">Add overseas buyer</button>
-                </form>
-              </details>
-            )}
-          </Panel>
-        )}
-      </div>
+      {!can(u, "buyer.invite") ? <div className="mb-6"><Notice tone="warn">Your role can view buyers but not link them.</Notice></div> : (
+        <Panel title="Add a buyer">
+          <form action={add} className="grid max-w-3xl gap-x-8 gap-y-6 sm:grid-cols-2">
+            <Field label={`Buyer ${market().ids.taxReg.label}`} hint={market().ids.taxReg.hint}><input name="buyerGstin" required className={input} /></Field>
+            <Field label="Buyer company name" hint="Needed the first time, if the buyer is not on MarichiInvoice yet."><input name="buyerName" className={input} /></Field>
+            <Field label="Email of the person who confirms your invoices" hint="At the buyer, such as accounts payable. They confirm each invoice from an emailed link; they do not need an account."><input name="buyerEmail" type="email" required className={input} /></Field>
+            <Field label="Credit terms (days)"><input name="creditTermsDays" type="number" defaultValue={60} className={input} /></Field>
+            <div className="sm:col-span-2"><button className="btn btn-primary">Add buyer</button>
+              <p className="mt-3 text-[13px] text-muted">You can upload invoices straight away. The buyer is verified when their contact confirms the first one.</p></div>
+          </form>
+          {u.apps.has("cross-border") && (
+            <details className="mt-8 border-t border-hair pt-5">
+              <summary className="cursor-pointer"><span className="m-link">Overseas buyer</span></summary>
+              <form action={addOverseas} className="mt-5 grid max-w-3xl gap-x-8 gap-y-6 sm:grid-cols-2">
+                <Field label="Country (two-letter code)"><input name="country" required maxLength={2} placeholder="US" className={`${input} uppercase`} /></Field>
+                <Field label="Tax or registration number"><input name="taxId" required className={input} /></Field>
+                <Field label="Their accounts-payable email"><input name="buyerEmail" type="email" required className={input} /></Field>
+                <Field label="Credit terms (days)"><input name="creditTermsDays" type="number" defaultValue={60} className={input} /></Field>
+                <div className="sm:col-span-2"><button className="btn btn-ghost">Add overseas buyer</button></div>
+              </form>
+            </details>
+          )}
+        </Panel>
+      )}
     </>
   );
 }

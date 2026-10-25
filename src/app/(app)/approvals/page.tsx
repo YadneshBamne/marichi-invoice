@@ -3,7 +3,7 @@ import { db } from "@/server/db/client";
 import { requireUser } from "@/server/rbac";
 import { can } from "@/server/permissions";
 import { cancel, decide, listRequests } from "@/server/approvals/service";
-import { DataTable, EmptyState, Notice, PageHead, Panel, StatusPill } from "@/components/ui/page";
+import { DataTable, Notice, PageHead, Panel, StatusPill } from "@/components/ui/page";
 import { formatMoney } from "@/lib/money";
 import { attempt } from "../financier/attempt";
 
@@ -40,38 +40,40 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHead title="Approvals" sub="Anything that commits company money is prepared by one person and decided by another. Nobody decides their own request." />
-      {q.ok && <div className="mb-4"><Notice tone="good">{q.ok}</Notice></div>}
-      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
+      {q.ok && <div className="mb-6"><Notice tone="good">{q.ok}</Notice></div>}
+      {q.error && <div className="mb-6"><Notice tone="bad">{q.error}</Notice></div>}
 
-      {decider && (
-        <Panel title={`Waiting for your decision (${toDecide.length})`} className="mb-5" flush>
-          {toDecide.length === 0 ? <div className="p-5"><EmptyState icon="check" title="Nothing waiting">Requests from your team appear here.</EmptyState></div> : (
-            <DataTable rows={toDecide} rowKey={(x) => x.r.id}
-              cols={[
-                { h: "Request", cell: (x) => <>{x.r.summary}<span className="block text-xs font-normal text-muted">{KIND[x.r.kind] ?? x.r.kind} · asked by {x.by}</span></> },
-                { h: "Amount", align: "right", cell: (x) => (x.r.amount > 0n ? formatMoney(x.r.amount) : <span className="text-faint">-</span>) },
-                { h: "Time", cell: (x) => <span className="font-normal text-muted">{left(x.r.expiresAt)}</span> },
-                { h: "", align: "right", cell: (x) => (
-                  <form action={act} className="flex flex-wrap items-center justify-end gap-2">
-                    <input type="hidden" name="id" value={x.r.id} />
-                    <input name="note" placeholder="Note (optional)" className="field-inline !py-1.5 w-40 text-sm" />
-                    <button name="action" value="approve" className="btn btn-primary btn-sm">Approve</button>
-                    <button name="action" value="reject" className="btn btn-ghost btn-sm">Reject</button>
-                  </form>
-                ) },
-              ]} />
-          )}
+      {decider && (toDecide.length === 0 ? (
+        <Panel title="Waiting for your decision (0)">
+          <p className="t-title">Nothing waiting</p><p className="mt-2 text-muted">Requests from your team appear here.</p>
         </Panel>
-      )}
+      ) : (
+        <Panel title={`Waiting for your decision (${toDecide.length})`} flush>
+          <DataTable rows={toDecide} rowKey={(x) => x.r.id}
+            cols={[
+              { h: "Request", cell: (x) => <>{x.r.summary}<span className="block text-[13px] font-normal text-muted">{KIND[x.r.kind] ?? x.r.kind} · asked by {x.by}</span></> },
+              { h: "Amount", align: "right", cell: (x) => (x.r.amount > 0n ? formatMoney(x.r.amount) : <span className="font-normal text-faint">-</span>) },
+              { h: "Time", cell: (x) => <span className="font-normal text-muted">{left(x.r.expiresAt)}</span> },
+              { h: "", align: "right", cell: (x) => (
+                <form action={act} className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
+                  <input type="hidden" name="id" value={x.r.id} />
+                  <input name="note" aria-label="Note" placeholder="Note (optional)" className="field-inline w-40 font-normal" />
+                  <button name="action" value="approve" className="btn btn-primary btn-sm">Approve</button>
+                  <button name="action" value="reject" className="btn btn-ghost btn-sm">Reject</button>
+                </form>
+              ) },
+            ]} />
+        </Panel>
+      ))}
 
-      <Panel title="Your requests" className="mb-5" flush>
+      <Panel title="Your requests" flush>
         <DataTable rows={mine} rowKey={(x) => x.r.id} empty="You have not asked for anything to be approved."
           cols={[
-            { h: "Request", cell: (x) => <>{x.r.summary}<span className="block text-xs font-normal text-muted">{KIND[x.r.kind] ?? x.r.kind}</span></> },
-            { h: "Amount", align: "right", cell: (x) => (x.r.amount > 0n ? formatMoney(x.r.amount) : <span className="text-faint">-</span>) },
+            { h: "Request", cell: (x) => <>{x.r.summary}<span className="block text-[13px] font-normal text-muted">{KIND[x.r.kind] ?? x.r.kind}</span></> },
+            { h: "Amount", align: "right", cell: (x) => (x.r.amount > 0n ? formatMoney(x.r.amount) : <span className="font-normal text-faint">-</span>) },
             { h: "Status", cell: (x) => <>
               <StatusPill status={x.r.status === "approved" ? "approved" : x.r.status === "pending" ? "pending" : "rejected"} label={x.r.status} />
-              {x.r.note && <span className="block text-xs font-normal text-muted">{x.r.note}</span>}</> },
+              {x.r.note && <span className="mt-1 block text-[13px] font-normal text-muted">{x.r.note}</span>}</> },
             { h: "", align: "right", cell: (x) => x.r.status === "pending" && (
               <form action={act}><input type="hidden" name="id" value={x.r.id} /><button name="action" value="cancel" className="btn btn-ghost btn-sm">Withdraw</button></form>
             ) },
@@ -82,7 +84,7 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
         <Panel title="Earlier decisions" flush>
           <DataTable rows={history} rowKey={(x) => x.r.id}
             cols={[
-              { h: "Request", cell: (x) => <>{x.r.summary}<span className="block text-xs font-normal text-muted">asked by {x.by}</span></> },
+              { h: "Request", cell: (x) => <>{x.r.summary}<span className="block text-[13px] font-normal text-muted">asked by {x.by}</span></> },
               { h: "Amount", align: "right", cell: (x) => (x.r.amount > 0n ? formatMoney(x.r.amount) : "-") },
               { h: "Outcome", cell: (x) => <StatusPill status={x.r.status === "approved" ? "approved" : "rejected"} label={x.r.status} /> },
               { h: "Decided", cell: (x) => <span className="font-normal text-muted">{x.r.decidedAt?.toLocaleDateString("en-IN") ?? "-"}</span> },

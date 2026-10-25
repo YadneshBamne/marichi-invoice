@@ -11,6 +11,7 @@ import { DataTable, EmptyState, KV, Notice, PageHead, Panel, Pop, StatusPill } f
 import { formatMoney } from "@/lib/money";
 import { attempt } from "../../financier/attempt";
 import { QuoteForm } from "./quote-form";
+import { Fig } from "../../work-parts";
 import { market } from "@/lib/countries";
 
 export const metadata = { title: "Pay early" };
@@ -58,24 +59,27 @@ export default async function EarlyPayment({ searchParams }: { searchParams: Pro
   return (
     <>
       <PageHead title="Pay early" sub="Pay confirmed invoices before they are due and keep a discount that grows with how early you pay. Your supplier decides whether to accept." />
-      {q.ok && <div className="mb-4"><Notice tone="good">{q.ok}</Notice></div>}
-      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
-      {!may && <div className="mb-4"><Notice tone="warn">Your role can view this page but not propose early payments.</Notice></div>}
+      {q.ok && <div className="mb-6"><Notice tone="good">{q.ok}</Notice></div>}
+      {q.error && <div className="mb-6"><Notice tone="bad">{q.error}</Notice></div>}
+      {!may && <div className="mb-6"><Notice tone="warn">Your role can view this page but not propose early payments.</Notice></div>}
 
       {mine.filter((m) => m.e.status === "accepted").map((m) => (
-        <Panel key={m.e.id} title={`Pay ${formatMoney(m.e.netAmount)} for invoice ${m.inv.invoiceNumber}`} sub={`Accepted. Pay exactly this amount by ${m.e.expiresAt.toLocaleDateString("en-IN")} or the offer lapses.`} className="mb-5">
-          <KV cols={2} rows={[["Amount to pay", formatMoney(m.e.netAmount)], ["You save", formatMoney(m.e.discountAmount)], ["Account number", m.va ?? "being issued"], [market().ids.bankCode.label, m.ifsc ?? "-"]]} />
+        <Panel key={m.e.id} title={`Invoice ${m.inv.invoiceNumber}`} sub={`Accepted. Pay exactly this amount by ${m.e.expiresAt.toLocaleDateString("en-IN")} or the offer lapses.`}>
+          <div className="grid gap-8">
+            <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2"><Fig big label="Amount to pay" value={formatMoney(m.e.netAmount)} /><Fig label="You save" value={formatMoney(m.e.discountAmount)} /></div>
+            <KV cols={2} rows={[["Account number", m.va ?? "being issued"], [market().ids.bankCode.label, m.ifsc ?? "-"]]} />
+          </div>
         </Panel>
       ))}
 
       {open.length === 0 ? <EmptyState icon="coins" title="Nothing to pay early right now">Confirmed invoices that are not yet financed, with at least {DD.minDaysEarly} days to run, appear here.</EmptyState> : (
-        <Panel title="Invoices you can pay early" flush className="mb-5">
+        <Panel title="Invoices you can pay early" flush>
           <DataTable rows={open} rowKey={(r) => r.i.id}
             cols={[
               { h: "Invoice", cell: (r) => r.i.invoiceNumber },
               { h: "Supplier", cell: (r) => r.seller },
               { h: "Amount", align: "right", cell: (r) => formatMoney(r.i.amount) },
-              { h: "Due", cell: (r) => <>{r.i.dueDate}<span className="block text-xs font-normal text-muted">{day(r.i.dueDate) - today} days away</span></> },
+              { h: "Due", cell: (r) => <>{r.i.dueDate}<span className="block text-[13px] font-normal text-muted">{day(r.i.dueDate) - today} days away</span></> },
               { h: "", align: "right", cell: (r) => may && (
                 <Pop id={`pe-${r.i.id}`} label="Pay early">
                   <QuoteForm amount={r.i.amount.toString()} days={day(r.i.dueDate) - today} minBps={DD.minBps} maxBps={DD.maxBps} feeBps={DD.feeBps} action={propose} invoiceId={r.i.id} cta={can(u, "earlypay.propose") ? "Send to supplier" : "Submit for approval"} />

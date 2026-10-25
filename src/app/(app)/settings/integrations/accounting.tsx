@@ -12,14 +12,14 @@ export async function AccountingPanel({ businessId, owner }: { businessId: strin
   const rows = await Promise.all(shown.map(async (p) => ({ p, conn: await connectionOf(db, businessId, p) })));
   return (
     <Panel title="Accounting systems" sub="Connect your accounting software and import its unpaid invoices. Each goes through the same checks as an upload, and your buyer is asked to confirm it.">
-      <ul className="divide-y divide-hair text-sm">
+      <ul className="rows">
         {rows.map(({ p, conn }) => (
-          <li key={p} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+          <li key={p} className="flex flex-wrap items-center justify-between gap-3 py-4">
             <div>
-              <p className="font-semibold">{PROVIDERS[p]}</p>
+              <p className="t-title">{PROVIDERS[p]}</p>
               {conn
-                ? <p className="text-xs text-muted">Connected {when(conn.createdAt)}. Last import: {conn.lastSyncAt ? `${when(conn.lastSyncAt)}, ${conn.lastSyncNote}` : "none yet"}{conn.status === "expired" && conn.lastSyncNote ? `. ${conn.lastSyncNote}` : ""}</p>
-                : <p className="text-xs text-muted">Not connected.</p>}
+                ? <p className="mt-1 text-[13px] text-muted">Connected {when(conn.createdAt)}. Last import: {conn.lastSyncAt ? `${when(conn.lastSyncAt)}, ${conn.lastSyncNote}` : "none yet"}{conn.status === "expired" && conn.lastSyncNote ? `. ${conn.lastSyncNote}` : ""}</p>
+                : <p className="mt-1 text-[13px] text-muted">Not connected.</p>}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {conn && <StatusPill status={conn.status === "active" ? "approved" : "rejected"} label={conn.status === "active" ? "connected" : "reconnect needed"} />}
@@ -35,7 +35,7 @@ export async function AccountingPanel({ businessId, owner }: { businessId: strin
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-muted">A buyer must already be one of your linked buyers, and the invoice needs a due date. QuickBooks has no GST number field, so the customer name must match one of your linked buyers exactly (a custom invoice field named &quot;Buyer GSTIN&quot; is used instead if you add one).</p>
+      <p className="mt-6 max-w-3xl text-[13px] text-muted">A buyer must already be one of your linked buyers, and the invoice needs a due date. QuickBooks has no GST number field, so the customer name must match one of your linked buyers exactly (a custom invoice field named &quot;Buyer GSTIN&quot; is used instead if you add one).</p>
     </Panel>
   );
 }

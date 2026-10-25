@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { AuthLayout } from "@/components/ui/public";
 import { Alert, PasswordInput, SubmitButton } from "@/components/ui/forms";
+import { Field } from "@/components/ui/page";
 
 /** Where to go after signing in: a same-site path the page asked for (such as an invitation), otherwise the dashboard. */
 const landing = () => {
@@ -41,26 +42,26 @@ export default function Login() {
     <AuthLayout
       title={step === "password" ? "Welcome back" : "Two-step verification"}
       sub={step === "password" ? "Log in to your MarichiInvoice workspace." : backup ? "Enter one of your saved backup codes." : "Enter the 6-digit code from your authenticator app."}
-      footer={step === "password" ? <>New to MarichiInvoice? <Link className="font-semibold text-p-700 hover:underline" href="/signup">Create an account</Link></> : null}
+      footer={step === "password" ? <>New to MarichiInvoice? <Link className="m-link" href="/signup">Create an account</Link></> : null}
     >
       {step === "password" ? (
-        <form onSubmit={onPassword} className="space-y-4">
-          <label className="block text-sm font-medium">Work email<input name="email" type="email" required autoComplete="username" autoFocus className="field font-normal" placeholder="you@company.com" /></label>
-          <PasswordInput label="Password" name="password" required autoComplete="current-password" hint={<Link href="/forgot-password" className="text-[13px] font-semibold text-p-700 hover:underline">Forgot password?</Link>} />
+        <form onSubmit={onPassword} className="grid gap-6">
+          <Field label="Work email"><input name="email" type="email" required autoComplete="username" autoFocus className="field" placeholder="you@company.com" /></Field>
+          <PasswordInput label="Password" name="password" required autoComplete="current-password" hint={<Link href="/forgot-password" className="m-link text-[13px]">Forgot password?</Link>} />
           {err && <Alert>{err}</Alert>}
           <SubmitButton pending={pending}>{pending ? "Signing in" : "Log in"}</SubmitButton>
         </form>
       ) : (
-        <form onSubmit={onCode} className="space-y-4">
-          <label className="block text-sm font-medium">{backup ? "Backup code" : "Authentication code"}
+        <form onSubmit={onCode} className="grid gap-6">
+          <Field label={backup ? "Backup code" : "Authentication code"}>
             <input name="code" required autoFocus autoComplete="one-time-code" inputMode={backup ? "text" : "numeric"} maxLength={backup ? 20 : 7}
-              className="field text-center font-mono text-xl tracking-[.3em]" placeholder={backup ? "xxxxx-xxxxx" : "000000"} />
-          </label>
+              className="field num text-[26px] tracking-[.28em]" placeholder={backup ? "xxxxx-xxxxx" : "000000"} />
+          </Field>
           {err && <Alert>{err}</Alert>}
           <SubmitButton pending={pending}>{pending ? "Verifying" : "Verify and continue"}</SubmitButton>
-          <div className="flex justify-between text-sm">
-            <button type="button" onClick={() => { setBackup(!backup); setErr(""); }} className="font-semibold text-p-700 hover:underline">{backup ? "Use authenticator app" : "Use a backup code"}</button>
-            <button type="button" onClick={() => { setStep("password"); setErr(""); setBackup(false); }} className="text-muted hover:text-ink">Back</button>
+          <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 text-[15px]">
+            <button type="button" onClick={() => { setBackup(!backup); setErr(""); }} className="m-link">{backup ? "Use authenticator app" : "Use a backup code"}</button>
+            <button type="button" onClick={() => { setStep("password"); setErr(""); setBackup(false); }} className="m-link">Back</button>
           </div>
         </form>
       )}

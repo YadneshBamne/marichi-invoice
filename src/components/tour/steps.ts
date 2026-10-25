@@ -16,8 +16,8 @@ const shared = (role: "customer" | "staff"): Step[] => [
   nav("nav-soon", "Coming soon", "Planned modules appear here, each with what it will do. They are not available yet, and opening one tells you exactly what is on the way.", true),
   { id: "search", target: "search", title: "Search and jump", body: "Press Ctrl K (Cmd K on a Mac) to open search from anywhere. Jump to any page or start a common action without touching the menu." },
   { id: "notifications", target: "notifications", title: "Notifications", body: "Offers, payouts, payments due and anything that needs you show up here. Important notices are always sent by email as well." },
-  { id: "help", target: "help", title: "Help", body: role === "customer" ? "Replay this tour, contact support, or use grievance redressal. Every request gets a tracked ticket with a response time." : "Replay this tour, open the support queue, or review the keyboard shortcuts." },
-  { id: "user-menu", target: "user-menu", title: "Your account", body: "Profile, security settings and sign out. Two-factor authentication is required on every account and is managed under Security." },
+  { id: "help", target: "help", nav: true, title: "Help", body: role === "customer" ? "Replay this tour, contact support, or use grievance redressal. Every request gets a tracked ticket with a response time." : "Replay this tour, open the support queue, or review the keyboard shortcuts." },
+  { id: "user-menu", target: "user-menu", nav: true, title: "Your account", body: "Profile, security settings and sign out. Two-factor authentication is required on every account and is managed under Security." },
   { id: "sandbox", target: "sandbox", optional: true, title: "Sandbox mode", body: "This environment simulates banks, KYC and e-sign providers. No real money moves, so it is safe to try everything." },
 ];
 

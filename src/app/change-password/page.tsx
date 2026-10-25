@@ -26,11 +26,11 @@ export default function ChangePassword() {
 
   return (
     <AuthLayout title="Choose your own password" sub="Your company owner gave you a temporary password. Replace it before you continue.">
-      <form onSubmit={onSubmit} className="space-y-4">
+      <form onSubmit={onSubmit} className="grid gap-6">
         <PasswordInput label="Temporary password" name="current" required autoComplete="current-password" autoFocus />
         <PasswordInput label="New password" name="next" required minLength={10} autoComplete="new-password" />
         <PasswordInput label="Confirm new password" name="confirm" required minLength={10} autoComplete="new-password" />
-        <p className="text-xs text-muted">At least 10 characters. Only you will know it.</p>
+        <p className="text-[13px] text-muted">At least 10 characters. Only you will know it.</p>
         {err && <Alert>{err}</Alert>}
         <SubmitButton pending={pending}>{pending ? "Saving" : "Save and continue"}</SubmitButton>
       </form>

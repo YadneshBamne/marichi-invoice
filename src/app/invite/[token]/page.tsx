@@ -19,7 +19,7 @@ export default async function Invite({ params }: { params: Promise<{ token: stri
   const { token } = await params;
   const p = await previewInvitation(db, token);
   if (!p) return <AuthLayout title="Invitation not found" sub="The link may be incomplete."><Alert>We do not recognise this invitation link. Open it again from the email, or ask for a new one.</Alert></AuthLayout>;
-  if (p.state !== "open") return <AuthLayout title="This invitation is closed"><Alert>{WHY[p.state]}</Alert><p className="mt-4 text-sm"><Link className="font-semibold text-p-700 underline" href="/login">Go to sign in</Link></p></AuthLayout>;
+  if (p.state !== "open") return <AuthLayout title="This invitation is closed"><Alert>{WHY[p.state]}</Alert><p className="mt-5 text-[15px]"><Link className="m-link" href="/login">Go to sign in</Link></p></AuthLayout>;
 
   const s = await getSession();
   const signedIn = s?.user.email.toLowerCase() === p.email;
@@ -28,8 +28,8 @@ export default async function Invite({ params }: { params: Promise<{ token: stri
       {signedIn ? <JoinExisting token={token} company={p.company} />
         : s ? <Alert>You are signed in as {s.user.email}, but this invitation is for {p.email}. Sign out first, then open the link again.</Alert>
         : p.hasAccount ? (
-          <div className="space-y-4">
-            <p className="text-sm text-muted">{p.email} already has a MarichiInvoice account. Sign in to add {p.company} to it.</p>
+          <div className="grid gap-5">
+            <p className="text-[15px] text-muted">{p.email} already has a MarichiInvoice account. Sign in to add {p.company} to it.</p>
             <Link className="btn btn-primary w-full" href={`/login?next=${encodeURIComponent(`/invite/${token}`)}`}>Sign in to join</Link>
           </div>
         ) : <JoinNew token={token} email={p.email} />}

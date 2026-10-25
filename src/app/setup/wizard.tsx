@@ -1,7 +1,11 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
+import { Choice, Steps } from "@/components/flow/steps";
+import { Bar } from "@/components/shell/overlay";
 import { Icon, Logo } from "@/components/ui/icons";
 import { Alert, Spinner } from "@/components/ui/forms";
+import { Ledger, LedgerRow } from "@/components/ui/ledger";
+import { Field, PageHead } from "@/components/ui/page";
 import { INVITABLE, ORG_ROLE_BLURB, ORG_ROLE_LABEL, type OrgRole } from "@/server/permissions";
 import { finishSetup, inviteTeamMember, saveApps, saveProfile } from "./actions";
 
@@ -54,150 +58,133 @@ export function SetupWizard({ type, firstName, legalName, hasLogo, catalog, soon
   };
 
   return (
-    <div className="min-h-dvh bg-page p-3 sm:p-4">
-      <div className="mx-auto flex min-h-[calc(100dvh-1.5rem)] max-w-5xl flex-col rounded-panel bg-panel p-5 sm:min-h-[calc(100dvh-2rem)] sm:p-8">
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <span className="flex items-center gap-3"><Logo className="h-10 w-10" /><span className="text-xl font-semibold tracking-tight">MarichiInvoice</span></span>
-          <ol aria-label="Setup progress" className="flex items-center gap-2">
-            {STEPS.map((s, n) => (
-              <li key={s} className="flex items-center gap-2" aria-current={n === step ? "step" : undefined}>
-                <span className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold transition-colors ${n < step ? "bg-p-700 text-white" : n === step ? "bg-p-800 text-white" : "bg-card text-faint ring-1 ring-hair"}`}>{n < step ? <Icon name="check" className="h-3.5 w-3.5" /> : n + 1}</span>
-                <span className={`hidden text-[13px] font-medium sm:block ${n === step ? "text-ink" : "text-faint"}`}>{s}</span>
-                {n < STEPS.length - 1 && <span className="hidden h-px w-6 bg-hair sm:block" />}
-              </li>
-            ))}
-          </ol>
-        </header>
+    <div className="min-h-dvh">
+      <Bar>
+        <span className="tb__logo"><Logo className="h-full w-full" /></span>
+        <div className="tb__trail"><span className="t-label">MarichiInvoice · Company setup</span></div>
+      </Bar>
 
-        <main key={step} className="anim-up mx-auto mt-8 w-full max-w-4xl flex-1">
-          {step === 0 && (
-            <section>
-              <h1 className="page-title">Welcome, {firstName}. What will your company use?</h1>
-              <p className="page-sub max-w-2xl">Switch on the apps you need. You can add or remove them later from the Apps page.</p>
-              <ul className="stagger mt-7 grid gap-4 sm:grid-cols-2">
-                {catalog.map((a) => {
-                  const on = a.core || sel.has(a.id);
-                  return (
-                    <li key={a.id}>
-                      <button type="button" disabled={a.core} onClick={() => toggle(a.id)} aria-pressed={on}
-                        className={`lift flex h-full w-full items-start gap-4 rounded-card bg-card p-5 text-left shadow-card transition-all ${on ? "ring-2 ring-p-700" : "ring-1 ring-transparent"} ${a.core ? "cursor-default" : ""}`}>
-                        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${on ? "bg-p-700 text-white" : "bg-panel text-p-700"}`}><Icon name={a.icon} className="h-6 w-6" /></span>
-                        <span className="flex-1"><span className="flex items-center gap-2 font-semibold">{a.name}{a.core && <span className="pill bg-p-100 text-p-700">Included</span>}</span><span className="mt-1 block text-[13.5px] text-muted">{a.blurb}</span></span>
-                        <span className={`mt-1 grid h-6 w-6 place-items-center rounded-full ${on ? "bg-p-700 text-white" : "ring-1 ring-hair"}`}>{on && <Icon name="check" className="h-3.5 w-3.5" />}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              <h2 className="mt-9 text-[15px] font-semibold">Coming soon <span className="font-normal text-muted">Follow the ones you want to hear about. They show in your menu as planned.</span></h2>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {soon.map((s) => {
-                  const on = sel.has(s.slug);
-                  return (
-                    <li key={s.slug}>
-                      <button type="button" onClick={() => toggle(s.slug)} aria-pressed={on} className={`flex h-full w-full items-start gap-3 rounded-card bg-card/70 p-4 text-left text-sm transition-all ${on ? "ring-2 ring-p-600" : "ring-1 ring-hair hover:ring-p-400"}`}>
-                        <Icon name={s.icon} className="mt-0.5 h-5 w-5 shrink-0 text-p-600" />
-                        <span className="flex-1"><span className="flex items-center gap-2 font-semibold">{s.title}<span className="pill bg-panel text-muted">Phase {s.phase}</span></span><span className="mt-0.5 block text-[13px] text-muted">{s.summary}</span></span>
-                        {on && <Icon name="check" className="h-4 w-4 shrink-0 text-p-700" />}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
+      <Ledger>
+        <main id="main" className="ledger-in">
+          <div key={step} className="page-in">
+            {step === 0 && (
+              <>
+                <PageHead title="What will your company use?" eyebrow={`Welcome, ${firstName}`} sub="Switch on the apps you need. You can add or remove them later from the Apps page." />
+                <div className="mb-10"><Steps labels={STEPS} current={step} label="Setup progress" /></div>
+                <LedgerRow label="Apps" sub={`${appCount} switched on`}>
+                  <ul className="grid gap-x-10 border-t border-ink lg:grid-cols-2">
+                    {catalog.map((a) => (
+                      <li key={a.id} className="border-b border-hair">
+                        <Choice on={a.core || sel.has(a.id)} disabled={a.core} onClick={() => toggle(a.id)} icon={a.icon} title={a.name} tag={a.core && <span className="pill">Included</span>}>{a.blurb}</Choice>
+                      </li>
+                    ))}
+                  </ul>
+                </LedgerRow>
+                <LedgerRow label="Coming soon" sub="Follow the ones you want to hear about. They show in your menu as planned.">
+                  <ul className="grid gap-x-10 border-t border-ink lg:grid-cols-2">
+                    {soon.map((s) => (
+                      <li key={s.slug} className="border-b border-hair">
+                        <Choice on={sel.has(s.slug)} onClick={() => toggle(s.slug)} icon={s.icon} title={s.title} tag={<span className="pill pill--neutral">Phase {s.phase}</span>}>{s.summary}</Choice>
+                      </li>
+                    ))}
+                  </ul>
+                </LedgerRow>
+              </>
+            )}
 
-          {step === 1 && (
-            <section>
-              <h1 className="page-title">Set up your company</h1>
-              <p className="page-sub">This is how your workspace will appear to you and your team.</p>
-              <form ref={profile} onSubmit={(e) => e.preventDefault()} className="mt-7 grid gap-6 rounded-card bg-card p-5 shadow-card sm:grid-cols-[auto_1fr] sm:p-7">
-                <div className="flex flex-col items-center gap-3">
-                  <label className="group relative grid h-32 w-32 cursor-pointer place-items-center overflow-hidden rounded-3xl bg-panel ring-2 ring-dashed ring-hair transition-all hover:ring-p-600">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {preview ? <img src={preview} alt="Company logo preview" className="h-full w-full object-cover" /> : (
-                      <span className="text-center text-xs text-muted"><Icon name="upload" className="mx-auto mb-1 h-6 w-6 text-p-600" />{hasLogo ? "Replace logo" : "Upload logo"}</span>
-                    )}
-                    <input name="logo" type="file" accept="image/png,image/jpeg,image/webp" className="sr-only"
-                      onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; if (f.size > 1024 * 1024) { setErr("The picture must be under 1 MB."); e.target.value = ""; return; } setErr(""); setPreview(URL.createObjectURL(f)); }} />
-                  </label>
-                  <p className="text-center text-xs text-faint">PNG, JPEG or WebP<br />under 1 MB. Optional.</p>
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="block text-sm font-medium sm:col-span-2">Company name<input name="name" required minLength={2} maxLength={60} value={name} onChange={(e) => setName(e.target.value)} className="field font-normal" />
-                    <span className="mt-1 block text-xs font-normal text-muted">Shown in the sidebar and headings across your workspace.</span></label>
-                  <label className="block text-sm font-medium">Phone<input name="phone" type="tel" autoComplete="tel" className="field font-normal" placeholder="+91 98765 43210" /></label>
-                  <label className="block text-sm font-medium">City<input name="city" className="field font-normal" /></label>
-                  <label className="block text-sm font-medium sm:col-span-2">Industry
-                    <select name="industry" defaultValue="" className="field font-normal"><option value="">Select (optional)</option>{INDUSTRIES.map((i) => <option key={i}>{i}</option>)}</select></label>
-                </div>
-              </form>
-            </section>
-          )}
-
-          {step === 2 && (
-            <section>
-              <h1 className="page-title">Invite your team</h1>
-              <p className="page-sub max-w-2xl">Each person gets an emailed link, chooses their own password and sets up two-step verification. Nobody else ever knows it. You can do this later from Settings, Team. Only you can invite approvers and admins, because they carry money and access power.</p>
-              <div className="mt-7 grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
-                <form ref={member} onSubmit={(e) => { e.preventDefault(); inviteOne(); }} className="space-y-4 rounded-card bg-card p-5 shadow-card sm:p-6">
-                  <label className="block text-sm font-medium">Work email<input name="email" type="email" required className="field font-normal" placeholder="name@company.com" /></label>
-                  <fieldset>
-                    <legend className="text-sm font-medium">Role</legend>
-                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      {INVITABLE.map((r) => (
-                        <label key={r} className="flex cursor-pointer items-start gap-3 rounded-xl p-3 ring-1 ring-hair transition-all has-[:checked]:bg-p-100 has-[:checked]:ring-2 has-[:checked]:ring-p-700">
-                          <input type="radio" name="orgRole" value={r} defaultChecked={r === "maker"} className="mt-1" />
-                          <span className="text-sm"><b>{ORG_ROLE_LABEL[r]}</b><span className="mt-0.5 block text-xs text-muted">{ORG_ROLE_BLURB[r]}</span></span>
-                        </label>
-                      ))}
+            {step === 1 && (
+              <>
+                <PageHead title="Set up your company" eyebrow="Company" sub="This is how your workspace will appear to you and your team." />
+                <div className="mb-10"><Steps labels={STEPS} current={step} label="Setup progress" /></div>
+                <LedgerRow label="Company" sub="Name, logo and contact">
+                  <form ref={profile} onSubmit={(e) => e.preventDefault()} className="grid max-w-3xl gap-x-10 gap-y-8 sm:grid-cols-[auto_1fr]">
+                    <div className="grid content-start justify-items-start gap-3">
+                      <label className="group relative grid h-32 w-32 cursor-pointer place-items-center overflow-hidden border border-dashed border-ink transition-colors hover:bg-panel focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-p-600">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        {preview ? <img src={preview} alt="Company logo preview" className="h-full w-full object-cover" /> : (
+                          <span className="px-2 text-center text-[13px] font-semibold"><Icon name="upload" className="mx-auto mb-1.5 h-6 w-6" />{hasLogo ? "Replace logo" : "Upload logo"}</span>
+                        )}
+                        <input name="logo" type="file" accept="image/png,image/jpeg,image/webp" className="sr-only"
+                          onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; if (f.size > 1024 * 1024) { setErr("The picture must be under 1 MB."); e.target.value = ""; return; } setErr(""); setPreview(URL.createObjectURL(f)); }} />
+                      </label>
+                      <p className="text-[13px] text-muted">PNG, JPEG or WebP<br />under 1 MB. Optional.</p>
                     </div>
-                  </fieldset>
-                  <button disabled={pending} className="btn btn-ghost w-full">{pending ? <Spinner /> : <Icon name="email" className="h-4 w-4" />}Send invitation</button>
-                </form>
-                <div className="rounded-card bg-card p-5 shadow-card sm:p-6">
-                  <h2 className="text-[15px] font-semibold">Invited ({team.length})</h2>
-                  {team.length === 0 ? <p className="mt-3 text-sm text-muted">Nobody yet. You can skip this and invite people later.</p> : (
-                    <ul className="mt-3 space-y-3">
+                    <div className="grid gap-6 sm:grid-cols-2">
+                      <Field className="sm:col-span-2" label="Company name" hint="Shown in the menu and headings across your workspace."><input name="name" required minLength={2} maxLength={60} value={name} onChange={(e) => setName(e.target.value)} className="field" /></Field>
+                      <Field label="Phone"><input name="phone" type="tel" autoComplete="tel" className="field" placeholder="+91 98765 43210" /></Field>
+                      <Field label="City"><input name="city" className="field" /></Field>
+                      <Field className="sm:col-span-2" label="Industry"><select name="industry" defaultValue="" className="field"><option value="">Select (optional)</option>{INDUSTRIES.map((i) => <option key={i}>{i}</option>)}</select></Field>
+                    </div>
+                  </form>
+                </LedgerRow>
+              </>
+            )}
+
+            {step === 2 && (
+              <>
+                <PageHead title="Invite your team" eyebrow="Team" sub="Each person gets an emailed link, chooses their own password and sets up two-step verification. Nobody else ever knows it. You can do this later from Settings, Team. Only you can invite approvers and admins, because they carry money and access power." />
+                <div className="mb-10"><Steps labels={STEPS} current={step} label="Setup progress" /></div>
+                <LedgerRow label="Invite" sub="One person at a time">
+                  <form ref={member} onSubmit={(e) => { e.preventDefault(); inviteOne(); }} className="grid max-w-3xl gap-7">
+                    <Field label="Work email"><input name="email" type="email" required className="field" placeholder="name@company.com" /></Field>
+                    <fieldset>
+                      <legend className="t-label mb-3">Role</legend>
+                      <div className="grid gap-x-8 border-t border-ink sm:grid-cols-2">
+                        {INVITABLE.map((r) => (
+                          <label key={r} className="flex cursor-pointer items-start gap-3 border-b border-hair px-3 py-3.5 transition-colors hover:bg-panel has-[:checked]:bg-panel">
+                            <input type="radio" name="orgRole" value={r} defaultChecked={r === "maker"} className="mt-1" />
+                            <span><b>{ORG_ROLE_LABEL[r]}</b><span className="mt-0.5 block text-[13.5px] text-muted">{ORG_ROLE_BLURB[r]}</span></span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <button disabled={pending} className="btn btn-ghost justify-self-start">{pending ? <Spinner /> : <Icon name="mail" className="h-4 w-4" />}Send invitation</button>
+                  </form>
+                </LedgerRow>
+                <LedgerRow label={`Invited (${team.length})`}>
+                  {team.length === 0 ? <p className="text-muted">Nobody yet. You can skip this and invite people later.</p> : (
+                    <ul className="rows max-w-3xl">
                       {team.map((t) => (
-                        <li key={t.email} className="anim-pop rounded-xl bg-panel p-3 text-sm">
-                          <p className="font-semibold">{t.email} <span className="pill ml-1 bg-card text-muted ring-1 ring-hair">{ORG_ROLE_LABEL[t.orgRole]}</span></p>
-                          <p className="text-muted">{t.emailed ? "Invitation emailed. The link works once for 10 days." : "Saved, but the email could not be sent. Use Resend under Settings, Team."}</p>
+                        <li key={t.email} className="anim-pop py-4">
+                          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold">{t.email} <span className="pill">{ORG_ROLE_LABEL[t.orgRole]}</span></p>
+                          <p className="mt-1 text-[14.5px] text-muted">{t.emailed ? "Invitation emailed. The link works once for 10 days." : "Saved, but the email could not be sent. Use Resend under Settings, Team."}</p>
                         </li>
                       ))}
                     </ul>
                   )}
+                </LedgerRow>
+              </>
+            )}
+
+            {step === 3 && (
+              <>
+                <PageHead title={`${name} is ready`} eyebrow="Finish" sub={`Your workspace has ${appCount} app${appCount === 1 ? "" : "s"}${team.length ? ` and ${team.length} invitation${team.length === 1 ? "" : "s"} sent` : ""}.`} />
+                <div className="mb-10"><Steps labels={STEPS} current={step} label="Setup progress" /></div>
+                <LedgerRow label="Next" sub="Two things to know">
+                  <ul className="rows max-w-3xl">
+                    <li className="flex items-start gap-4 py-4"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink"><Icon name="shield" className="h-5 w-5" /></span><span className="pt-2">{type === "buyer" ? "Verify your company so suppliers can be paid against your confirmations." : "Verify your business (KYB) to start getting offers."}</span></li>
+                    <li className="flex items-start gap-4 py-4"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink"><Icon name="play" className="h-5 w-5" /></span><span className="pt-2">A short tour will show you around the first time.</span></li>
+                  </ul>
+                </LedgerRow>
+              </>
+            )}
+
+            <LedgerRow>
+              {err && <div className="mb-6 max-w-3xl"><Alert>{err}</Alert></div>}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                {step > 0 && step < 3 ? <button onClick={() => go(step - 1)} disabled={pending} className="btn btn-ghost">Back</button> : <span />}
+                <div className="flex flex-wrap gap-3">
+                  {step === 2 && <button onClick={() => go(3)} disabled={pending} className="btn btn-ghost">Skip for now</button>}
+                  {step === 0 && <button onClick={nextFromApps} disabled={pending} className="btn btn-primary">{pending && <Spinner />}Continue</button>}
+                  {step === 1 && <button onClick={nextFromProfile} disabled={pending} className="btn btn-primary">{pending && <Spinner />}Continue</button>}
+                  {step === 2 && <button onClick={() => go(3)} disabled={pending} className="btn btn-primary">{team.length ? "Continue" : "Continue without team"}</button>}
+                  {step === 3 && <button onClick={() => run(() => finishSetup())} disabled={pending} className="btn btn-primary px-8">{pending && <Spinner />}Go to my workspace</button>}
                 </div>
               </div>
-            </section>
-          )}
-
-          {step === 3 && (
-            <section className="mx-auto max-w-xl text-center">
-              <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-p-700 text-white"><Icon name="check" className="h-8 w-8" /></span>
-              <h1 className="page-title mt-5">{name} is ready</h1>
-              <p className="page-sub">Your workspace has {appCount} app{appCount === 1 ? "" : "s"}{team.length ? ` and ${team.length} invitation${team.length === 1 ? "" : "s"} sent` : ""}.</p>
-              <ul className="mx-auto mt-6 max-w-sm space-y-2 text-left text-sm">
-                <li className="flex gap-3 rounded-xl bg-card p-3 shadow-card"><Icon name="shield" className="h-5 w-5 shrink-0 text-p-600" />{type === "buyer" ? "Verify your company so suppliers can be paid against your confirmations." : "Verify your business (KYB) to start getting offers."}</li>
-                <li className="flex gap-3 rounded-xl bg-card p-3 shadow-card"><Icon name="play" className="h-5 w-5 shrink-0 text-p-600" />A short tour will show you around the first time.</li>
-              </ul>
-            </section>
-          )}
-
-          {err && <div className="mt-5"><Alert>{err}</Alert></div>}
-        </main>
-
-        <footer className="mx-auto mt-8 flex w-full max-w-4xl items-center justify-between gap-3">
-          {step > 0 && step < 3 ? <button onClick={() => go(step - 1)} disabled={pending} className="btn btn-ghost">Back</button> : <span />}
-          <div className="flex gap-3">
-            {step === 2 && <button onClick={() => go(3)} disabled={pending} className="btn btn-ghost">Skip for now</button>}
-            {step === 0 && <button onClick={nextFromApps} disabled={pending} className="btn btn-primary">{pending && <Spinner />}Continue</button>}
-            {step === 1 && <button onClick={nextFromProfile} disabled={pending} className="btn btn-primary">{pending && <Spinner />}Continue</button>}
-            {step === 2 && <button onClick={() => go(3)} disabled={pending} className="btn btn-primary">{team.length ? "Continue" : "Continue without team"}</button>}
-            {step === 3 && <button onClick={() => run(() => finishSetup())} disabled={pending} className="btn btn-primary px-8">{pending && <Spinner />}Go to my workspace</button>}
+            </LedgerRow>
           </div>
-        </footer>
-      </div>
+        </main>
+      </Ledger>
     </div>
   );
 }

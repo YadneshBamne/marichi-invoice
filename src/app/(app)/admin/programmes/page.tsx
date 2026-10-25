@@ -2,11 +2,10 @@ import { z } from "zod";
 import { db } from "@/server/db/client";
 import { requireUser } from "@/server/rbac";
 import { decideProgramme, listProgrammes, SCF } from "@/server/scf/service";
-import { DataTable, Notice, PageHead, Panel, StatusPill, Pop } from "@/components/ui/page";
+import { DataTable, Notice, PageHead, Panel, Pop, PopField, StatusPill } from "@/components/ui/page";
 import { formatMoney, rupeesToPaise } from "@/lib/money";
 import { attempt } from "../../financier/attempt";
 import { market } from "@/lib/countries";
-import { PopField } from "@/components/ui/page";
 
 export const metadata = { title: "Programmes" };
 const PATH = "/admin/programmes";
@@ -34,9 +33,8 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
   return (
     <>
       <PageHead title="Supplier finance programmes" sub="Approve a buyer's programme with a limit and a price based on the buyer's credit. Suppliers in an active programme are priced at that rate." />
-      {q.ok && <div className="mb-4"><Notice tone="good">{q.ok}</Notice></div>}
-      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
-      <Panel flush>
+      {(q.ok || q.error) && <div className="mb-6 grid gap-3">{q.ok && <Notice tone="good">{q.ok}</Notice>}{q.error && <Notice tone="bad">{q.error}</Notice>}</div>}
+      <Panel title="Programmes" flush>
         <DataTable rows={rows} rowKey={(r) => r.p.id} empty="No programmes yet."
           cols={[
             { h: "Buyer", cell: (r) => <>{r.buyer}<span className="block text-xs font-normal text-muted">{r.p.name}</span></> },
@@ -47,13 +45,13 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
             { h: "Price", align: "right", cell: (r) => (r.p.discountBps ? `${r.p.discountBps / 100}% / ${(r.p.advanceBps ?? 0) / 100}%` : "-") },
             { h: "", align: "right", cell: (r) => r.p.status === "requested" ? (
               <Pop id={`pd-${r.p.id}`} label="Decide" cls="btn btn-primary btn-sm">
-                <form action={decide} className="space-y-2">
+                <form action={decide} className="grid gap-4">
                   <input type="hidden" name="id" value={r.p.id} />
-                  <PopField label={`Limit (${market().currency.code})`}><input name="limit" inputMode="decimal" defaultValue={(Number(r.p.requestedLimit) / 100).toString()} className="field !py-2 text-sm font-normal" /></PopField>
-                  <PopField label="Yearly discount (%)"><input name="discountPct" type="number" step="0.01" min={SCF.minDiscountBps / 100} max={SCF.maxDiscountBps / 100} className="field !py-2 text-sm font-normal" /></PopField>
-                  <PopField label="Advance (% of invoice)"><input name="advancePct" type="number" step="0.01" max={SCF.maxAdvanceBps / 100} className="field !py-2 text-sm font-normal" /></PopField>
-                  <PopField label="Note (required to decline)"><input name="note" className="field !py-2 text-sm font-normal" /></PopField>
-                  <div className="flex gap-2"><button name="decision" value="approve" className="btn btn-primary btn-sm flex-1">Approve</button><button name="decision" value="decline" className="btn btn-ghost btn-sm flex-1">Decline</button></div>
+                  <PopField label={`Limit (${market().currency.code})`}><input name="limit" inputMode="decimal" defaultValue={(Number(r.p.requestedLimit) / 100).toString()} className="field font-normal" /></PopField>
+                  <PopField label="Yearly discount (%)"><input name="discountPct" type="number" step="0.01" min={SCF.minDiscountBps / 100} max={SCF.maxDiscountBps / 100} className="field font-normal" /></PopField>
+                  <PopField label="Advance (% of invoice)"><input name="advancePct" type="number" step="0.01" max={SCF.maxAdvanceBps / 100} className="field font-normal" /></PopField>
+                  <PopField label="Note (required to decline)"><input name="note" className="field font-normal" /></PopField>
+                  <div className="flex gap-3"><button name="decision" value="approve" className="btn btn-primary btn-sm flex-1">Approve</button><button name="decision" value="decline" className="btn btn-ghost btn-sm flex-1">Decline</button></div>
                 </form>
               </Pop>
             ) : (r.p.status === "active" || r.p.status === "paused") ? (

@@ -6,6 +6,7 @@ import { users } from "@/server/db/schema";
 import { requireUser } from "@/server/rbac";
 import { getPreferences, setPreference } from "@/server/notify";
 import { requestPhoneOtp, verifyPhoneOtp } from "@/server/notify/phone";
+import { Field, Panel, StatusDot } from "@/components/ui/page";
 import { PushToggle } from "./push-toggle";
 
 async function savePrefs(fd: FormData) {
@@ -29,42 +30,43 @@ async function verify(fd: FormData) {
   revalidatePath("/settings/notifications");
 }
 
-const input = "field-inline";
 export default async function NotificationSettings() {
   const u = await requireUser();
   const [me] = await db.select({ phone: users.phone, verified: users.phoneVerified }).from(users).where(eq(users.id, u.id));
   const prefs = await getPreferences(db, u.id);
 
   return (
-    <div className="grid gap-4 text-sm lg:grid-cols-2">
-      <section className="space-y-3 rounded-card bg-card p-5 shadow-card">
-        <h2 className="font-medium">Mobile number (for SMS)</h2>
-        {me.phone && <p>{me.phone} · {me.verified ? <span className="text-p-700">verified</span> : <span className="text-s-600">not verified</span>}</p>}
-        <form action={sendCode} className="flex gap-2">
-          <input name="phone" placeholder="+919876543210" required className={input} />
-          <button className="btn btn-ghost btn-sm">Send code</button>
-        </form>
-        {me.phone && !me.verified && (
-          <form action={verify} className="flex gap-2">
-            <input name="code" inputMode="numeric" placeholder="6-digit code" required className={input} />
-            <button className="btn btn-primary btn-sm">Verify</button>
+    <>
+      <Panel title="Mobile number" sub="For SMS and WhatsApp">
+        <div className="grid max-w-xl gap-6">
+          {me.phone && <p>{me.phone} <span className="ml-3"><StatusDot tone={me.verified ? "done" : "wait"}>{me.verified ? "verified" : "not verified"}</StatusDot></span></p>}
+          <form action={sendCode} className="flex flex-wrap items-end gap-4">
+            <Field label="Mobile number" className="min-w-56 flex-1"><input name="phone" placeholder="+919876543210" required className="field font-normal" /></Field>
+            <button className="btn btn-ghost btn-sm">Send code</button>
           </form>
-        )}
-      </section>
+          {me.phone && !me.verified && (
+            <form action={verify} className="flex flex-wrap items-end gap-4">
+              <Field label="Code from the message" className="min-w-56 flex-1"><input name="code" inputMode="numeric" placeholder="6-digit code" required className="field font-normal" /></Field>
+              <button className="btn btn-primary btn-sm">Verify</button>
+            </form>
+          )}
+        </div>
+      </Panel>
 
-      <form action={savePrefs} className="space-y-2 rounded-card bg-card p-5 shadow-card">
-        <h2 className="font-medium">Channels</h2>
-        <label className="flex gap-2"><input name="email" type="checkbox" defaultChecked={prefs.email} />Email</label>
-        <label className="flex gap-2"><input name="sms" type="checkbox" defaultChecked={prefs.sms} />SMS</label>
-        <label className="flex gap-2"><input name="whatsapp" type="checkbox" defaultChecked={prefs.whatsapp} disabled={!me.verified} />WhatsApp</label>
-        <p className="text-muted">WhatsApp is off until you tick it, and only works with a verified mobile number{me.verified ? "" : " (verify yours first)"}. We message that number on WhatsApp, so it must have WhatsApp.</p>
-        <p className="text-muted">Important notices (payouts, payment due or overdue, legal notices) are always sent on every channel you have, except WhatsApp, which needs your tick.</p>
-        <button className="btn btn-ghost btn-sm">Save</button>
-      </form>
+      <Panel title="Channels" sub="Where we reach you">
+        <form action={savePrefs} className="grid max-w-2xl gap-3">
+          <label className="flex items-center gap-3"><input name="email" type="checkbox" defaultChecked={prefs.email} />Email</label>
+          <label className="flex items-center gap-3"><input name="sms" type="checkbox" defaultChecked={prefs.sms} />SMS</label>
+          <label className="flex items-center gap-3"><input name="whatsapp" type="checkbox" defaultChecked={prefs.whatsapp} disabled={!me.verified} />WhatsApp</label>
+          <p className="mt-2 text-muted">WhatsApp is off until you tick it, and only works with a verified mobile number{me.verified ? "" : " (verify yours first)"}. We message that number on WhatsApp, so it must have WhatsApp.</p>
+          <p className="text-muted">Important notices (payouts, payment due or overdue, legal notices) are always sent on every channel you have, except WhatsApp, which needs your tick.</p>
+          <div className="mt-3"><button className="btn btn-primary btn-sm">Save</button></div>
+        </form>
+      </Panel>
 
       <PushToggle />
 
-      <p className="text-muted lg:col-span-2">Looking for past messages? They&apos;re in your <a className="font-semibold text-p-700 underline" href="/notifications">notification inbox</a>.</p>
-    </div>
+      <p className="text-muted">Looking for past messages? They&apos;re in your <a className="m-link" href="/notifications">notification inbox</a>.</p>
+    </>
   );
 }
