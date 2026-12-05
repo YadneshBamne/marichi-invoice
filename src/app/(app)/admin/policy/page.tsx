@@ -44,6 +44,7 @@ export default async function Policy({ searchParams }: { searchParams: Promise<{
       <div className="mb-5"><Notice>{changedCount === 0 ? "Every value is at its built-in default." : `${changedCount} value${changedCount === 1 ? " differs" : "s differ"} from the built-in default.`} {market().tax.name} rates are set by law and cannot be edited here.</Notice></div>
 
       <form action={save} className="space-y-5">
+        <button className="sr-only" tabIndex={-1} aria-hidden="true">Save changes</button>
         {groups.map((g) => (
           <Panel key={g} title={g} flush>
             <ul className="divide-y divide-hair">

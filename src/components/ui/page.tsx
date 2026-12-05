@@ -109,7 +109,7 @@ export function Field({ label, hint, className = "", children }: { label: ReactN
 
 const TONES = { info: "bg-i-100 text-i-500", good: "bg-g-100 text-g-600", warn: "bg-s-100 text-s-600", bad: "bg-r-100 text-r-600" } as const;
 export function Notice({ tone = "info", children }: { tone?: keyof typeof TONES; children: ReactNode }) {
-  return <p className={`rounded-lg px-4 py-3 text-sm ${TONES[tone]}`}>{children}</p>;
+  return <p role={tone === "bad" || tone === "warn" ? "alert" : "status"} className={`rounded-lg px-4 py-3 text-sm ${TONES[tone]}`}>{children}</p>;
 }
 
 export function EmptyState({ icon = "check", title, children }: { icon?: string; title: string; children?: ReactNode }) {
