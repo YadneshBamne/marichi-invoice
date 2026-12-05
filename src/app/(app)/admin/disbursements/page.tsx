@@ -6,8 +6,8 @@ import { disbursements, financingOffers, invoices } from "@/server/db/schema";
 import { requireUser } from "@/server/rbac";
 import { approveDisbursement, fundEscrow, retryDisbursement } from "@/server/disbursements/service";
 import { ACCOUNTS, balance } from "@/server/ledger/accounts";
-import { DataTable, Field, PageHead, Panel, StatusPill } from "@/components/ui/page";
-import { Stat, StatGrid } from "@/components/ui/cards";
+import { DataTable, PageHead, Panel, StatusPill } from "@/components/ui/page";
+import { Stat } from "@/components/ui/cards";
 import { formatMoney, rupeesToPaise } from "@/lib/money";
 import { market } from "@/lib/countries";
 
@@ -43,39 +43,39 @@ export default async function Disbursements() {
   return (
     <>
       <PageHead title="Disbursements" sub="Fund escrow, approve large payouts, and retry failed ones. Money only leaves escrow once the funds are there." />
-      <Panel title="At a glance" sub="Today">
-        <StatGrid>
-          <Stat hero label="Escrow balance" value={formatMoney(escrow)} note="available for payouts" />
-          <Stat label="Awaiting approval" value={String(waiting)} note="second person must approve" tone={waiting ? "warn" : undefined} />
-          <Stat label="Failed" value={String(failed)} note={failed ? "retry or investigate" : "none"} tone={failed ? "bad" : "good"} />
-        </StatGrid>
-      </Panel>
+      <div className="mb-5 grid gap-4 sm:grid-cols-3">
+        <Stat hero label="Escrow balance" value={formatMoney(escrow)} note="available for payouts" />
+        <Stat label="Awaiting approval" value={String(waiting)} note="second person must approve" tone={waiting ? "warn" : undefined} />
+        <Stat label="Failed" value={String(failed)} note={failed ? "retry or investigate" : "none"} tone={failed ? "bad" : "good"} />
+      </div>
 
-      <Panel title="Payouts" sub={`Latest ${rows.length}`} flush>
-        <DataTable rows={rows} rowKey={(r) => r.d.id} empty="No disbursements yet."
-          cols={[
-            { h: "Invoice", cell: ({ inv }) => inv.invoiceNumber },
-            { h: "Amount", align: "right", cell: ({ d }) => formatMoney(d.amount) },
-            { h: "Status", cell: ({ d }) => <span className="flex flex-wrap items-center gap-x-5 gap-y-1"><StatusPill status={d.status} />{d.needsApproval && !d.approvedAt && d.status === "pending" && <StatusPill status="pending" label="needs approval" />}</span> },
-            { h: "Rail", cell: ({ d }) => d.rail ?? <span className="text-faint">–</span> },
-            { h: "Note", cell: ({ d }) => <span className="font-normal text-muted">{d.failureReason ?? ""}</span> },
-            { h: "", align: "right", cell: ({ d }) => (
-              <form action={act} className="inline">
-                <input type="hidden" name="id" value={d.id} />
-                {d.status === "pending" && d.needsApproval && !d.approvedAt && <button name="action" value="approve" className="btn btn-primary btn-sm">Approve</button>}
-                {d.status === "failed" && <button name="action" value="retry" className="btn btn-ghost btn-sm">Retry</button>}
-              </form>
-            ) },
-          ]} />
-      </Panel>
+      <div className="grid gap-5 xl:grid-cols-[1fr_20rem]">
+        <Panel title="Payouts" sub={`Latest ${rows.length}`} flush>
+          <DataTable rows={rows} rowKey={(r) => r.d.id} empty="No disbursements yet."
+            cols={[
+              { h: "Invoice", cell: ({ inv }) => inv.invoiceNumber },
+              { h: "Amount", align: "right", cell: ({ d }) => formatMoney(d.amount) },
+              { h: "Status", cell: ({ d }) => <span className="flex flex-wrap items-center gap-1.5"><StatusPill status={d.status} />{d.needsApproval && !d.approvedAt && d.status === "pending" && <StatusPill status="pending" label="needs approval" />}</span> },
+              { h: "Rail", cell: ({ d }) => d.rail ?? <span className="text-faint">–</span> },
+              { h: "Note", cell: ({ d }) => <span className="text-muted">{d.failureReason ?? ""}</span> },
+              { h: "", align: "right", cell: ({ d }) => (
+                <form action={act} className="inline">
+                  <input type="hidden" name="id" value={d.id} />
+                  {d.status === "pending" && d.needsApproval && !d.approvedAt && <button name="action" value="approve" className="btn btn-primary btn-sm">Approve</button>}
+                  {d.status === "failed" && <button name="action" value="retry" className="btn btn-ghost btn-sm">Retry</button>}
+                </form>
+              ) },
+            ]} />
+        </Panel>
 
-      <Panel title="Fund escrow" sub="Record money moved into the escrow account.">
-        <form action={fund} className="grid max-w-md gap-6">
-          <input type="hidden" name="ref" value={crypto.randomUUID()} />
-          <Field label={`Amount (${market().currency.symbol})`}><input name="amount" inputMode="decimal" placeholder="e.g. 10,00,000" required className="field font-normal" /></Field>
-          <button className="btn btn-primary justify-self-start">Record funding</button>
-        </form>
-      </Panel>
+        <Panel title="Fund escrow" sub="Record money moved into the escrow account.">
+          <form action={fund} className="space-y-3">
+            <input type="hidden" name="ref" value={crypto.randomUUID()} />
+            <label className="block text-sm font-medium">Amount ({market().currency.symbol})<input name="amount" inputMode="decimal" placeholder="e.g. 10,00,000" required className="field font-normal" /></label>
+            <button className="btn btn-primary w-full">Record funding</button>
+          </form>
+        </Panel>
+      </div>
     </>
   );
 }

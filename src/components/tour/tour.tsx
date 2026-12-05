@@ -9,7 +9,7 @@ const PAD = 6;
 const GAP = 14;
 type Rect = { top: number; left: number; width: number; height: number };
 
-/** First element with this data-tour id that is actually visible. */
+/** First element with this data-tour id that is actually visible (the sidebar exists twice: desktop rail and mobile drawer). */
 function findTarget(id: string): HTMLElement | null {
   for (const el of document.querySelectorAll<HTMLElement>(`[data-tour="${id}"]`)) {
     const r = el.getBoundingClientRect();
@@ -30,7 +30,6 @@ export function Tour({ role, firstName, autoStart, open, onOpen, onClose }: { ro
   const card = useRef<HTMLDivElement>(null);
   const dir = useRef(1);
   const started = useRef(false);
-  const menuOpen = useRef(false); // whether the full-screen menu is open for the current step
   const step = steps[i];
   const isHome = path === "/dashboard" || path === "/admin";
 
@@ -41,13 +40,9 @@ export function Tour({ role, firstName, autoStart, open, onOpen, onClose }: { ro
     return () => clearTimeout(t);
   }, [autoStart, isHome, onOpen]);
 
-  // Opening starts from the first step (adjusted while rendering, not in an effect).
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) { setWasOpen(open); if (open) { setI(0); setRect(null); } }
-  useEffect(() => { if (open) dir.current = 1; }, [open]);
+  useEffect(() => { if (open) { dir.current = 1; setI(0); setRect(null); } }, [open]);
 
   const finish = useCallback((to?: string) => {
-    menuOpen.current = false;
     window.dispatchEvent(new CustomEvent("shell:nav", { detail: false }));
     completeTour().catch(() => { /* not persisted: it may show again, which is harmless */ });
     onClose();
@@ -59,13 +54,12 @@ export function Tour({ role, firstName, autoStart, open, onOpen, onClose }: { ro
     setI((x) => { const n = x + d; return n < 0 ? 0 : n; });
   }, []);
 
-  // Resolve the current step: open the full-screen menu for steps that point at something in it, find and frame the target, skip optional steps that are absent.
+  // Resolve the current step: open the mobile drawer if needed, find and frame the target, skip optional steps that are absent.
   useEffect(() => {
     if (!open) return;
     if (i >= steps.length) { finish(); return; }
-    const wait = step.nav && !menuOpen.current; // the menu takes a moment to wipe open
-    menuOpen.current = Boolean(step.nav);
-    window.dispatchEvent(new CustomEvent("shell:nav", { detail: Boolean(step.nav) }));
+    const mobile = window.matchMedia("(max-width: 1023px)").matches;
+    window.dispatchEvent(new CustomEvent("shell:nav", { detail: Boolean(step.nav && mobile) }));
     const t = setTimeout(() => {
       if (!step.target) { setRect(null); return; }
       const el = findTarget(step.target);
@@ -76,18 +70,19 @@ export function Tour({ role, firstName, autoStart, open, onOpen, onClose }: { ro
       }
       el.scrollIntoView({ block: "center", inline: "nearest" });
       requestAnimationFrame(() => setRect(rectOf(el)));
-    }, wait ? 800 : 60);
+    }, step.nav && mobile ? 360 : 60);
     return () => clearTimeout(t);
   }, [open, i, step, steps.length, finish, go]);
 
   // Keep the frame glued to the target on resize/scroll.
   useEffect(() => {
-    if (!open) return;
-    const re = () => { const el = step?.target ? findTarget(step.target) : null; if (el) setRect(rectOf(el)); setVp({ w: window.innerWidth, h: window.innerHeight }); };
-    const first = requestAnimationFrame(re);
+    if (!open || !step?.target) return;
+    const re = () => { const el = findTarget(step.target!); if (el) setRect(rectOf(el)); setVp({ w: window.innerWidth, h: window.innerHeight }); };
+    re();
     window.addEventListener("resize", re); window.addEventListener("scroll", re, true);
-    return () => { cancelAnimationFrame(first); window.removeEventListener("resize", re); window.removeEventListener("scroll", re, true); };
+    return () => { window.removeEventListener("resize", re); window.removeEventListener("scroll", re, true); };
   }, [open, step]);
+  useEffect(() => { if (open) setVp({ w: window.innerWidth, h: window.innerHeight }); }, [open]);
 
   useLayoutEffect(() => { if (open && card.current) setSize({ w: card.current.offsetWidth, h: card.current.offsetHeight }); }, [open, i, vp.w]);
   useEffect(() => { if (open) card.current?.focus(); }, [open, i]);
@@ -130,30 +125,30 @@ export function Tour({ role, firstName, autoStart, open, onOpen, onClose }: { ro
       {/* Blocks clicks on the page behind. Without a target it also dims the screen. */}
       <div className={`absolute inset-0 ${rect ? "" : "bg-p-950/60 anim-in"}`} />
       {rect && (
-        <div aria-hidden className="pointer-events-none absolute transition-all duration-300 ease-out"
-          style={{ top: rect.top - PAD, left: rect.left - PAD, width: rect.width + PAD * 2, height: rect.height + PAD * 2, background: "rgb(255 255 255 / .09)", boxShadow: "0 0 0 9999px rgb(11 11 11 / .62), 0 0 0 2px var(--color-p-600)" }} />
+        <div aria-hidden className="pointer-events-none absolute rounded-lg transition-all duration-300 ease-out"
+          style={{ top: rect.top - PAD, left: rect.left - PAD, width: rect.width + PAD * 2, height: rect.height + PAD * 2, background: "rgb(255 255 255 / .09)", boxShadow: "0 0 0 9999px rgb(10 30 22 / .62), 0 0 0 2px var(--color-s-500)" }} />
       )}
       <div ref={card} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-live="polite" key={step.id}
-        className="anim-pop absolute w-[min(380px,calc(100vw-1rem))] overflow-hidden bg-page text-ink shadow-pop outline-none transition-[top,left] duration-300 sm:w-[380px]" style={pos}>
-        <div className="h-1 bg-hair"><div className="h-full bg-p-600 transition-all duration-300" style={{ width: `${((i + 1) / steps.length) * 100}%` }} /></div>
+        className="anim-pop absolute w-[min(380px,calc(100vw-1rem))] overflow-hidden rounded-panel bg-card shadow-pop outline-none transition-[top,left] duration-300 sm:w-[380px]" style={pos}>
+        <div className="h-1 bg-panel"><div className="h-full bg-s-500 transition-all duration-300" style={{ width: `${((i + 1) / steps.length) * 100}%` }} /></div>
         <div className="p-5">
           <div className="flex items-center justify-between">
-            <span className="t-label text-faint">Step {i + 1} of {steps.length}</span>
-            <button onClick={() => finish()} aria-label="Close tour" className="-m-1 grid h-7 w-7 place-items-center text-faint hover:text-ink"><Icon name="close" className="h-4 w-4" /></button>
+            <span className="text-[11.5px] font-semibold tracking-[.08em] text-faint uppercase">Step {i + 1} of {steps.length}</span>
+            <button onClick={() => finish()} aria-label="Close tour" className="-m-1 grid h-7 w-7 place-items-center rounded-md text-faint hover:bg-panel hover:text-ink"><Icon name="close" className="h-4 w-4" /></button>
           </div>
-          <h2 id="tour-title" className="t-title mt-2">{step.title}</h2>
-          <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{step.body}</p>
+          <h2 id="tour-title" className="mt-2 text-[19px] font-semibold tracking-tight">{step.title}</h2>
+          <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{step.body}</p>
           {step.flow && (
             <ol className="mt-3 space-y-2">
               {step.flow.map((f, n) => (
                 <li key={f} className="flex items-start gap-3 text-[13.5px]">
-                  <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full border border-ink text-[11px] font-bold">{n + 1}</span>{f}
+                  <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-p-100 text-[11px] font-bold text-p-700">{n + 1}</span>{f}
                 </li>
               ))}
             </ol>
           )}
           <div className="mt-5 flex items-center justify-between gap-2">
-            <button onClick={() => finish()} className="m-link text-sm font-medium text-muted">Skip tour</button>
+            <button onClick={() => finish()} className="text-sm font-medium text-muted underline-offset-2 hover:text-ink hover:underline">Skip tour</button>
             <div className="flex gap-2">
               {i > 0 && <button onClick={() => go(-1)} className="btn btn-ghost btn-sm">Back</button>}
               {last && step.cta && <button onClick={() => finish(step.cta!.href)} className="btn btn-ghost btn-sm">{step.cta.label}</button>}

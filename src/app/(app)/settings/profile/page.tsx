@@ -4,8 +4,7 @@ import { z } from "zod";
 import { db } from "@/server/db/client";
 import { users } from "@/server/db/schema";
 import { requireUser } from "@/server/rbac";
-import { Pill } from "@/components/ui/cards";
-import { Field, KV, Panel, StatusDot } from "@/components/ui/page";
+import { Card, Pill } from "@/components/ui/cards";
 import { ROLE_META } from "@/components/shell/nav";
 
 export const metadata = { title: "Profile" };
@@ -23,21 +22,23 @@ export default async function Profile() {
   const [me] = await db.select({ phone: users.phone, verified: users.phoneVerified, created: users.createdAt }).from(users).where(eq(users.id, u.id));
   const meta = ROLE_META[u.role] ?? ROLE_META.seller;
   return (
-    <>
-      <Panel title="Your details">
-        <form action={save} className="grid max-w-xl gap-6">
-          <Field label="Full name"><input name="name" defaultValue={u.name} required minLength={2} className="field font-normal" /></Field>
-          <Field label="Email" hint="Your sign-in email can't be changed here. Contact support if it needs to change."><input value={u.email} readOnly className="field font-normal text-muted" /></Field>
-          <div><button className="btn btn-primary">Save changes</button></div>
+    <div className="grid gap-4 lg:grid-cols-3">
+      <Card title="Your details" className="lg:col-span-2">
+        <form action={save} className="space-y-4 text-sm">
+          <label className="block font-medium">Full name<input name="name" defaultValue={u.name} required minLength={2} className="field font-normal" /></label>
+          <label className="block font-medium">Email<input value={u.email} readOnly className="field bg-page font-normal text-muted" /></label>
+          <p className="-mt-2 text-xs text-muted">Your sign-in email can&apos;t be changed here. Contact support if it needs to change.</p>
+          <button className="btn btn-primary">Save changes</button>
         </form>
-      </Panel>
-      <Panel title="Account" sub="Add or verify your mobile number under Notifications.">
-        <KV rows={[
-          ["Account type", <Pill key="r">{meta.label}</Pill>],
-          ["Mobile", me.phone ? <span key="m" className="inline-flex flex-wrap items-center gap-x-4 gap-y-1">{me.phone} <StatusDot tone={me.verified ? "done" : "wait"}>{me.verified ? "Verified" : "Unverified"}</StatusDot></span> : <span key="m" className="text-faint">Not added</span>],
-          ["Member since", me.created.toLocaleDateString("en-IN", { dateStyle: "medium" })],
-        ]} />
-      </Panel>
-    </>
+      </Card>
+      <Card title="Account">
+        <dl className="space-y-3 text-sm">
+          <div className="flex items-center justify-between"><dt className="text-muted">Account type</dt><dd><Pill tone="good">{meta.label}</Pill></dd></div>
+          <div className="flex items-center justify-between"><dt className="text-muted">Mobile</dt><dd>{me.phone ? <>{me.phone} {me.verified ? <Pill tone="good">Verified</Pill> : <Pill tone="warn">Unverified</Pill>}</> : <span className="text-faint">Not added</span>}</dd></div>
+          <div className="flex items-center justify-between"><dt className="text-muted">Member since</dt><dd>{me.created.toLocaleDateString("en-IN", { dateStyle: "medium" })}</dd></div>
+        </dl>
+        <p className="mt-4 text-xs text-muted">Add or verify your mobile number under Notifications.</p>
+      </Card>
+    </div>
   );
 }

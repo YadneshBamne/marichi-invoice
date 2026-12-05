@@ -12,9 +12,9 @@ function Form() {
   const [pending, setPending] = useState(false);
   const [err, setErr] = useState("");
 
-  if (!token) return <Alert>This reset link is invalid or incomplete. <Link className="m-link" href="/forgot-password">Request a new one</Link>.</Alert>;
+  if (!token) return <Alert>This reset link is invalid or incomplete. <Link className="font-semibold underline" href="/forgot-password">Request a new one</Link>.</Alert>;
   if (done) return (
-    <div className="grid gap-5">
+    <div className="space-y-4">
       <Alert tone="good">Your password has been changed. You can log in with it now.</Alert>
       <Link href="/login" className="btn btn-primary w-full">Go to log in</Link>
     </div>
@@ -31,10 +31,10 @@ function Form() {
     setDone(true);
   }
   return (
-    <form onSubmit={onSubmit} className="grid gap-6">
+    <form onSubmit={onSubmit} className="space-y-4">
       <PasswordInput label="New password" name="next" required minLength={10} autoComplete="new-password" autoFocus />
       <PasswordInput label="Confirm new password" name="confirm" required minLength={10} autoComplete="new-password" />
-      <p className="text-[13px] text-muted">At least 10 characters. You&apos;ll be signed out of every device.</p>
+      <p className="text-xs text-muted">At least 10 characters. You&apos;ll be signed out of every device.</p>
       {err && <Alert>{err}</Alert>}
       <SubmitButton pending={pending}>{pending ? "Saving" : "Set new password"}</SubmitButton>
     </form>
@@ -43,7 +43,7 @@ function Form() {
 
 export default function Reset() {
   return (
-    <AuthLayout title="Choose a new password" footer={<Link className="m-link" href="/login">Back to log in</Link>}>
+    <AuthLayout title="Choose a new password" footer={<Link className="font-semibold text-p-700 hover:underline" href="/login">Back to log in</Link>}>
       <Suspense><Form /></Suspense>
     </AuthLayout>
   );

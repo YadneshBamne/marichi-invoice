@@ -35,9 +35,7 @@ export function PendingForms() {
     return () => { document.removeEventListener("submit", submit, true); document.removeEventListener("click", click, true); };
   }, []);
 
-  // Navigation finished: the path changed, so the bar goes away (adjusted while rendering, not in an effect).
-  const [seen, setSeen] = useState(path);
-  if (seen !== path) { setSeen(path); setBar(false); }
+  useEffect(() => { setBar(false); }, [path]); // navigation finished
   useEffect(() => { if (!bar) return; const t = setTimeout(() => setBar(false), 15_000); return () => clearTimeout(t); }, [bar]);
 
   return bar ? <div aria-hidden className="nav-bar fixed top-0 left-0 z-[120] h-[3px] bg-p-600" /> : null;

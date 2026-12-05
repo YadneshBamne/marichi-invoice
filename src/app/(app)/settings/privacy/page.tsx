@@ -25,11 +25,11 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
   const mine = await myRequests(db, u.id);
   const p = market().privacy;
   return (
-    <>
-      {q.ok && <div className="mb-4"><Notice tone="good">{q.ok}</Notice></div>}
-      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
+    <div className="space-y-5 text-sm">
+      {q.ok && <Notice tone="good">{q.ok}</Notice>}
+      {q.error && <Notice tone="bad">{q.error}</Notice>}
       <Panel title="Your data" sub={`Under ${p.law} you can see what we hold about you and ask us to change or delete it.`}>
-        <form action={ask} className="grid max-w-xl gap-6">
+        <form action={ask} className="grid gap-3 sm:max-w-xl">
           <Field label="What would you like?">
             <select name="kind" className="field" defaultValue="access">
               {Object.entries(KINDS).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
@@ -40,7 +40,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
           </Field>
           <div><button className="btn btn-primary btn-sm">Send request</button></div>
         </form>
-        <ul className="mt-8 max-w-3xl list-disc space-y-1.5 pl-5 text-muted">
+        <ul className="mt-4 list-disc space-y-1 pl-5 text-muted">
           <li>A copy of your data is ready straight away. Everything else we answer within {PRIVACY.responseDays} days.</li>
           <li>{keptNote()}</li>
           <li>If you are the only owner of a company with open financing, we cannot close your account until that is finished.</li>
@@ -48,13 +48,13 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
         </ul>
       </Panel>
       <Panel title="Your requests" flush>
-        {mine.length === 0 ? <p className="dt-empty">You have not made any requests.</p> : (
-          <ul className="rows">
-            {mine.map((r, i) => (
-              <li key={r.id} data-reveal="row" style={{ "--i": i } as React.CSSProperties} className="flex flex-wrap items-start justify-between gap-3 py-4 pr-[var(--space-1)] pl-[var(--space-1)] md:pl-[var(--space-4)]">
+        {mine.length === 0 ? <p className="p-5 text-muted">You have not made any requests.</p> : (
+          <ul className="divide-y divide-hair">
+            {mine.map((r) => (
+              <li key={r.id} className="flex flex-wrap items-start justify-between gap-3 p-4">
                 <div>
-                  <p className="font-semibold">{KINDS[r.kind as keyof typeof KINDS] ?? r.kind}</p>
-                  <p className="text-[13px] text-muted">Asked {r.createdAt.toLocaleDateString("en-IN")}{r.status === "received" ? `, answer due ${r.dueAt.toLocaleDateString("en-IN")}` : ""}</p>
+                  <p className="font-medium">{KINDS[r.kind as keyof typeof KINDS] ?? r.kind}</p>
+                  <p className="text-xs text-muted">Asked {r.createdAt.toLocaleDateString("en-IN")}{r.status === "received" ? `, answer due ${r.dueAt.toLocaleDateString("en-IN")}` : ""}</p>
                   {r.resolution && <p className="mt-1 max-w-prose text-muted">{r.resolution}</p>}
                 </div>
                 <div className="flex flex-col items-end gap-2">
@@ -66,6 +66,6 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
           </ul>
         )}
       </Panel>
-    </>
+    </div>
   );
 }

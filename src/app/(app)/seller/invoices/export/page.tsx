@@ -11,7 +11,7 @@ import { gateway } from "@/server/integrations/gateway";
 import { sendForConfirmation } from "@/server/confirmations/service";
 import { scanInvoice } from "@/server/fraud/engine";
 import { putDocument } from "@/server/vault";
-import { DataTable, EmptyState, Field, KV, Notice, PageHead, Panel, StatusPill } from "@/components/ui/page";
+import { DataTable, EmptyState, Field, Notice, PageHead, Panel, StatusPill } from "@/components/ui/page";
 import { formatMoney, formatMinor, rupeesToPaise } from "@/lib/money";
 
 export const metadata = { title: "Export invoices" };
@@ -64,42 +64,44 @@ export default async function ExportInvoices({ searchParams }: { searchParams: P
   return (
     <>
       <PageHead back={{ href: "/seller/invoices", label: "Invoices" }} title="Export invoices" sub="Finance invoices raised on overseas buyers. We lock the exchange rate when you upload and advance rupees against it." />
-      {q.ok && <div className="mb-6"><Notice tone="good">{q.ok}</Notice></div>}
-      {q.error && <div className="mb-6"><Notice tone="bad">{q.error}</Notice></div>}
-      {overseas.length === 0 ? (
-        <EmptyState icon="globe" title="Add an overseas buyer first">Under Buyers, add the buyer&apos;s country and tax number. They verify their company on MarichiInvoice, and then you can raise invoices on them.</EmptyState>
-      ) : (
-        <Panel title="New export invoice">
-          <form action={upload} className="grid max-w-3xl gap-x-8 gap-y-6 sm:grid-cols-2">
-            <Field label="Overseas buyer" className="sm:col-span-2"><select name="buyerId" required className={input}>{overseas.map((b) => <option key={b.id} value={b.id}>{b.name} ({b.country})</option>)}</select></Field>
-            <Field label="Invoice number"><input name="invoiceNumber" required className={input} /></Field>
-            <Field label="PO reference"><input name="poReference" className={input} /></Field>
-            <Field label="Currency"><select name="currency" className={input}>{CROSS.currencies.map((c) => <option key={c}>{c}</option>)}</select></Field>
-            <Field label="Invoice amount (in that currency)"><input name="amount" inputMode="decimal" required placeholder="12,000.00" className={input} /></Field>
-            <Field label="Invoice date"><input name="invoiceDate" type="date" required className={input} /></Field>
-            <Field label="Due date"><input name="dueDate" type="date" required className={input} /></Field>
-            <Field label="Shipping bill number" hint="For goods."><input name="shippingBill" className={input} /></Field>
-            <Field label="Purpose code" hint="For services, for example P0802."><input name="purposeCode" className={`${input} uppercase`} /></Field>
-            <Field label="Invoice file" className="sm:col-span-2"><input name="file" type="file" required accept="application/pdf,image/*" className={input} /></Field>
-            <div className="sm:col-span-2"><button className="btn btn-primary">Upload export invoice</button></div>
-          </form>
+      {q.ok && <div className="mb-4"><Notice tone="good">{q.ok}</Notice></div>}
+      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
+      <div className="mb-5 grid gap-5 xl:grid-cols-[1fr_22rem]">
+        {overseas.length === 0 ? (
+          <EmptyState icon="globe" title="Add an overseas buyer first">Under Buyers, add the buyer&apos;s country and tax number. They verify their company on MarichiInvoice, and then you can raise invoices on them.</EmptyState>
+        ) : (
+          <Panel title="New export invoice">
+            <form action={upload} className="grid gap-4 sm:grid-cols-2">
+              <Field label="Overseas buyer" className="sm:col-span-2"><select name="buyerId" required className={input}>{overseas.map((b) => <option key={b.id} value={b.id}>{b.name} ({b.country})</option>)}</select></Field>
+              <Field label="Invoice number"><input name="invoiceNumber" required className={input} /></Field>
+              <Field label="PO reference"><input name="poReference" className={input} /></Field>
+              <Field label="Currency"><select name="currency" className={input}>{CROSS.currencies.map((c) => <option key={c}>{c}</option>)}</select></Field>
+              <Field label="Invoice amount (in that currency)"><input name="amount" inputMode="decimal" required placeholder="12,000.00" className={input} /></Field>
+              <Field label="Invoice date"><input name="invoiceDate" type="date" required className={input} /></Field>
+              <Field label="Due date"><input name="dueDate" type="date" required className={input} /></Field>
+              <Field label="Shipping bill number" hint="For goods."><input name="shippingBill" className={input} /></Field>
+              <Field label="Purpose code" hint="For services, for example P0802."><input name="purposeCode" className={`${input} uppercase`} /></Field>
+              <Field label="Invoice file" className="sm:col-span-2"><input name="file" type="file" required accept="application/pdf,image/*" className={input} /></Field>
+              <button className="btn btn-primary sm:col-span-2">Upload export invoice</button>
+            </form>
+          </Panel>
+        )}
+        <Panel title="Rates we would lock today" sub={`${CROSS.fxBufferBps / 100}% below the market rate, as a safety margin.`}>
+          <ul className="space-y-1.5 text-sm">
+            {rates.map((r) => <li key={r.c} className="flex justify-between"><span className="text-muted">1 {r.c}</span><span className="font-medium">{r.lockedMicro ? `₹${(Number(r.lockedMicro) / 1_000_000).toFixed(2)}` : "unavailable"}</span></li>)}
+          </ul>
+          <p className="mt-3 text-xs text-muted">Export invoices are advanced {CROSS.advanceCutBps / 100} points less than a similar domestic invoice and priced {CROSS.riskPremiumBps / 100} points a year higher. A credit analyst reviews overseas buyers.</p>
         </Panel>
-      )}
-      <Panel title="Rates we would lock today" sub={`${CROSS.fxBufferBps / 100}% below the market rate, as a safety margin.`}>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <KV rows={rates.map((r) => [`1 ${r.c}`, r.lockedMicro ? `₹${(Number(r.lockedMicro) / 1_000_000).toFixed(2)}` : "unavailable"] as [string, string])} />
-          <p className="max-w-[52ch] text-[14px] text-muted">Export invoices are advanced {CROSS.advanceCutBps / 100} points less than a similar domestic invoice and priced {CROSS.riskPremiumBps / 100} points a year higher. A credit analyst reviews overseas buyers.</p>
-        </div>
-      </Panel>
+      </div>
       <Panel title="Your export invoices" flush>
         <DataTable rows={exports} rowKey={(i) => i.id} empty="No export invoices yet."
           cols={[
             { h: "No.", cell: (i) => i.invoiceNumber },
             { h: "Invoice", align: "right", cell: (i) => formatMinor(i.foreignAmount ?? 0n, i.currency) },
-            { h: "In rupees", align: "right", cell: (i) => <>{formatMoney(i.amount)}<span className="block text-[13px] font-normal text-muted">at ₹{(Number(i.fxRateMicro ?? 0n) / 1_000_000).toFixed(4)}</span></> },
+            { h: "In rupees", align: "right", cell: (i) => <>{formatMoney(i.amount)}<span className="block text-xs font-normal text-muted">at ₹{(Number(i.fxRateMicro ?? 0n) / 1_000_000).toFixed(4)}</span></> },
             { h: "Due", cell: (i) => i.dueDate },
             { h: "Status", cell: (i) => <StatusPill status={i.status} /> },
-            { h: "Offers", cell: () => <a className="m-link" href="/seller/invoices">Answer offers</a> },
+            { h: "Offers", cell: () => <a className="font-semibold text-p-700 underline" href="/seller/invoices">Answer offers</a> },
           ]} />
       </Panel>
     </>

@@ -1,9 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { Pill } from "@/components/ui/cards";
-import { Alert } from "@/components/ui/forms";
-import { Field, Panel, StatusDot } from "@/components/ui/page";
+import { Card, Pill } from "@/components/ui/cards";
 
 type Sess = { id: string; token: string; userAgent?: string | null; ipAddress?: string | null; createdAt: Date | string };
 
@@ -46,44 +44,45 @@ export function SecurityPanels() {
   const revoke = async (token: string) => { await authClient.revokeSession({ token }); load(); };
 
   return (
-    <>
-      {msg && <div className="mb-4"><Alert tone={msg.ok ? "good" : "bad"}>{msg.text}</Alert></div>}
+    <div className="grid gap-4 lg:grid-cols-2">
+      {msg && <p role="status" className={`anim-pop rounded-lg px-4 py-3 text-sm lg:col-span-2 ${msg.ok ? "bg-g-100 text-g-600" : "bg-r-100 text-r-600"}`}>{msg.text}</p>}
 
-      <Panel title="Change password">
-        <form onSubmit={changePassword} className="grid max-w-xl gap-6">
-          <Field label="Current password"><input name="current" type="password" required autoComplete="current-password" className="field font-normal" /></Field>
-          <Field label="New password" hint="At least 10 characters. Changing it signs you out everywhere else."><input name="next" type="password" required minLength={10} autoComplete="new-password" className="field font-normal" /></Field>
-          <Field label="Confirm new password"><input name="confirm" type="password" required minLength={10} autoComplete="new-password" className="field font-normal" /></Field>
-          <div><button className="btn btn-primary">Update password</button></div>
+      <Card title="Change password">
+        <form onSubmit={changePassword} className="space-y-3 text-sm">
+          <label className="block font-medium">Current password<input name="current" type="password" required autoComplete="current-password" className="field font-normal" /></label>
+          <label className="block font-medium">New password<input name="next" type="password" required minLength={10} autoComplete="new-password" className="field font-normal" /></label>
+          <label className="block font-medium">Confirm new password<input name="confirm" type="password" required minLength={10} autoComplete="new-password" className="field font-normal" /></label>
+          <p className="text-xs text-muted">At least 10 characters. Changing it signs you out everywhere else.</p>
+          <button className="btn btn-primary">Update password</button>
         </form>
-      </Panel>
+      </Card>
 
-      <Panel title="Two-factor authentication" action={<StatusDot tone="done">Enabled</StatusDot>}>
-        <p className="max-w-xl text-muted">Required on every account. Each sign-in asks for a code from your authenticator app.</p>
-        <form onSubmit={regenerate} className="mt-8 grid max-w-xl gap-4">
-          <p className="t-label">Backup codes</p>
-          <p className="text-[13px] text-muted">Use a backup code if you lose your phone. Generating new codes cancels the old ones.</p>
-          <div className="flex flex-wrap items-end gap-4"><Field label="Your password" className="min-w-56 flex-1"><input name="password" type="password" required placeholder="Confirm your password" autoComplete="current-password" className="field font-normal" /></Field><button className="btn btn-ghost btn-sm">Generate</button></div>
+      <Card title="Two-factor authentication" action={<Pill tone="good">Enabled</Pill>}>
+        <p className="text-sm text-muted">Required on every account. Each sign-in asks for a code from your authenticator app.</p>
+        <form onSubmit={regenerate} className="mt-4 space-y-3 border-t border-hair pt-4 text-sm">
+          <p className="font-medium">Backup codes</p>
+          <p className="text-xs text-muted">Use a backup code if you lose your phone. Generating new codes cancels the old ones.</p>
+          <div className="flex gap-2"><input name="password" type="password" required placeholder="Confirm your password" autoComplete="current-password" className="field-inline min-w-0 flex-1" /><button className="btn btn-ghost btn-sm">Generate</button></div>
         </form>
         {codes && (
-          <div className="anim-pop m-surface mt-6 max-w-xl p-5">
-            <p className="t-label">Save these now. They are shown once.</p>
-            <pre className="mt-3 font-mono text-sm leading-6">{codes.join("\n")}</pre>
+          <div className="anim-pop mt-3 rounded-lg bg-page p-3">
+            <p className="text-xs font-semibold text-muted">Save these now. They are shown once.</p>
+            <pre className="mt-2 font-mono text-sm leading-6">{codes.join("\n")}</pre>
           </div>
         )}
-      </Panel>
+      </Card>
 
-      <Panel title="Active sessions" action={sessions.length > 1 ? <button className="btn btn-ghost btn-sm" onClick={async () => { await authClient.revokeOtherSessions(); load(); }}>Sign out other devices</button> : null}>
-        <ul className="rows">
-          {sessions.length === 0 && <li className="py-4 text-muted">Loading…</li>}
+      <Card title="Active sessions" className="lg:col-span-2" action={sessions.length > 1 ? <button className="btn btn-ghost btn-sm" onClick={async () => { await authClient.revokeOtherSessions(); load(); }}>Sign out other devices</button> : null}>
+        <ul className="divide-y divide-hair text-sm">
+          {sessions.length === 0 && <li className="py-3 text-muted">Loading…</li>}
           {sessions.map((s) => (
-            <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
-              <span><b>{device(s.userAgent)}</b>{s.token === current && <span className="ml-3"><Pill>This device</Pill></span>}<span className="block text-[13px] text-muted">{s.ipAddress ?? "Unknown IP"} · signed in {new Date(s.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</span></span>
+            <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+              <span><b>{device(s.userAgent)}</b>{s.token === current && <span className="pill ml-2 bg-g-100 text-g-600">This device</span>}<span className="block text-xs text-muted">{s.ipAddress ?? "Unknown IP"} · signed in {new Date(s.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</span></span>
               {s.token !== current && <button className="btn btn-ghost btn-sm" onClick={() => revoke(s.token)}>Sign out</button>}
             </li>
           ))}
         </ul>
-      </Panel>
-    </>
+      </Card>
+    </div>
   );
 }

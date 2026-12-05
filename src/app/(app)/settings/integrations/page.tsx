@@ -8,8 +8,6 @@ import { AccountingPanel } from "./accounting";
 import { revokeKey, testEndpoint, toggleEndpoint } from "./actions";
 
 export const metadata = { title: "Integrations" };
-// The form sits above a flush table, so it takes the table's left inset.
-const FORM_PAD = "pb-8 pr-[var(--space-1)] pl-[var(--space-1)] md:pl-[var(--space-4)]";
 const when = (d: Date | null) => (d ? d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "never");
 
 const CURL_READ = `# your invoices
@@ -40,14 +38,14 @@ export default async function Integrations({ searchParams }: { searchParams: Pro
   const [keys, endpoints, deliveries] = await Promise.all([listApiKeys(db, u.businessId!), listEndpoints(db, u.businessId!), recentDeliveries(db, u.businessId!)]);
 
   return (
-    <>
-      {q.ok && <div className="mb-4"><Notice tone="good">{q.ok}</Notice></div>}
-      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
-      {!owner && <div className="mb-4"><Notice tone="warn">Only the company owner can create keys or webhooks. You can see what is set up.</Notice></div>}
+    <div className="space-y-5">
+      {q.ok && <Notice tone="good">{q.ok}</Notice>}
+      {q.error && <Notice tone="bad">{q.error}</Notice>}
+      {!owner && <Notice tone="warn">Only the company owner can create keys or webhooks. You can see what is set up.</Notice>}
       {seller && <AccountingPanel businessId={u.businessId!} owner={owner} />}
 
       <Panel title="API keys" sub={`Let your accounting system or a script read your invoices${seller ? " and raise new ones" : " and answer them"}. A key works for this company only.`} flush={keys.length > 0}>
-        {owner && <div className={keys.length ? FORM_PAD : ""}><NewKeyForm /></div>}
+        {owner && <div className={keys.length ? "border-b border-hair p-5 sm:p-6" : ""}><NewKeyForm /></div>}
         {keys.length > 0 && (
           <DataTable rows={keys} rowKey={(k) => k.id}
             cols={[
@@ -61,7 +59,7 @@ export default async function Integrations({ searchParams }: { searchParams: Pro
       </Panel>
 
       <Panel title="Webhooks" sub="We call your address when something changes: an offer is ready, money is paid out, an invoice is paid or overdue. Each call is signed." flush={endpoints.length > 0}>
-        {owner && <div className={endpoints.length ? FORM_PAD : ""}><NewEndpointForm /></div>}
+        {owner && <div className={endpoints.length ? "border-b border-hair p-5 sm:p-6" : ""}><NewEndpointForm /></div>}
         {endpoints.length > 0 && (
           <DataTable rows={endpoints} rowKey={(e) => e.id}
             cols={[
@@ -92,16 +90,16 @@ export default async function Integrations({ searchParams }: { searchParams: Pro
       )}
 
       <Panel title="Using the API" sub="Plain JSON over HTTPS. Amounts are rupees as text, for example 118000.00.">
-        <div className="grid max-w-3xl gap-6">
-          {seller && <p>Prefer a spreadsheet? <a className="m-link" href="/seller/invoices/import">Import invoices from a CSV file</a>, with the exports Tally, Zoho Books and Excel produce.</p>}
-          <pre className="m-surface overflow-x-auto p-5 text-[13px] leading-relaxed">{CURL_READ + (seller ? CURL_WRITE : CURL_BUYER)}</pre>
+        <div className="space-y-4 text-sm">
+          {seller && <p>Prefer a spreadsheet? <a className="font-semibold text-p-700 underline" href="/seller/invoices/import">Import invoices from a CSV file</a>, with the exports Tally, Zoho Books and Excel produce.</p>}
+          <pre className="overflow-x-auto rounded-lg bg-panel p-4 text-xs leading-relaxed">{CURL_READ + (seller ? CURL_WRITE : CURL_BUYER)}</pre>
           <div>
-            <p className="t-title">Checking a webhook</p>
+            <p className="font-semibold">Checking a webhook</p>
             <p className="mt-1 text-muted">Each call carries <code>x-marichi-signature: t=&lt;time&gt;,v1=&lt;hash&gt;</code>. Compute HMAC-SHA256 of <code>&lt;time&gt;.&lt;raw body&gt;</code> with your signing secret, compare it to <code>v1</code>, and reject calls older than five minutes. Answer with any 2xx to confirm; an event is not sent again after a 2xx.</p>
           </div>
           <p className="text-muted">Limits: 120 requests a minute per key. Errors come back as an <code>error</code> object with a code and message, and a matching HTTP status. Sending the same invoice number again returns 409 with the existing invoice, so retries are safe.</p>
         </div>
       </Panel>
-    </>
+    </div>
   );
 }

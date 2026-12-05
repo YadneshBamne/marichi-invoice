@@ -5,7 +5,7 @@ import { requireUser } from "@/server/rbac";
 import { listUsers, setStaffRole } from "@/server/admin/service";
 import { cancelStaffInvitation, inviteStaff, listStaffInvitations, resendStaffInvitation } from "@/server/admin/staff";
 import { STAFF_ROLES } from "@/server/support/policy";
-import { DataTable, Notice, PageHead, Panel, Pop, PopField, StatusDot } from "@/components/ui/page";
+import { DataTable, Notice, PageHead, Panel, Pop, PopField } from "@/components/ui/page";
 import { Icon } from "@/components/ui/icons";
 
 export const metadata = { title: "Users and roles" };
@@ -47,20 +47,22 @@ export default async function Users({ searchParams }: { searchParams: Promise<{ 
     <>
       <PageHead title="Users and roles" sub="Every account on the platform. Staff roles can be changed here; customers cannot be promoted to staff.">
         <form className="relative">
-          <Icon name="search" className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-faint" />
-          <input name="q" defaultValue={q} placeholder="Search by email" aria-label="Search by email" className="field-inline w-64 pr-2 pl-7" />
+          <Icon name="search" className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-faint" />
+          <input name="q" defaultValue={q} placeholder="Search by email" className="field-inline !rounded-full !py-2 pr-4 pl-10 text-sm" />
         </form>
+      </PageHead>
+      <div className="mb-4"><Notice>New staff join by emailed invitation: they choose their own password and set up two-step verification. You cannot change your own role.</Notice></div>
+      <div className="mb-5 flex flex-wrap items-center gap-3">
         <Pop id="invite-staff" label="Invite staff" cls="btn btn-primary btn-sm">
-          <form action={invite} className="grid gap-4">
-            <PopField label="Work email"><input name="email" type="email" required className="field font-normal" /></PopField>
-            <PopField label="Role"><select name="role" defaultValue="ops" className="field font-normal capitalize">{STAFF_ROLES.map((s) => <option key={s}>{s}</option>)}</select></PopField>
+          <form action={invite} className="space-y-2">
+            <PopField label="Work email"><input name="email" type="email" required className="field !py-2 text-sm font-normal" /></PopField>
+            <PopField label="Role"><select name="role" defaultValue="ops" className="field !py-2 text-sm font-normal capitalize">{STAFF_ROLES.map((s) => <option key={s}>{s}</option>)}</select></PopField>
             <button className="btn btn-primary btn-sm w-full">Send invitation</button>
           </form>
         </Pop>
-      </PageHead>
-      <div className="mb-6"><Notice>New staff join by emailed invitation: they choose their own password and set up two-step verification. You cannot change your own role.</Notice></div>
+      </div>
       {invites.length > 0 && (
-        <Panel title="Waiting to join" flush>
+        <Panel title="Waiting to join" className="mb-5" flush>
           <DataTable rows={invites} rowKey={(r) => r.id}
             cols={[
               { h: "Email", cell: (r) => r.email },
@@ -75,19 +77,19 @@ export default async function Users({ searchParams }: { searchParams: Promise<{ 
             ]} />
         </Panel>
       )}
-      <Panel title="Accounts" sub={q ? `Matching "${q}"` : undefined} flush>
+      <Panel flush>
         <DataTable rows={rows} rowKey={(r) => r.id} empty="No users match."
           cols={[
             { h: "Name", cell: (r) => r.name },
             { h: "Email", cell: (r) => <span className="font-normal text-muted">{r.email}</span> },
             { h: "Role", cell: (r) => (STAFF_ROLES as string[]).includes(r.role) && r.id !== me.id ? (
-              <form action={change} className="flex items-center gap-3">
+              <form action={change} className="flex items-center gap-1.5">
                 <input type="hidden" name="userId" value={r.id} />
-                <select name="role" defaultValue={r.role} aria-label="Role" className="field-inline capitalize">{STAFF_ROLES.map((s) => <option key={s}>{s}</option>)}</select>
+                <select name="role" defaultValue={r.role} className="field-inline !py-1 text-sm capitalize">{STAFF_ROLES.map((s) => <option key={s}>{s}</option>)}</select>
                 <button className="btn btn-ghost btn-sm">Save</button>
               </form>
             ) : <span className="capitalize">{r.role}{r.id === me.id && <span className="ml-1 text-faint">(you)</span>}</span> },
-            { h: "Two-factor", cell: (r) => <StatusDot tone={r.mfa ? "done" : "bad"}>{r.mfa ? "On" : "Off"}</StatusDot> },
+            { h: "Two-factor", cell: (r) => r.mfa ? <span className="pill bg-g-100 text-g-600">On</span> : <span className="pill bg-r-100 text-r-600">Off</span> },
             { h: "KYC", cell: (r) => <span className="capitalize text-muted">{String(r.kyc).replaceAll("_", " ")}</span> },
           ]} />
       </Panel>

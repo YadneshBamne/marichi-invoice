@@ -7,7 +7,7 @@ import type { Section } from "./nav";
 
 type Cmd = { id: string; label: string; hint: string; icon: string; group: string; run: () => void };
 
-/** Ctrl/Cmd+K: jump to any page or run a common action. Built from the same nav model as the menu. */
+/** Ctrl/Cmd+K: jump to any page or run a common action. Built from the same nav model as the sidebar. */
 export function CommandPalette({ open, onClose, sections, actions }: { open: boolean; onClose: () => void; sections: Section[]; actions: { label: string; icon: string; run: () => void }[] }) {
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -27,9 +27,8 @@ export function CommandPalette({ open, onClose, sections, actions }: { open: boo
     return t ? all.filter((c) => c.label.toLowerCase().includes(t) || c.hint.toLowerCase().includes(t)) : all;
   }, [all, q]);
 
-  // A fresh search each time it opens, and the first result highlighted whenever the text changes (adjusted while rendering, not in an effect).
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) { setWasOpen(open); if (open) { setQ(""); setAt(0); } }
+  useEffect(() => { if (open) { setQ(""); setAt(0); } }, [open]);
+  useEffect(() => { setAt(0); }, [q]);
   useEffect(() => { list.current?.querySelector<HTMLElement>(`[data-i="${at}"]`)?.scrollIntoView({ block: "nearest" }); }, [at]);
 
   const go = (c?: Cmd) => { if (!c) return; onClose(); c.run(); };
@@ -42,11 +41,11 @@ export function CommandPalette({ open, onClose, sections, actions }: { open: boo
   let lastGroup = "";
   return (
     <Dialog open={open} onClose={onClose} label="Command palette" className="max-w-xl overflow-hidden" top>
-      <div className="flex items-center gap-3 border-b border-ink px-4">
-        <Icon name="search" className="h-5 w-5 text-ink" />
-        <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); setAt(0); }} onKeyDown={onKey} placeholder="Search pages and actions" aria-label="Search pages and actions"
-          className="h-14 flex-1 border-0 bg-transparent p-0 text-[17px] outline-none" />
-        <kbd>Esc</kbd>
+      <div className="flex items-center gap-3 border-b border-hair px-4">
+        <Icon name="search" className="h-5 w-5 text-faint" />
+        <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search pages and actions" aria-label="Search pages and actions"
+          className="h-14 flex-1 border-0 bg-transparent p-0 text-[15px] shadow-none focus:shadow-none focus:border-0" />
+        <kbd className="rounded border border-hair px-1.5 py-0.5 text-[11px] text-faint">Esc</kbd>
       </div>
       <ul ref={list} role="listbox" className="scroll-thin max-h-[48vh] overflow-y-auto p-2">
         {shown.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted">No results for &ldquo;{q}&rdquo;.</li>}
@@ -54,18 +53,18 @@ export function CommandPalette({ open, onClose, sections, actions }: { open: boo
           const head = c.group !== lastGroup ? (lastGroup = c.group) : null;
           return (
             <li key={c.id} role="presentation">
-              {head && <p className="t-label px-3 pt-3 pb-1 text-faint">{head}</p>}
+              {head && <p className="px-3 pt-3 pb-1 text-[11px] font-semibold tracking-[.06em] text-faint uppercase">{head}</p>}
               <button role="option" aria-selected={i === at} data-i={i} onMouseMove={() => setAt(i)} onClick={() => go(c)}
-                className={`flex w-full items-center gap-3 px-3 py-2.5 text-left text-[15px] transition-colors ${i === at ? "bg-ink text-page" : ""}`}>
-                <Icon name={c.icon} className="h-[18px] w-[18px]" />
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${i === at ? "bg-p-100 text-p-950" : ""}`}>
+                <Icon name={c.icon} className="h-4.5 w-4.5 text-p-600" />
                 <span className="flex-1 font-medium">{c.label}</span>
-                <span className={`text-xs ${i === at ? "opacity-70" : "text-faint"}`}>{c.hint}</span>
+                <span className="text-xs text-faint">{c.hint}</span>
               </button>
             </li>
           );
         })}
       </ul>
-      <div className="flex gap-4 border-t border-hair px-4 py-2 text-[12px] text-faint">
+      <div className="flex gap-4 border-t border-hair bg-page px-4 py-2 text-[11.5px] text-faint">
         <span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span>
       </div>
     </Dialog>

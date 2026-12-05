@@ -14,15 +14,13 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
   return (
     <>
       <PageHead title="Audit log" sub="Append-only record of sensitive changes: who did what, when, and what it was before. Newest 100 entries." />
-      <Panel title="Entries" sub="Newest 100" flush
-        action={
-          <form className="flex flex-wrap items-end gap-x-5 gap-y-2">
-            <input name="entity" defaultValue={f.entity} placeholder="Entity, e.g. invoice" aria-label="Entity" className="field-inline min-w-48" />
-            <input name="action" defaultValue={f.action} placeholder="Action contains" aria-label="Action contains" className="field-inline min-w-48" />
-            <button className="btn btn-ghost btn-sm">Filter</button>
-            {(f.entity || f.action) && <a href="/admin/audit" className="m-link text-[14px]">Clear</a>}
-          </form>
-        }>
+      <form className="mb-4 flex flex-wrap gap-2">
+        <input name="entity" defaultValue={f.entity} placeholder="Entity, e.g. invoice" className="field-inline min-w-48 !rounded-full !py-2 text-sm" />
+        <input name="action" defaultValue={f.action} placeholder="Action contains" className="field-inline min-w-48 !rounded-full !py-2 text-sm" />
+        <button className="btn btn-ghost btn-sm !h-10">Filter</button>
+        {(f.entity || f.action) && <a href="/admin/audit" className="btn btn-sm !h-10 text-muted">Clear</a>}
+      </form>
+      <Panel flush>
         <DataTable rows={rows} rowKey={(r) => r.id} empty="No matching entries."
           cols={[
             { h: "When", cell: (r) => <span className="whitespace-nowrap font-normal">{r.createdAt.toISOString().replace("T", " ").slice(0, 16)}</span> },

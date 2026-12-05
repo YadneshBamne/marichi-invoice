@@ -6,8 +6,8 @@ import { Icon } from "./icons";
 export function PasswordInput({ label, hint, ...p }: { label: string; hint?: ReactNode } & Omit<ComponentProps<"input">, "type">) {
   const [show, setShow] = useState(false);
   return (
-    <label className="block">
-      <span className="t-label flex flex-wrap items-center justify-between gap-x-3">{label}{hint}</span>
+    <label className="block text-sm font-medium">
+      <span className="flex flex-wrap items-center justify-between gap-x-3">{label}{hint}</span>
       <span className="relative mt-1 block">
         <input {...p} type={show ? "text" : "password"} className="field mt-0 pr-11 font-normal" />
         <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"} className="absolute inset-y-0 right-0 grid w-11 place-items-center text-faint transition-colors hover:text-ink">
@@ -26,8 +26,7 @@ export function SubmitButton({ pending, children, className = "" }: { pending?: 
   return <button disabled={pending} className={`btn btn-primary w-full ${className}`}>{pending && <Spinner />}{children}</button>;
 }
 
-const ALERT = { bad: "nt--bad", good: "", info: "nt--info" } as const;
-/** A message under a form: red dot and outline for an error, black dot for success, ring for information. */
 export function Alert({ tone = "bad", children }: { tone?: "bad" | "good" | "info"; children: ReactNode }) {
-  return <p role={tone === "bad" ? "alert" : "status"} className={`anim-pop nt ${ALERT[tone]}`}><span>{children}</span></p>;
+  const c = { bad: "bg-r-100 text-r-600", good: "bg-g-100 text-g-600", info: "bg-i-100 text-i-500" }[tone];
+  return <p role={tone === "bad" ? "alert" : "status"} className={`anim-pop flex items-start gap-2.5 rounded-lg px-3.5 py-3 text-sm ${c}`}><Icon name={tone === "good" ? "check" : tone === "info" ? "info" : "alert"} className="mt-0.5 h-4 w-4 shrink-0" /><span>{children}</span></p>;
 }

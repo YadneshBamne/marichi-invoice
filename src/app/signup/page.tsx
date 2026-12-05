@@ -9,7 +9,7 @@ export default async function SignUp({ searchParams }: { searchParams: Promise<{
   const initialRole = as === "seller" || as === "buyer" || as === "financier" ? as : undefined;
   return (
     <AuthLayout wide title="Create your account" sub="It takes about two minutes. You will verify your business afterwards."
-      footer={<>Already have an account? <Link className="m-link" href="/login">Log in</Link></>}>
+      footer={<>Already have an account? <Link className="font-semibold text-p-700 hover:underline" href="/login">Log in</Link></>}>
       <SignupWizard initialRole={initialRole} />
     </AuthLayout>
   );

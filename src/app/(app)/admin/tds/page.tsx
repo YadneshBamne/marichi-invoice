@@ -5,7 +5,7 @@ import { requireUser } from "@/server/rbac";
 import { recentTds, recordTdsRemittance, taxPayable, tdsReport } from "@/server/tax/tds";
 import { rupeesToPaise, formatMoney } from "@/lib/money";
 import { market } from "@/lib/countries";
-import { DataTable, Field, Notice, PageHead, Panel } from "@/components/ui/page";
+import { DataTable, Notice, PageHead, Panel } from "@/components/ui/page";
 
 export const metadata = { title: "Tax held back" };
 
@@ -38,18 +38,23 @@ export default async function Tds({ searchParams }: { searchParams: Promise<{ sa
   return (
     <>
       <PageHead title="Tax held back" sub={`${name} held from financiers' earnings, what is still owed to the tax authority, and the figures each financier's tax certificate needs. Rates and who must be charged are tax advice: confirm them with the tax adviser before relying on this.`} />
-      {(q.saved || q.error) && <div className="mb-6 grid gap-3">{q.saved && <Notice tone="good">Recorded.</Notice>}{q.error && <Notice tone="bad">{q.error}</Notice>}</div>}
-      <Panel title="Owed to the tax authority" sub="Held back and not yet paid over.">
-        <p className="t-num mb-8" data-reveal="count">{formatMoney(owed)}</p>
-        <form action={remit} className="grid max-w-xl gap-5">
-          <Field label={`Amount paid over (${market().currency.code})`}><input name="amount" inputMode="decimal" required className="field" /></Field>
-          <Field label="Payment reference"><input name="ref" required className="field" /></Field>
-          <Field label="Note (optional)"><input name="note" className="field" /></Field>
-          <button className="btn btn-primary btn-sm justify-self-start">Record payment to the authority</button>
-        </form>
-      </Panel>
-      <Panel title={`This quarter (${cur.label})`} flush><DataTable rows={thisQ} rowKey={(r) => r.financierId} cols={cols} empty="Nothing held back yet this quarter." /></Panel>
-      <Panel title={`Last quarter (${prev.label})`} flush><DataTable rows={lastQ} rowKey={(r) => r.financierId} cols={cols} empty="Nothing held back last quarter." /></Panel>
+      {q.saved && <div className="mb-4"><Notice tone="good">Recorded.</Notice></div>}
+      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
+      <div className="mb-5 grid gap-5 xl:grid-cols-[1fr_2fr]">
+        <Panel title="Owed to the tax authority" sub="Held back and not yet paid over.">
+          <p className="text-[34px] font-semibold tracking-tight">{formatMoney(owed)}</p>
+          <form action={remit} className="mt-4 space-y-2">
+            <label className="block text-xs font-medium">Amount paid over ({market().currency.code})<input name="amount" inputMode="decimal" required className="field !py-2 text-sm font-normal" /></label>
+            <label className="block text-xs font-medium">Payment reference<input name="ref" required className="field !py-2 text-sm font-normal" /></label>
+            <label className="block text-xs font-medium">Note (optional)<input name="note" className="field !py-2 text-sm font-normal" /></label>
+            <button className="btn btn-primary btn-sm w-full">Record payment to the authority</button>
+          </form>
+        </Panel>
+        <div className="space-y-5">
+          <Panel title={`This quarter (${cur.label})`} flush><DataTable rows={thisQ} rowKey={(r) => r.financierId} cols={cols} empty="Nothing held back yet this quarter." /></Panel>
+          <Panel title={`Last quarter (${prev.label})`} flush><DataTable rows={lastQ} rowKey={(r) => r.financierId} cols={cols} empty="Nothing held back last quarter." /></Panel>
+        </div>
+      </div>
       <Panel title="Latest deductions" flush>
         <DataTable rows={recent} rowKey={(r) => r.t.id} empty="No deductions yet."
           cols={[

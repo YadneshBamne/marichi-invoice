@@ -63,13 +63,12 @@ export function Icon({ name, className = "h-5 w-5" }: { name: keyof typeof P | s
   );
 }
 
-/** Brand mark, the same as the website's: a round disc, a bar and a red dot. The disc follows the theme (black on white, white on black); onDark fixes it white for the black menu. */
-export function Logo({ className = "h-9 w-9", onDark }: { className?: string; onDark?: boolean }) {
-  const disc = onDark ? "#ffffff" : "var(--color-ink)", bar = onDark ? "#0b0b0b" : "var(--color-page)";
+/** Brand mark, the same as the website's: a black disc, a white bar and a red dot. Fixed colours, so the brand never changes with the theme. */
+export function Logo({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <circle cx="20" cy="20" r="20" style={{ fill: disc }} />
-      <rect x="8.8" y="18.5" width="22.4" height="3" style={{ fill: bar }} />
+      <circle cx="20" cy="20" r="20" fill="#0b0b0b" />
+      <rect x="8.8" y="18.5" width="22.4" height="3" fill="#ffffff" />
       <circle cx="20" cy="20" r="3.5" fill="#d12a1e" />
     </svg>
   );

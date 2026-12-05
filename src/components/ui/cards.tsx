@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "./icons";
 
-import { Panel, StatusDot, type Dot } from "./page";
+import { Panel } from "./page";
 export { PageHead } from "./page";
 
 /** Kept for the dashboards: a Panel with the same API as before. */
@@ -10,30 +10,29 @@ export function Card({ title, action, className = "", tour, children }: { title?
   return <Panel title={title} action={action} className={className} tour={tour}>{children}</Panel>;
 }
 
-const TONES = { neutral: "pill--neutral", good: "", warn: "", bad: "pill--bad", info: "pill--neutral" } as const;
+const TONES = {
+  neutral: "bg-panel text-muted",
+  good: "bg-p-100 text-p-700",
+  warn: "bg-s-100 text-s-600",
+  bad: "bg-r-100 text-r-600",
+  info: "bg-i-100 text-i-500",
+} as const;
 export type Tone = keyof typeof TONES;
-/** Which dot a tone gets when it is used as a status: good is black, warn and info are a ring, bad is red. */
-export const toneDot = (t?: Tone): Dot => (t === "good" ? "done" : t === "bad" ? "bad" : t === "warn" || t === "info" ? "wait" : "none");
-/** A small outlined tag. Red outline when the tone is bad. */
 export const Pill = ({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) => <span className={`pill ${TONES[tone]}`}>{children}</span>;
 
-/**
- * A key figure: a label on a ruled line, a big numeral that counts up when it scrolls into view, and a note with a status dot (`tone`).
- * `hero` makes it a black tile; `href` makes the whole figure a link with an arrow.
- */
+/** KPI card. `hero` uses the dark brand fill; `href` makes the whole card a link (arrow badge). */
 export function Stat({ label, value, note, tone, hero, href }: { label: string; value: string; note?: string; tone?: Tone; hero?: boolean; href?: string }) {
   const body = (
-    <>
-      <div className="stat__label t-label"><span>{label}</span>{href && <span className="stat__arrow"><Icon name="arrow" className="h-3.5 w-3.5" /></span>}</div>
-      <div className="stat__num t-num" data-reveal="count">{value}</div>
-      {note && <div className="stat__note">{tone && tone !== "neutral" ? <StatusDot tone={toneDot(tone)}>{note}</StatusDot> : note}</div>}
-    </>
+    <div className={`relative flex min-h-[132px] flex-col overflow-hidden rounded-card p-5 shadow-card sm:p-6 ${hero ? "bg-p-800 text-white" : "bg-card"}`}>
+      <div className="flex items-start justify-between gap-3">
+        <span className={`text-[15px] font-medium ${hero ? "text-lt-100" : "text-muted"}`}>{label}</span>
+        {href && <span className={`grid h-9 w-9 place-items-center rounded-full ${hero ? "bg-white/15" : "bg-panel"}`}><Icon name="arrow" className="h-4 w-4" /></span>}
+      </div>
+      <div className="mt-auto pt-5 text-[clamp(30px,3.2vw,40px)] font-semibold leading-none tracking-tight">{value}</div>
+      {note && <div className={`mt-2 text-[13px] ${hero ? "text-lt-200" : tone ? TONES[tone].split(" ")[1] : "text-muted"}`}>{note}</div>}
+    </div>
   );
-  const cls = `stat ${hero ? "stat--hero" : ""}`;
-  return href ? <Link href={href} className={`${cls} stat--link`}>{body}</Link> : <div className={cls}>{body}</div>;
+  return href ? <Link href={href} className="block lift rounded-card">{body}</Link> : body;
 }
 
-/** Wrap several Stats: a responsive row of figures. */
-export const StatGrid = ({ children, tour }: { children: ReactNode; tour?: string }) => <div data-tour={tour} className="stat-grid">{children}</div>;
-
-export const Empty = ({ children }: { children: ReactNode }) => <p className="es text-muted">{children}</p>;
+export const Empty = ({ children }: { children: ReactNode }) => <p className="rounded-card bg-panel px-4 py-6 text-center text-sm text-muted">{children}</p>;

@@ -5,7 +5,7 @@ import { db } from "@/server/db/client";
 import { requireApp, requireUser } from "@/server/rbac";
 import { escalateToOmbudsman, getTicket, postMessage, reopenTicket } from "@/server/support/service";
 import { formatMoney } from "@/lib/money";
-import { Field, KV, Notice, PageHead, Panel, StatusPill } from "@/components/ui/page";
+import { KV, Notice, PageHead, Panel, StatusPill } from "@/components/ui/page";
 import { Thread } from "@/components/ui/thread";
 
 const Id = z.uuid();
@@ -48,28 +48,30 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
     <>
       <PageHead back={{ href: "/support", label: "All tickets" }} title={`${no}  ${t.subject}`}
         sub={<span className="flex flex-wrap items-center gap-2"><StatusPill status={t.status} /><span className="capitalize">{t.kind}</span></span>} />
-      {dispute && <div className="mb-4"><Notice tone="warn">Dispute {dispute.status}{dispute.outcome && ` (${dispute.outcome.replaceAll("_", " ")})`}. {dispute.status === "open" && "Financing and collection reminders on this invoice are paused until it is resolved."}</Notice></div>}
+      {dispute && <div className="mb-5"><Notice tone="warn">Dispute {dispute.status}{dispute.outcome && ` (${dispute.outcome.replaceAll("_", " ")})`}. {dispute.status === "open" && "Financing and collection reminders on this invoice are paused until it is resolved."}</Notice></div>}
 
-      <Panel title="Conversation"><Thread messages={messages.filter((m) => !m.internal)} who={who} /></Panel>
-      {t.status !== "resolved" && (
-        <Panel title="Reply">
-          <form action={reply} className="grid max-w-2xl gap-6">
-            <input type="hidden" name="ticketId" value={t.id} />
-            <Field label="Your reply"><textarea name="body" rows={4} required className="field" placeholder="Write your reply" /></Field>
-            <div><button className="btn btn-primary">Send reply</button></div>
-          </form>
-        </Panel>
-      )}
-      {(mineToReopen || canOmbudsman) && (
-        <Panel title="Not satisfied?" sub="Your options">
+      <div className="grid gap-5 xl:grid-cols-[1fr_21rem]">
+        <div className="space-y-5">
+          <Thread messages={messages.filter((m) => !m.internal)} who={who} />
+          {t.status !== "resolved" && (
+            <Panel title="Reply">
+              <form action={reply} className="space-y-3">
+                <input type="hidden" name="ticketId" value={t.id} />
+                <textarea name="body" rows={4} required className="field" placeholder="Write your reply" />
+                <button className="btn btn-primary">Send reply</button>
+              </form>
+            </Panel>
+          )}
           <div className="flex flex-wrap gap-3">
             {mineToReopen && <form action={reopen}><input type="hidden" name="ticketId" value={t.id} /><button className="btn btn-ghost btn-sm">Not resolved? Reopen</button></form>}
-            {canOmbudsman && <form action={ombudsman}><input type="hidden" name="ticketId" value={t.id} /><button className="btn btn-danger btn-sm">Escalate to the Ombudsman</button></form>}
+            {canOmbudsman && <form action={ombudsman}><input type="hidden" name="ticketId" value={t.id} /><button className="btn btn-ghost btn-sm text-r-600">Escalate to the Ombudsman</button></form>}
           </div>
-        </Panel>
-      )}
-      <Panel title="Timeline" sub="Our response times"><KV cols={2} rows={[["We aim to respond by", when(t.firstResponseDueAt)], ["We aim to resolve by", when(t.resolveDueAt)]]} /></Panel>
-      {invoice && <Panel title="Invoice" sub="Related to this ticket"><KV cols={2} rows={[["Number", invoice.invoiceNumber], ["Amount", formatMoney(invoice.amount)], ["Status", <StatusPill key="s" status={invoice.status} />]]} /></Panel>}
+        </div>
+        <aside className="space-y-5">
+          <Panel title="Timeline"><KV rows={[["We aim to respond by", when(t.firstResponseDueAt)], ["We aim to resolve by", when(t.resolveDueAt)]]} /></Panel>
+          {invoice && <Panel title="Invoice"><KV rows={[["Number", invoice.invoiceNumber], ["Amount", formatMoney(invoice.amount)], ["Status", <StatusPill key="s" status={invoice.status} />]]} /></Panel>}
+        </aside>
+      </div>
     </>
   );
 }

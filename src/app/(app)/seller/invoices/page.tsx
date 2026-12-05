@@ -19,12 +19,11 @@ import { issueDebitNote } from "@/server/invoices/debit-notes";
 import { sendForConfirmation } from "@/server/confirmations/service";
 import { scanInvoice } from "@/server/fraud/engine";
 import { putDocument } from "@/server/vault";
-import { Fragment } from "react";
-import { DataTable, EmptyState, Field, KV, Notice, PageHead, Panel, Pop, PopField, StatusDot, StatusPill } from "@/components/ui/page";
-import { Ack, Fig } from "../../work-parts";
+import { DataTable, EmptyState, Notice, PageHead, Panel, Pop, StatusPill } from "@/components/ui/page";
 import { UploadForm } from "./upload-form";
 import { formatMoney, formatMinor, rupeesToPaise } from "@/lib/money";
 import { market } from "@/lib/countries";
+import { PopField } from "@/components/ui/page";
 
 export const metadata = { title: "Invoices" };
 
@@ -263,70 +262,60 @@ export default async function Invoices({ searchParams }: { searchParams: Promise
   const bulkNet = openOffers.reduce((a, o) => a + describeOffer(o).netDisbursal, 0n);
 
   return (
-    <>
+    <div className="text-sm">
       <PageHead title="Invoices" sub="Upload invoices, follow them through confirmation, answer offers, and issue credit notes.">
         <a className="btn btn-ghost btn-sm" href="/seller/invoices/import">Import from CSV</a>
       </PageHead>
-      {q.ok && <div className="mb-6"><Notice tone="good">{q.ok}</Notice></div>}
-      {q.error && <div className="mb-6"><Notice tone="bad">{q.error}</Notice></div>}
+      {q.ok && <div className="mb-4"><Notice tone="good">{q.ok}</Notice></div>}
+      {q.error && <div className="mb-4"><Notice tone="bad">{q.error}</Notice></div>}
 
       {openOffers.length >= 2 && (
-        <Panel title={`${openOffers.length} offers waiting`} sub="Accept them together. Each offer stays its own agreement, signed separately.">
-          <form action={acceptAll} className="grid gap-6">
-            {openOffers.map((o) => <input key={o.id} type="hidden" name="offerId" value={o.id} />)}
-            <div className="max-w-md"><Fig big label="You receive in total, once signed" value={formatMoney(bulkNet)} /></div>
-            {prepare ? (
-              <div className="grid gap-4">
-                <Ack>I have read the key facts sheet of each offer.</Ack>
-                <div><button className="btn btn-primary">{commit ? `Accept all ${openOffers.length}` : `Submit all ${openOffers.length} for approval`}</button></div>
-              </div>
-            ) : <Notice tone="info">Your role can view offers but not act on them.</Notice>}
-          </form>
-        </Panel>
+        <form action={acceptAll} className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-card bg-p-100 p-5 ring-1 ring-p-400">
+          {openOffers.map((o) => <input key={o.id} type="hidden" name="offerId" value={o.id} />)}
+          <div><p className="font-semibold">{openOffers.length} offers are waiting for you</p><p className="text-muted">Accept them together to receive {formatMoney(bulkNet)} in total once signed. Each offer stays its own agreement.</p></div>
+          {prepare ? <div className="flex flex-col items-end gap-2"><label className="flex items-start gap-2 text-xs text-muted"><input name="ack" type="checkbox" className="mt-0.5" /><span>I have read the key facts sheet of each offer.</span></label><button className="btn btn-primary">{commit ? `Accept all ${openOffers.length}` : `Submit all ${openOffers.length} for approval`}</button></div> : <p className="max-w-xs text-xs text-s-600">Your role can view offers but not act on them.</p>}
+        </form>
       )}
 
       {earlyOffers.length > 0 && (
-        <Panel title={`Early payment offers (${earlyOffers.length})`} sub="Your buyer wants to pay now, from its own cash, in return for a discount. Accepting withdraws any financing offer on that invoice." flush>
+        <Panel title={`${earlyOffers.length} early payment offer${earlyOffers.length === 1 ? "" : "s"} from your buyers`} sub="Your buyer wants to pay now, from its own cash, in return for a discount. Accepting withdraws any financing offer on that invoice." className="mb-5" flush>
           <DataTable rows={earlyOffers} rowKey={(e) => e.e.id}
             cols={[
               { h: "Invoice", cell: (e) => e.inv.invoiceNumber },
               { h: "Buyer", cell: (e) => e.buyer },
               { h: "You receive now", align: "right", cell: (e) => formatMoney(e.e.netAmount - e.e.feeAmount) },
-              { h: "Discount", align: "right", cell: (e) => <>{formatMoney(e.e.discountAmount)}<span className="block text-[13px] font-normal text-muted">{e.e.daysEarly} days early</span></> },
+              { h: "Discount", align: "right", cell: (e) => <>{formatMoney(e.e.discountAmount)}<span className="block text-xs font-normal text-muted">{e.e.daysEarly} days early</span></> },
               { h: "Fee", align: "right", cell: (e) => formatMoney(e.e.feeAmount) },
               { h: "Answer by", cell: (e) => <span className="font-normal text-muted">{e.e.expiresAt.toLocaleString("en-IN")}</span> },
               { h: "", align: "right", cell: (e) => commit
                 ? <form action={answerEarly} className="inline-flex gap-2"><input type="hidden" name="id" value={e.e.id} /><button name="action" value="accept" className="btn btn-primary btn-sm">Accept</button><button name="action" value="decline" className="btn btn-ghost btn-sm">Decline</button></form>
-                : <span className="t-label text-faint">Approver or owner</span> },
+                : <span className="text-xs text-s-600">Approver or owner</span> },
             ]} />
         </Panel>
       )}
 
       {(liveBundles.length > 0 || bundleGroups.length > 0) && (
-        <Panel title="Bundles" sub="Group several approved invoices on the same buyer so a financier funds them in one decision. Each invoice is still signed, paid out and collected on its own.">
+        <Panel title="Bundles" sub="Group several approved invoices on the same buyer so a financier funds them in one decision. Each invoice is still signed, paid out and collected on its own." className="mb-5">
           {liveBundles.map((b) => {
             const members = rows.filter((r) => r.bundleId === b.id);
             const offers = bundleOffers.get(b.id) ?? [];
             return (
-              <div key={b.id} className="border-t border-hair py-6 first:border-t-0 first:pt-0">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="t-title">{buyerName.get(b.buyerId) ?? "Buyer"}</p>
-                    <p className="mt-1.5 font-medium">{members.length} invoices · {formatMoney(members.reduce((a, r) => a + r.amount, 0n))}</p>
-                    <p className="mt-1 text-[13px] text-muted">{members.map((r) => r.invoiceNumber).join(", ")}</p>
-                  </div>
+              <div key={b.id} className="mb-4 border-b border-hair pb-4 last:mb-0 last:border-0 last:pb-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-semibold">{buyerName.get(b.buyerId) ?? "Buyer"}: {members.length} invoices · {formatMoney(members.reduce((a, r) => a + r.amount, 0n))}</p>
                   {prepare && <form action={breakBundle}><input type="hidden" name="bundleId" value={b.id} /><button className="btn btn-ghost btn-sm">Take apart</button></form>}
                 </div>
-                {offers.length === 0 ? <p className="mt-4 text-muted">No financier has bid on the whole bundle yet.</p> : (
-                  <div className="mt-5">
+                <p className="text-xs text-muted">{members.map((r) => r.invoiceNumber).join(", ")}</p>
+                {offers.length === 0 ? <p className="mt-2 text-muted">No financier has bid on the whole bundle yet.</p> : (
+                  <div className="mt-2">
                     <DataTable rows={offers} rowKey={(x) => x.financierId}
                       cols={[
                         { h: "Financier", cell: (x) => bundleFinNames.get(x.financierId) ?? "Financier" },
                         { h: "You receive now", align: "right", cell: (x) => formatMoney(x.advance - x.fee) },
                         { h: "Discount", align: "right", cell: (x) => `${x.discountBps / 100}% p.a.` },
                         { h: "", align: "right", cell: (x) => prepare
-                          ? <form action={chooseBundle} className="flex flex-col items-end gap-2"><input type="hidden" name="bundleId" value={b.id} /><input type="hidden" name="financierId" value={x.financierId} /><Ack small>I have read the rate and cost of each invoice.</Ack><button className="btn btn-primary btn-sm">{commit ? "Take this bid" : "Submit for approval"}</button></form>
-                          : <span className="t-label text-faint">View only</span> },
+                          ? <form action={chooseBundle} className="flex flex-col items-end gap-1"><input type="hidden" name="bundleId" value={b.id} /><input type="hidden" name="financierId" value={x.financierId} /><label className="flex items-start gap-1.5 text-xs text-muted"><input name="ack" type="checkbox" className="mt-0.5" />I have read the rate and cost of each invoice.</label><button className="btn btn-primary btn-sm">{commit ? "Take this bid" : "Submit for approval"}</button></form>
+                          : <span className="text-xs text-s-600">View only</span> },
                       ]} />
                   </div>
                 )}
@@ -334,20 +323,20 @@ export default async function Invoices({ searchParams }: { searchParams: Promise
             );
           })}
           {bundleGroups.length > 0 && prepare && bundleGroups.map(([buyerId, list]) => (
-            <form key={buyerId} action={makeBundle} className="m-surface mt-4 grid gap-4 p-5">
-              <p className="t-title">New bundle for {buyerName.get(buyerId) ?? "this buyer"}</p>
-              <ul className="grid gap-2">{list.map((r) => <li key={r.id}><label className="flex items-center gap-3"><input type="checkbox" name="invoiceId" value={r.id} />{r.invoiceNumber}: {formatMoney(r.amount)}, due {r.dueDate}</label></li>)}</ul>
-              <div><button className="btn btn-primary btn-sm">Bundle the ticked invoices</button></div>
+            <form key={buyerId} action={makeBundle} className="mt-3 rounded-lg bg-panel p-4">
+              <p className="text-sm font-semibold">New bundle for {buyerName.get(buyerId) ?? "this buyer"}</p>
+              <ul className="my-2 space-y-1">{list.map((r) => <li key={r.id}><label className="flex items-center gap-2"><input type="checkbox" name="invoiceId" value={r.id} />{r.invoiceNumber}: {formatMoney(r.amount)}, due {r.dueDate}</label></li>)}</ul>
+              <button className="btn btn-primary btn-sm">Bundle the ticked invoices</button>
             </form>
           ))}
         </Panel>
       )}
 
-      <Panel title={`All invoices (${rows.length})`} flush>
+      <Panel title={`All invoices (${rows.length})`} className="mb-5" flush>
         <DataTable rows={rows} rowKey={(r) => r.id} empty="No invoices yet. Upload your first one below."
           cols={[
-            { h: "No.", cell: (r) => <>{r.invoiceNumber}{r.bundleId && <span className="pill pill--neutral ml-2">In a bundle</span>}{r.kind === "debit_note" && <span className="pill pill--neutral ml-2">Debit note</span>}</> },
-            { h: "Amount", align: "right", cell: (r) => <>{formatMoney(r.amount)}{r.currency !== "INR" && <span className="block text-[13px] font-normal text-muted">{formatMinor(r.foreignAmount ?? 0n, r.currency)}</span>}{creditOf.has(r.id) && <span className="block text-[13px] font-normal text-muted">after {formatMoney(creditOf.get(r.id)!)} credit</span>}</> },
+            { h: "No.", cell: (r) => <>{r.invoiceNumber}{r.bundleId && <span className="pill ml-2 bg-i-100 text-i-500">In a bundle</span>}{r.kind === "debit_note" && <span className="pill ml-2 bg-i-100 text-i-500">Debit note</span>}</> },
+            { h: "Amount", align: "right", cell: (r) => <>{formatMoney(r.amount)}{r.currency !== "INR" && <span className="block text-xs font-normal text-muted">{formatMinor(r.foreignAmount ?? 0n, r.currency)}</span>}{creditOf.has(r.id) && <span className="block text-xs font-normal text-muted">after {formatMoney(creditOf.get(r.id)!)} credit</span>}</> },
             { h: "Due", cell: (r) => r.dueDate },
             { h: "Status", cell: (r) => <StatusPill status={r.status} /> },
             { h: "e-Invoice", cell: (r) => <span className="font-normal text-muted">{r.irnStatus}</span> },
@@ -355,22 +344,22 @@ export default async function Invoices({ searchParams }: { searchParams: Promise
               <span className="inline-flex gap-2">
               {r.kind === "invoice" && DEBITABLE.includes(r.status) && (
                 <Pop id={`dn-${r.id}`} label="Debit note" cls="btn btn-ghost btn-sm">
-                  <form action={debitNote} className="grid gap-4">
+                  <form action={debitNote} className="space-y-2">
                     <input type="hidden" name="invoiceId" value={r.id} />
-                    <p className="text-[13.5px] text-muted">Adds a charge to {r.invoiceNumber}, such as extra freight. It becomes its own invoice that your buyer confirms; the original is not changed.</p>
-                    <PopField label={`Extra amount (${market().currency.code})`}><input name="amount" inputMode="decimal" required className="field font-normal" /></PopField>
-                    <PopField label="Reason"><input name="reason" required placeholder="for example, extra freight" className="field font-normal" /></PopField>
+                    <p className="text-xs text-muted">Adds a charge to {r.invoiceNumber}, such as extra freight. It becomes its own invoice that your buyer confirms; the original is not changed.</p>
+                    <PopField label={`Extra amount (${market().currency.code})`}><input name="amount" inputMode="decimal" required className="field !py-2 text-sm font-normal" /></PopField>
+                    <PopField label="Reason"><input name="reason" required placeholder="for example, extra freight" className="field !py-2 text-sm font-normal" /></PopField>
                     <button className="btn btn-primary btn-sm w-full">Raise debit note</button>
                   </form>
                 </Pop>
               )}
               {CREDITABLE.includes(r.status) && (
               <Pop id={`cn-${r.id}`} label="Credit note" cls="btn btn-ghost btn-sm">
-                <form action={creditNote} className="grid gap-4">
+                <form action={creditNote} className="space-y-2">
                   <input type="hidden" name="invoiceId" value={r.id} />
-                  <p className="text-[13.5px] text-muted">Reduces what {r.invoiceNumber} is worth. Your buyer is told, and any open offer is withdrawn.</p>
-                  <PopField label={`Credit amount (${market().currency.code})`}><input name="amount" inputMode="decimal" required className="field font-normal" /></PopField>
-                  <PopField label="Reason"><input name="reason" required placeholder="for example, goods returned" className="field font-normal" /></PopField>
+                  <p className="text-xs text-muted">Reduces what {r.invoiceNumber} is worth. Your buyer is told, and any open offer is withdrawn.</p>
+                  <PopField label={`Credit amount (${market().currency.code})`}><input name="amount" inputMode="decimal" required className="field !py-2 text-sm font-normal" /></PopField>
+                  <PopField label="Reason"><input name="reason" required placeholder="for example, goods returned" className="field !py-2 text-sm font-normal" /></PopField>
                   <button className="btn btn-primary btn-sm w-full">Issue credit note</button>
                 </form>
               </Pop>
@@ -387,106 +376,97 @@ export default async function Invoices({ searchParams }: { searchParams: Promise
         const maxAdvance = (r.amount * BigInt(d.advanceRateBps)) / 10_000n;
         const inBundle = !!r.bundleId;
         const bidList = o?.status === "accepted" || inBundle ? [] : (bidMap.get(r.id) ?? []);
-        const showActions = !!o && (o.status === "open" || o.status === "accepted" || ((o.status === "expired" || o.status === "rejected") && r.status === "eligible"));
         return (
-          <Fragment key={r.id}>
-            <Panel title={`Invoice ${r.invoiceNumber}`} sub={formatMoney(r.amount)}>
-              {d.decision === "declined" && (
-                <div>
-                  <StatusDot tone="bad">We couldn&apos;t finance this invoice. Reasons:</StatusDot>
-                  <ul className="mt-3 list-disc pl-5 text-muted">{(d.reasons as { code: string; text: string }[]).filter((x) => x.code !== "GRADE").map((x) => <li key={x.code}>{x.text}</li>)}</ul>
-                </div>
-              )}
-              {d.decision === "referred" && <StatusDot tone="wait">Under review by our credit team.</StatusDot>}
-              {d.decision === "approved" && !o && !inBundle && <p className="text-muted">Your invoice is open to financiers. Offers and bids appear here as they come in.</p>}
-              {inBundle && <p className="text-muted">This invoice is in a bundle. It is financed together with the others, so decide it in the Bundles section above.</p>}
-              {!inBundle && o && p && (
-                <>
-                  <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
-                    <Fig big label="You receive now" value={formatMoney(p.netDisbursal)} note={`Valid until ${o.expiresAt.toLocaleString("en-IN")}`} />
-                    <Fig label={`Advance${o.advanceAmount < maxAdvance ? " (part of the invoice)" : ` (${d.advanceRateBps / 100}%)`}`} value={formatMoney(o.advanceAmount)} />
-                    <Fig label="Processing fee (upfront)" value={`− ${formatMoney(o.feeAmount)}`} />
-                    <Fig label={`Discount for ${o.tenorDays} days`} value={formatMoney(o.expectedDiscount)} note={`${o.discountBps / 100}% p.a.`} />
-                  </div>
-                  <div className="mt-8">
-                    <KV cols={2} rows={[
-                      ["All-in effective rate", `${(p.effectiveAprBps / 100).toFixed(2)}% p.a.`],
-                      ["Recourse", o.recourse ? "Yes: you repay if the buyer doesn't" : "No"],
-                    ]} />
-                  </div>
-                  {showActions && (
-                    <div className="mt-8 grid gap-6 border-t border-hair pt-6">
-                      {o.status === "open" && (prepare ? (
-                        <>
-                          <form action={answerOffer} className="grid gap-4">
-                            <input type="hidden" name="offerId" value={o.id} />
-                            <Ack>I have read the {keyFactsOf.get(o.id) ? <a className="m-link" href={`/api/documents/${keyFactsOf.get(o.id)}`} target="_blank">key facts sheet</a> : "key facts"} for this offer: what it costs, and what happens if the buyer pays late or not at all.</Ack>
-                            <div className="flex flex-wrap items-center gap-3">
-                              <button name="action" value="accept" className="btn btn-primary">{commit ? "Accept offer" : "Submit for approval"}</button>
-                              <button name="action" value="reject" className="btn btn-ghost">Decline</button>
-                            </div>
-                          </form>
-                          <details>
-                            <summary className="cursor-pointer"><span className="m-link">Need less? Finance only part of it</span></summary>
-                            <form action={reprice} className="mt-4 grid max-w-md gap-4">
-                              <input type="hidden" name="offerId" value={o.id} />
-                              <Field label="Advance you want" hint="A smaller advance means a smaller fee and less discount. You receive the rest when the buyer pays."><input name="advance" inputMode="decimal" required placeholder={`Advance up to ${formatMoney(maxAdvance)}`} className="field font-normal" /></Field>
-                              <div><button className="btn btn-ghost btn-sm">Update offer</button></div>
-                            </form>
-                          </details>
-                        </>
-                      ) : <Notice tone="info">Your role can view this offer but not act on it. Valid until {o.expiresAt.toLocaleString("en-IN")}.</Notice>)}
-                      {o.status === "accepted" && o.financierId && <p className="text-muted">Funded by {bidders.get(o.financierId) ?? "a financier"}.</p>}
-                      {o.status === "accepted" && <StatusDot tone="done">Accepted. Next: <a className="m-link" href="/seller/agreements">sign the agreement</a>.</StatusDot>}
-                      {(o.status === "expired" || o.status === "rejected") && r.status === "eligible" && (
-                        <form action={newOffer} className="flex flex-wrap items-center gap-4"><input type="hidden" name="invoiceId" value={r.id} /><StatusDot tone="none">Offer {o.status}.</StatusDot><button className="btn btn-ghost btn-sm">Get a new offer</button></form>
-                      )}
-                    </div>
+          <Panel key={r.id} title={`Invoice ${r.invoiceNumber} · ${formatMoney(r.amount)}`} className="mb-5">
+            {d.decision === "declined" && (
+              <div>
+                <p className="font-medium text-r-600">We couldn&apos;t finance this invoice. Reasons:</p>
+                <ul className="mt-1 list-disc pl-5 text-muted">{(d.reasons as { code: string; text: string }[]).filter((x) => x.code !== "GRADE").map((x) => <li key={x.code}>{x.text}</li>)}</ul>
+              </div>
+            )}
+            {d.decision === "referred" && <p className="text-s-600">Under review by our credit team.</p>}
+            {d.decision === "approved" && !o && !inBundle && <p className="text-muted">Your invoice is open to financiers. Offers and bids appear here as they come in.</p>}
+            {inBundle && <p className="text-muted">This invoice is in a bundle. It is financed together with the others, so decide it in the Bundles section above.</p>}
+            {!inBundle && o && p && (
+              <div className="grid gap-5 lg:grid-cols-[1fr_auto]">
+                <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 sm:max-w-lg sm:gap-x-8">
+                  <dt className="text-muted">Advance{o.advanceAmount < maxAdvance ? " (part of the invoice)" : ` (${d.advanceRateBps / 100}%)`}</dt><dd className="text-right">{formatMoney(o.advanceAmount)}</dd>
+                  <dt className="text-muted">Processing fee (upfront)</dt><dd className="text-right">− {formatMoney(o.feeAmount)}</dd>
+                  <dt className="border-t border-hair pt-2 font-semibold">You receive now</dt><dd className="border-t border-hair pt-2 text-right text-lg font-semibold">{formatMoney(p.netDisbursal)}</dd>
+                  <dt className="text-muted">Discount for {o.tenorDays} days ({o.discountBps / 100}% p.a.)</dt><dd className="text-right">{formatMoney(o.expectedDiscount)}</dd>
+                  <dt className="text-muted">All-in effective rate</dt><dd className="text-right">{(p.effectiveAprBps / 100).toFixed(2)}% p.a.</dd>
+                  <dt className="text-muted">Recourse</dt><dd className="text-right">{o.recourse ? "Yes: you repay if the buyer doesn't" : "No"}</dd>
+                </dl>
+                <div className="flex flex-col justify-end gap-3">
+                  {o.status === "open" && (prepare ? (
+                    <>
+                      <form action={answerOffer} className="flex flex-wrap items-center gap-2">
+                        <input type="hidden" name="offerId" value={o.id} />
+                        <label className="flex w-full items-start gap-2 text-xs text-muted"><input name="ack" type="checkbox" className="mt-0.5" /><span>I have read the {keyFactsOf.get(o.id) ? <a className="font-semibold text-p-700 underline" href={`/api/documents/${keyFactsOf.get(o.id)}`} target="_blank">key facts sheet</a> : "key facts"} for this offer: what it costs, and what happens if the buyer pays late or not at all.</span></label>
+                        <button name="action" value="accept" className="btn btn-primary">{commit ? "Accept offer" : "Submit for approval"}</button>
+                        <button name="action" value="reject" className="btn btn-ghost">Decline</button>
+                        <span className="w-full text-xs text-muted">Valid until {o.expiresAt.toLocaleString("en-IN")}</span>
+                      </form>
+                      <details className="text-sm">
+                        <summary className="cursor-pointer font-semibold text-p-700">Need less? Finance only part of it</summary>
+                        <form action={reprice} className="mt-2 flex flex-wrap items-center gap-2">
+                          <input type="hidden" name="offerId" value={o.id} />
+                          <input name="advance" inputMode="decimal" required placeholder={`Advance up to ${formatMoney(maxAdvance)}`} className="field-inline w-56 !py-1.5 text-sm" />
+                          <button className="btn btn-ghost btn-sm">Update offer</button>
+                          <span className="w-full text-xs text-muted">A smaller advance means a smaller fee and less discount. You receive the rest when the buyer pays.</span>
+                        </form>
+                      </details>
+                    </>
+                  ) : <p className="max-w-xs rounded-lg bg-s-100 p-3 text-xs text-s-600">Your role can view this offer but not act on it. Valid until {o.expiresAt.toLocaleString("en-IN")}.</p>)}
+                  {o.status === "accepted" && o.financierId && <p className="text-muted">Funded by {bidders.get(o.financierId) ?? "a financier"}.</p>}
+                  {o.status === "accepted" && <p className="text-p-700">Accepted. Next: <a className="font-semibold underline" href="/seller/agreements">sign the agreement</a>.</p>}
+                  {(o.status === "expired" || o.status === "rejected") && r.status === "eligible" && (
+                    <form action={newOffer} className="flex items-center gap-3"><input type="hidden" name="invoiceId" value={r.id} /><span className="text-muted">Offer {o.status}.</span><button className="btn btn-ghost btn-sm">Get a new offer</button></form>
                   )}
-                </>
-              )}
-            </Panel>
+                </div>
+              </div>
+            )}
             {bidList.length > 0 && (
-              <Panel title={`${bidList.length} bid${bidList.length === 1 ? "" : "s"} on ${r.invoiceNumber}`} sub="Financiers' bids, lowest all-in rate first. Choosing a bid replaces the offer above.">
+              <div className="mt-5 border-t border-hair pt-4">
+                <p className="font-semibold">{bidList.length} bid{bidList.length === 1 ? "" : "s"} from financiers</p>
+                <p className="mb-2 text-xs text-muted">Lowest all-in rate first. Choosing a bid replaces the offer above.</p>
                 <DataTable rows={bidList} rowKey={(b) => b.id}
                   cols={[
-                    { h: "Financier", cell: (b) => <>{bidders.get(b.financierId) ?? "Financier"}{b.shareBps < 10_000 && <span className="pill pill--neutral ml-2">{b.shareBps / 100}% of the advance</span>}</> },
+                    { h: "Financier", cell: (b) => <>{bidders.get(b.financierId) ?? "Financier"}{b.shareBps < 10_000 && <span className="pill ml-2 bg-i-100 text-i-500">{b.shareBps / 100}% of the advance</span>}</> },
                     { h: "You receive now", align: "right", cell: (b) => formatMoney(b.netDisbursal) },
                     { h: "Discount", align: "right", cell: (b) => `${b.discountBps / 100}% p.a.` },
                     { h: "All-in rate", align: "right", cell: (b) => `${(b.effectiveAprBps / 100).toFixed(2)}% p.a.` },
-                    { h: "Valid until", cell: (b) => <span className="font-normal text-muted">{b.expiresAt.toLocaleString("en-IN")}</span> },
+                    { h: "Valid until", cell: (b) => <span className="text-muted">{b.expiresAt.toLocaleString("en-IN")}</span> },
                     { h: "", align: "right", cell: (b) => b.shareBps < 10_000
-                      ? <span className="text-[13px] font-normal text-muted">Part of the advance: combine it below</span>
+                      ? <span className="text-xs text-muted">Part of the advance: combine it below</span>
                       : prepare
-                      ? <form action={chooseBid} className="flex flex-col items-end gap-2"><input type="hidden" name="bidId" value={b.id} /><Ack small>I have read the rate and cost above.</Ack><button className="btn btn-primary btn-sm">{commit ? "Choose this bid" : "Submit for approval"}</button></form>
-                      : <span className="t-label text-faint">View only</span> },
+                      ? <form action={chooseBid} className="flex flex-col items-end gap-1"><input type="hidden" name="bidId" value={b.id} /><label className="flex items-start gap-1.5 text-xs text-muted"><input name="ack" type="checkbox" className="mt-0.5" />I have read the rate and cost above.</label><button className="btn btn-primary btn-sm">{commit ? "Choose this bid" : "Submit for approval"}</button></form>
+                      : <span className="text-xs text-s-600">View only</span> },
                   ]} />
                 {bidList.some((b) => b.shareBps < 10_000) && prepare && (
-                  <form action={chooseBids} className="m-surface mt-8 grid gap-4 p-5">
-                    <div>
-                      <p className="t-title">Combine bids from several financiers</p>
-                      <p className="mt-1.5 max-w-[62ch] text-[14px] text-muted">Tick bids that together fund the whole advance (their shares add up to 100%) and offer the same advance. They become one offer at the blended rate.</p>
-                    </div>
-                    <ul className="grid gap-2">
-                      {bidList.map((b) => <li key={b.id}><label className="flex items-center gap-3"><input type="checkbox" name="bidId" value={b.id} />{bidders.get(b.financierId) ?? "Financier"}: {b.shareBps / 100}% of the advance at {b.discountBps / 100}% a year</label></li>)}
+                  <form action={chooseBids} className="mt-4 rounded-lg bg-panel p-4">
+                    <p className="text-sm font-semibold">Combine bids from several financiers</p>
+                    <p className="mb-2 text-xs text-muted">Tick bids that together fund the whole advance (their shares add up to 100%) and offer the same advance. They become one offer at the blended rate.</p>
+                    <ul className="space-y-1 text-sm">
+                      {bidList.map((b) => <li key={b.id}><label className="flex items-center gap-2"><input type="checkbox" name="bidId" value={b.id} />{bidders.get(b.financierId) ?? "Financier"}: {b.shareBps / 100}% of the advance at {b.discountBps / 100}% a year</label></li>)}
                     </ul>
-                    <Ack>I have read the rate and cost above.</Ack>
-                    <div><button className="btn btn-primary btn-sm">{commit ? "Accept the ticked bids together" : "Submit for approval"}</button></div>
+                    <label className="mt-3 flex items-start gap-1.5 text-xs text-muted"><input name="ack" type="checkbox" className="mt-0.5" />I have read the rate and cost above.</label>
+                    <button className="btn btn-primary btn-sm mt-3">{commit ? "Accept the ticked bids together" : "Submit for approval"}</button>
                   </form>
                 )}
-              </Panel>
+              </div>
             )}
-          </Fragment>
+          </Panel>
         );
       })}
 
       {buyers.length === 0 ? (
-        <EmptyState icon="users" title="Add a buyer first">You need a linked and verified buyer before you can upload an invoice. <a className="m-link" href="/seller/buyers">Add your buyer</a></EmptyState>
+        <EmptyState icon="users" title="Add a buyer first">You need a linked and verified buyer before you can upload an invoice. <a className="font-semibold text-p-700 underline" href="/seller/buyers">Add your buyer</a></EmptyState>
       ) : (
         <Panel title="Upload an invoice" tour="upload">
           <UploadForm buyers={buyers} action={upload} />
         </Panel>
       )}
-    </>
+    </div>
   );
 }

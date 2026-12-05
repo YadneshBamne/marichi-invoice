@@ -4,7 +4,7 @@ import { requireUser } from "@/server/rbac";
 import { systemHealth } from "@/server/admin/service";
 import { gatewayStats } from "@/server/integrations/harden";
 import { DataTable, PageHead, Panel, StatusPill } from "@/components/ui/page";
-import { Stat, StatGrid } from "@/components/ui/cards";
+import { Stat } from "@/components/ui/cards";
 
 export const metadata = { title: "System health" };
 
@@ -17,16 +17,14 @@ export default async function System() {
   return (
     <>
       <PageHead title="System health" sub="Live health of the background worker, notifications, payouts and providers." />
-      <Panel title="Right now" sub="Worker, messages, payouts">
-        <StatGrid>
-          <Stat hero label="Background worker" value={stale ? "Not running" : "Running"} note={h.workerLastRun ? `last job ${h.workerLastRun.toISOString().slice(0, 16).replace("T", " ")}` : "no job has run yet"} tone={stale ? "bad" : undefined} />
-          <Stat label="Notifications failed" value={String(h.failedNotifs)} note={`${h.queued} queued · ${h.stuckNotifs} stuck`} tone={h.failedNotifs ? "bad" : "good"} />
-          <Stat label="Payouts failed" value={String(h.failedPayouts)} note={`${h.awaitingApproval} awaiting approval`} tone={h.failedPayouts ? "bad" : "good"} />
-          <Stat label="Provider calls, 24 h" value={String(h.calls24h)} note={`${h.integrationsMode} mode · recon gate ${h.reconGate ? "on" : "off"}`} />
-        </StatGrid>
-      </Panel>
+      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat hero label="Background worker" value={stale ? "Not running" : "Running"} note={h.workerLastRun ? `last job ${h.workerLastRun.toISOString().slice(0, 16).replace("T", " ")}` : "no job has run yet"} tone={stale ? "bad" : undefined} />
+        <Stat label="Notifications failed" value={String(h.failedNotifs)} note={`${h.queued} queued · ${h.stuckNotifs} stuck`} tone={h.failedNotifs ? "bad" : "good"} />
+        <Stat label="Payouts failed" value={String(h.failedPayouts)} note={`${h.awaitingApproval} awaiting approval`} tone={h.failedPayouts ? "bad" : "good"} />
+        <Stat label="Provider calls, 24 h" value={String(h.calls24h)} note={`${h.integrationsMode} mode · recon gate ${h.reconGate ? "on" : "off"}`} />
+      </div>
 
-      <Panel title="Provider calls" sub="This server process since it started" flush>
+      <Panel title="Provider calls" sub="This server process since it started" flush className="mb-5">
         <DataTable rows={stats} rowKey={(s) => s.provider} empty="No provider calls yet."
           cols={[
             { h: "Provider", cell: (s) => <span className="capitalize">{s.provider}</span> },
@@ -38,7 +36,7 @@ export default async function System() {
           ]} />
       </Panel>
 
-      <Panel title="Policy values" sub="Pricing, limits, approvals, collections and support timers."><p className="text-muted">These are now editable, with a reason and a history for every change. <Link className="m-link" href="/admin/policy">Open Policy</Link></p></Panel>
+      <Panel title="Policy values" sub="Pricing, limits, approvals, collections and support timers."><p className="text-sm text-muted">These are now editable, with a reason and a history for every change. <Link className="font-semibold text-p-700 underline" href="/admin/policy">Open Policy</Link></p></Panel>
     </>
   );
 }
