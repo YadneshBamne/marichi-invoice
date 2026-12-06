@@ -10,6 +10,7 @@
     "worker": "tsx --env-file=.env src/worker/index.ts",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
+    "seed:demo": "tsx --env-file=.env scripts/seed-demo.ts",
     "db:migrate": "node --env-file=.env ./node_modules/drizzle-kit/bin.cjs migrate",
     "typecheck": "tsc --noEmit"
   },

@@ -1,10 +1,29 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
+import { createAuthEndpoint } from "better-auth/api";
+import { setSessionCookie } from "better-auth/cookies";
 import { twoFactor } from "better-auth/plugins";
+import { z } from "zod";
 import { db, type Database } from "./db/client";
 import * as schema from "./db/schema";
 import { gateway } from "./integrations/gateway";
+import { DEMO_ACCOUNTS, DEMO_ROLES, demoEnabled } from "./demo";
+
+/** One-click demo sign-in (see demo.ts): a session for the fixed demo account of that role, only while the switch is on. */
+const demoLogin = () => ({
+  id: "demo-login",
+  endpoints: {
+    demoLogin: createAuthEndpoint("/demo-login", { method: "POST", body: z.object({ role: z.enum(DEMO_ROLES) }) }, async (ctx) => {
+      if (!demoEnabled()) throw ctx.error("NOT_FOUND", { message: "Demo sign-in is off." });
+      const found = await ctx.context.internalAdapter.findUserByEmail(DEMO_ACCOUNTS[ctx.body.role].email);
+      if (!found) throw ctx.error("NOT_FOUND", { message: "The demo accounts are not set up yet. Run npm run seed:demo." });
+      const session = await ctx.context.internalAdapter.createSession(found.user.id);
+      await setSessionCookie(ctx, { session, user: found.user });
+      return ctx.json({ ok: true });
+    }),
+  },
+});
 
 export const makeAuth = (d: Database) =>
   betterAuth({
@@ -44,7 +63,7 @@ If you didn't ask for this, you can ignore this email. Your password won't chang
         businessId: { type: "string", input: false, required: false },
       },
     },
-    plugins: [twoFactor({ issuer: "Marichi Labs" }), nextCookies()],
+    plugins: [twoFactor({ issuer: "Marichi Labs" }), demoLogin(), nextCookies()],
   });
 
 export const auth = makeAuth(db);

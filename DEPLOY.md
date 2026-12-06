@@ -105,3 +105,9 @@ Everything below runs end to end in the product, but the outside world is stood 
 - The 4 MB document cap comes from Vercel's 4.5 MB request limit.
 - Webhook endpoints (`/api/webhooks/*`) are public and HMAC-signed. Real providers need their URLs and secrets configured
   when you move off mock mode.
+
+## Demo accounts
+For a sandbox you can show to others: set `NEXT_PUBLIC_DEMO_LOGIN=on` (before the build, it is read by the browser too) and run `npm run seed:demo`
+once against that database. The login and sign-up pages then show Seller, Buyer and Financier buttons that sign in as three fully set-up demo
+companies with sample invoices, with no password or two-step prompt. The seed never contacts a real provider. Remove the variable and redeploy before
+real customers use the site, because anyone can click those buttons.

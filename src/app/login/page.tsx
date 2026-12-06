@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { AuthLayout } from "@/components/ui/public";
 import { Alert, PasswordInput, SubmitButton } from "@/components/ui/forms";
+import { DemoLogin } from "@/components/ui/demo-login";
 
 /** Where to go after signing in: a same-site path the page asked for (such as an invitation), otherwise the dashboard. */
 const landing = () => {
@@ -44,12 +45,15 @@ export default function Login() {
       footer={step === "password" ? <>New to MarichiInvoice? <Link className="font-semibold text-p-700 hover:underline" href="/signup">Create an account</Link></> : null}
     >
       {step === "password" ? (
+        <>
         <form onSubmit={onPassword} className="space-y-4">
           <label className="block text-sm font-medium">Work email<input name="email" type="email" required autoComplete="username" autoFocus className="field font-normal" placeholder="you@company.com" /></label>
           <PasswordInput label="Password" name="password" required autoComplete="current-password" hint={<Link href="/forgot-password" className="text-[13px] font-semibold text-p-700 hover:underline">Forgot password?</Link>} />
           {err && <Alert>{err}</Alert>}
           <SubmitButton pending={pending}>{pending ? "Signing in" : "Log in"}</SubmitButton>
         </form>
+        <DemoLogin />
+        </>
       ) : (
         <form onSubmit={onCode} className="space-y-4">
           <label className="block text-sm font-medium">{backup ? "Backup code" : "Authentication code"}
